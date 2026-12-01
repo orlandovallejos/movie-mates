@@ -347,11 +347,17 @@ Stories: HOME-1, HOME-2, HOME-4
 
 ![Home · M](png/browse--home--m.png)
 
-### Home · genre picked · M
+### Home · type menu · D W
+
+Stories: HOME-2
+
+![Home · type menu · D W](png/browse--home--type-menu--dw.png)
+
+### Home · genre menu · M
 
 Stories: HOME-3
 
-![Home · genre picked · M](png/browse--home--genre-picked--m.png)
+![Home · genre menu · M](png/browse--home--genre-menu--m.png)
 
 ### Home · next-step card · D W
 

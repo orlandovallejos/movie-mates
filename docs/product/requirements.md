@@ -142,7 +142,7 @@ never. **Milestone** is where the feature is first built.
 | ID       | Feature                                                              | D     | W     | M     | Release       | Milestone |
 | -------- | -------------------------------------------------------------------- | ----- | ----- | ----- | ------------- | --------- |
 | `HOME`   | Home: hero and a grid of trending titles (exists today, fixed in M5) | ✓     | ✓     | ✓     | first version | M5        |
-| `HOME`   | Home chips for the genres picked in onboarding                       | ✓     | ✓     | ✓     | first version | M7        |
+| `HOME`   | Home's genre filter, with the genres picked in onboarding first      | ✓     | ✓     | ✓     | first version | M7        |
 | `SEARCH` | Search movies, TV shows and people, with results as you type         | ✓     | ✓     | ✓     | first version | M5        |
 | `SEARCH` | Find titles by studio, franchise or universe ("Marvel", "DC")        | ✓     | ✓     | ✓     | first version | M5        |
 | `SEARCH` | Recent searches                                                      | later | later | later | later         | —         |
@@ -297,7 +297,8 @@ and say why in the description.
     [non-functional requirements](non-functional.md#security) hold the number (SEC-3). It was 50 until #154
     lowered it: an app used by hand never comes near 20, and a lower limit slows a script further.
 17. **Nothing scrolls sideways.** Every screen scrolls from top to bottom. Groups of titles are grids that
-    wrap, and Home picks what its grid shows with chips instead of stacking rows. _Why:_ people scroll down,
+    wrap, and Home picks what its grid shows with two filters instead of stacking rows. The Home hero
+    rotates with a crossfade, never a slide. _Why:_ people scroll down,
     not across, even on the phone. A sideways row hides most of its titles, and it's slow with a mouse, a
     keyboard or a screen reader.
 18. **Grids grow with a Show more button, not infinite scroll.** A grid starts with 20 items, and each **Show

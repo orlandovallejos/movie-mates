@@ -178,8 +178,8 @@ Five tabs, always the same, with an icon and a name:
 
 - Each tab keeps its own history. Switching tabs and back returns to where you were; tapping the tab you're
   on goes back to its first screen, and tapping again scrolls to the top.
-- The **bell** is in the header of Home, Likes, Matches and Profile, and opens the notification list as a full
-  screen. Search leaves the header to the field.
+- The **bell** is in the header of Likes, Matches and Profile, and over the hero on Home, which has no header.
+  It opens the notification list as a full screen. Search leaves the header to the field.
 - With exactly one connection, the Matches tab opens that shared list directly (MATCH-2), and **Connections**
   moves to that list's header.
 - The tab bar is hidden during sign-in, onboarding, accepting an invite from a link, Delete account and the
