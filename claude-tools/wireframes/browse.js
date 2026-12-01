@@ -4,17 +4,15 @@
 // screen in states.excalidraw, so these frames show only what is particular to Home and Search.
 import { C, Doc, measure, wrap } from './lib';
 import * as ui from './ui';
-import { Board, desktopApp, hero, pageTitle, phoneApp } from './frames';
+import {
+  Board,
+  desktopApp,
+  homeFilters,
+  homeHeader,
+  pageTitle,
+  phoneApp,
+} from './frames';
 
-/** The Home chips: the three from HOME-2, then the genres picked in onboarding (HOME-3). */
-const CHIPS = [
-  'Trending',
-  'Movies',
-  'TV shows',
-  'Comedy',
-  'Drama',
-  'Sci-Fi and Fantasy',
-];
 const FILTERS = ['All', 'Movies', 'TV shows', 'People'];
 
 /** What a search for "dune" finds. */
@@ -338,7 +336,7 @@ function bigButton(d, x, y, label, o = {}) {
  * @example
  * const d = buildBrowse();
  * d.elements.filter((e) => e.type === 'frame').length;
- * // → 14
+ * // → 15
  */
 export default function buildBrowse() {
   const d = new Doc('browse');
@@ -347,86 +345,102 @@ export default function buildBrowse() {
   // Home -----------------------------------------------------------------------------------------------
   B.heading(
     'Home',
-    'One featured title, then one grid that scrolls down. Loading, TMDB down and offline: states.excalidraw.'
+    'The hero edge to edge, then one grid with two filters. Loading, TMDB down and offline: states.excalidraw.'
   );
   B.frame('Home · D W · HOME-1 HOME-2 HOME-3 HOME-4', 'desktop', (s) => {
     const a = desktopApp(s, { active: 'Home' });
-    const x = a.x + 32;
-    const w = a.w - 64;
-    let y = pageTitle(d, x, a.y + 24, 'Home');
-    hero(d, x, y, w, 250);
-    y += 270;
-    y += ui.chips(d, x, y, CHIPS, { maxW: w }) + 20;
-    ui.grid(d, x, y, w, { n: 12, maxY: a.bottom - 8, hover: 2 });
+    const top = homeHeader(d, a);
+    ui.grid(d, top.x, top.y, top.w, { n: 12, maxY: a.bottom - 8, hover: 2 });
     s.note(
-      'The hero is a trending title picked at random each time Home opens, from the ones with a backdrop (HOME-1). Like is the main button; Trailer shows only when there is one.'
+      'No "Home" title: the sidebar already says where you are. The hero starts right under the window bar and fills the width, with no frame around it (HOME-1).'
     );
     s.note(
-      'Chips: Trending (the default), Movies, TV shows, then the genres picked in onboarding (HOME-3). The chip you pick is remembered on this device.'
+      'On very wide screens the backdrop stops growing at 1920 px and centers. The text sits on a dark layer so it reads over any image (A11Y-3).'
     );
     s.note(
-      'One grid: 20 titles, then Show more adds 30. Each poster opens the title page. Hearts show on hover or focus; filled hearts always (HOME-4).'
+      'It rotates through 5 trending titles with a backdrop, one every 20 seconds, with a crossfade and no swiping. The dots show which one; Pause stops it.'
     );
     s.note(
-      'Before M7 (no accounts yet) and after skipping the genre step, only the first three chips show.'
+      'Rotation also stops while the pointer or the keyboard focus is in the hero, so Like never changes under you, and it never starts with reduced motion (A11Y-8).'
+    );
+    s.note(
+      'The grid: "Trending now" and two filters, the type and the genre (HOME-2, HOME-3). 20 titles, then Show more adds 30. Hearts on hover or focus; filled ones always (HOME-4).'
     );
   });
   B.frame('Home · M · HOME-1 HOME-2 HOME-4', 'phone', (s) => {
     const a = phoneApp(s, { active: 'Home' });
-    let y =
-      a.y +
-      ui.phoneHeader(d, a.x, a.y, a.w, {
-        title: 'Home',
-        large: true,
-        right: ['bell'],
-      });
-    hero(d, a.x + 16, y, a.w - 32, 190);
-    y += 206;
-    y += ui.chips(d, a.x + 16, y, CHIPS, { maxW: a.w - 32 }) + 16;
-    phoneGrid(d, a, y, {
-      n: 9,
-    });
+    const top = homeHeader(d, a);
+    phoneGrid(d, a, top.y, { n: 9 });
     s.note(
-      'The hero is a shorter card without the description, so the first posters show without scrolling (HOME-1).'
+      'The hero runs under the status bar, edge to edge, with the logo and the bell over it: no title bar. It is shorter, without the description, so the first posters show (HOME-1).'
     );
     s.note(
-      'The chips wrap to a second line; they never scroll sideways. Every heart shows, since there is no hover on a phone (HOME-4).'
+      'The filters go under the heading. Every heart shows, since there is no hover on a phone (HOME-4).'
     );
   });
-  B.frame('Home · genre picked · M · HOME-3', 'phone', (s) => {
-    const a = phoneApp(s, { active: 'Home' });
-    let y =
-      a.y +
-      ui.phoneHeader(d, a.x, a.y, a.w, {
-        title: 'Home',
-        large: true,
-        right: ['bell'],
-      });
-    hero(d, a.x + 16, y, a.w - 32, 190);
-    y += 206;
-    y += ui.chips(d, a.x + 16, y, CHIPS, { maxW: a.w - 32, on: 3 }) + 16;
-    phoneGrid(d, a, y, {
-      n: 9,
-      offset: 6,
-      liked: [2],
-    });
+  B.frame('Home · type menu · D W · HOME-2', 'desktop', (s) => {
+    const a = desktopApp(s, { active: 'Home' });
+    const top = homeHeader(d, a, { open: 'type' });
+    ui.grid(d, top.x, top.y, top.w, { n: 12, maxY: a.bottom - 8, hover: -1 });
+    s.flush();
+    ui.menu(d, top.filters.typeX, top.filters.y, 220, [
+      { text: 'Movies', check: true },
+      { text: 'TV shows', check: true },
+    ]);
     s.note(
-      'Comedy fills the grid with popular comedies, movies and TV mixed (HOME-3). The hero stays the same.'
+      'Type: Movies, TV shows, or both (the default). At least one stays checked; unchecking the last one does nothing (HOME-2).'
     );
-    s.note('Changing the genres in Settings changes these chips next time.');
+    s.note(
+      'The button says what is picked: "Movies and TV shows", "Movies" or "TV shows". Both filters are remembered on this device.'
+    );
+  });
+  B.frame('Home · genre menu · M · HOME-3', 'phone', (s) => {
+    const a = phoneApp(s, { active: 'Home' });
+    const top = homeHeader(d, a, { genre: 'Comedy', open: 'genre' });
+    phoneGrid(d, a, top.y, { n: 9, offset: 6, liked: [2] });
+    s.flush();
+    ui.scrim(d, s.x, s.y, s.w, s.h, { r: 48 });
+    const sh = 440;
+    const c = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, { title: 'Genre' });
+    ui.menu(
+      d,
+      s.x + 8,
+      c,
+      s.w - 16,
+      [
+        'All genres',
+        { text: 'Your genres', muted: true },
+        { text: 'Comedy', sub: '✓' },
+        'Drama',
+        'Sci-Fi and Fantasy',
+        { text: 'More genres', muted: true },
+        'Action and Adventure',
+        'Animation',
+      ],
+      { bare: true, rowH: 42 }
+    );
+    ui.homeIndicator(d, s.x, s.bottom, s.w);
+    s.note(
+      'Genre: one at a time. All genres means trending; then the genres picked in onboarding, then the rest. Picking one closes the sheet and fills the grid (HOME-3).'
+    );
+    s.note(
+      'With Comedy and Movies picked, the grid is popular comedy movies; the heading says "Popular in Comedy". Every combination makes sense.'
+    );
   });
   B.frame('Home · next-step card · D W · HOME-5', 'desktop', (s) => {
     const a = desktopApp(s, { active: 'Home' });
-    const x = a.x + 32;
-    const w = a.w - 64;
-    let y = pageTitle(d, x, a.y + 24, 'Home');
-    y += nextCard(d, x, y, w, 'invite') + 20;
-    hero(d, x, y, w, 250);
-    y += 270;
-    y += ui.chips(d, x, y, CHIPS, { maxW: w }) + 20;
-    ui.grid(d, x, y, w, { n: 12, maxY: a.bottom - 8, hover: -1 });
+    const top = homeHeader(d, a, {
+      card: (x, y, w) => nextCard(d, x, y, w, 'invite'),
+      genre: 'Comedy',
+    });
+    ui.grid(d, top.x, top.y, top.w, {
+      n: 12,
+      offset: 6,
+      maxY: a.bottom - 8,
+      hover: -1,
+    });
     s.note(
-      'At most one card, above the hero: the first that applies, in this order (HOME-5).'
+      'At most one card, between the hero and the grid, so the hero stays at the top: the first that applies, in this order (HOME-5).'
     );
     const at = s.noteSpace(2 * 150 + 12);
     const h1 = nextCard(d, at.x, at.y, s.noteW, 'likes');
@@ -443,20 +457,10 @@ export default function buildBrowse() {
   });
   B.frame('Home · matches card · M · HOME-5', 'phone', (s) => {
     const a = phoneApp(s, { active: 'Home' });
-    let y =
-      a.y +
-      ui.phoneHeader(d, a.x, a.y, a.w, {
-        title: 'Home',
-        large: true,
-        right: ['bell'],
-      });
-    y += nextCard(d, a.x + 16, y, a.w - 32, 'matches') + 16;
-    hero(d, a.x + 16, y, a.w - 32, 190);
-    y += 206;
-    y += ui.chips(d, a.x + 16, y, CHIPS, { maxW: a.w - 32 }) + 16;
-    phoneGrid(d, a, y, {
-      n: 9,
+    const top = homeHeader(d, a, {
+      card: (x, y, w) => nextCard(d, x, y, w, 'matches'),
     });
+    phoneGrid(d, a, top.y, { n: 9 });
     s.note(
       'On the phone the button goes under the text. See matches opens the shared list with Sam (MATCH).'
     );
@@ -500,9 +504,13 @@ export default function buildBrowse() {
       n: 3,
       maxY: kb - 8,
     });
-    ui.keyboard(s, { kind: 'search' });
+    // the keyboard covers the bottom of the screen, tab bar included, so it's drawn after it
+    s.later.push(() => ui.keyboard(s, { kind: 'search' }));
     s.note(
-      'The Search tab focuses the field and opens the keyboard (SEARCH-1). The trending grid is under it; scrolling closes the keyboard.'
+      'The Search tab focuses the field and opens the keyboard (SEARCH-1). The keyboard slides over the bottom of the screen and covers the tab bar, as on iOS and Android.'
+    );
+    s.note(
+      'The app moves its content up so the field and the first results stay above the keyboard; the trending grid scrolls under it. Scrolling or tapping a result closes it.'
     );
   });
   B.frame('Search · results · D W · SEARCH-2', 'desktop', (s) => {
@@ -642,34 +650,29 @@ export default function buildBrowse() {
     const a = desktopApp(s, { active: 'Home', collapsed: true });
     const x = a.x + 32;
     const w = a.w - 64;
-    let y = a.y + 20;
-    d.text(x, y, 'Home', { size: 56 });
-    y += 90;
-    const hh = 250;
-    d.rect(x, y, w, hh, { r: 12, rough: 1, fill: C.fill, stroke: C.line });
-    d.text(x + 32, y + 24, 'Dune: Part Two', { size: 56 });
-    d.text(x + 32, y + 100, 'Movie · 2024', { size: 28, color: C.text });
-    let bx = x + 32;
+    let { y } = a;
+    const hh = 330;
+    d.rect(a.x, y, a.w, hh, { rough: 1, fill: C.fill, stroke: C.fill });
+    d.rect(a.x, y + 90, a.w, hh - 90, {
+      fill: C.mid,
+      stroke: C.mid,
+      opacity: 55,
+    });
+    d.text(x, y + 110, 'Dune: Part Two', { size: 56 });
+    d.text(x, y + 186, 'Movie · 2024', { size: 28, color: C.text });
+    let bx = x;
     ['Like', 'Trailer', 'More info'].forEach((label, i) => {
       bx += bigButton(d, bx, y + hh - 92, label, { primary: i === 0 }) + 16;
     });
     y += hh + 28;
-    let cx = x;
-    CHIPS.forEach((label, i) => {
-      const cw = measure(label, 28).w + 56 + (i === 0 ? 36 : 0);
-      if (cx + cw > x + w) {
-        cx = x;
-        y += 68;
-      }
-      cx += ui.chip(d, cx, y, label, { on: i === 0, size: 28, h: 56 }).w + 12;
-    });
+    y += homeFilters(d, x, y, w, { size: 28 }).h + 28;
     // the first row of the grid, 3 large posters cut off by the window's edge
-    cutRow(d, x, y + 88, w, 3, s.bottom, { hearts: true, size: 48 });
+    cutRow(d, x, y, w, 3, s.bottom, { hearts: true, size: 48 });
     s.note(
       'Text at 200% (A11Y-6), on the desktop app and the web alike. Layouts switch by text size: the breakpoints count in text units, so 200% on a 1280 px window gets the narrow layout.'
     );
     s.note(
-      'That means the sidebar shows icons only, the hero drops its description, the chips wrap, and the grid below has 3 columns with titles on two lines, as in the phone frame in shell.excalidraw.'
+      'That means the sidebar shows icons only, the hero drops its description, and the grid has 3 columns with titles on two lines, as in the phone frame in shell.excalidraw.'
     );
     s.note(
       'Nothing is cut off and nothing scrolls sideways. Icons keep their size; only text grows.'

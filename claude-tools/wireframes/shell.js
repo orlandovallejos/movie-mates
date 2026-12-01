@@ -4,7 +4,14 @@
 // confirmation, panel), and two checks: text length and large text.
 import { C, Doc, measure } from './lib';
 import * as ui from './ui';
-import { Board, desktopApp, phoneApp, pageTitle, hero } from './frames';
+import {
+  Board,
+  desktopApp,
+  homeFilters,
+  homeHeader,
+  phoneApp,
+  pageTitle,
+} from './frames';
 
 /**
  * Draws the lock at 24 px, for the large-text frame, where the privacy cue is drawn by hand.
@@ -37,36 +44,28 @@ function scrimAll(d, s) {
 }
 
 /**
- * Draws Home on desktop and web: the heading, the hero, the chips and a grid of posters.
+ * Draws Home on desktop and web: the hero, the filters and a grid of posters.
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {{ x: number, y: number, w: number, bottom: number }} a - The content area, from `desktopApp`.
- * @param {object} [o] - `heroH` (250), `hover` (the poster under the pointer, -1 for none).
+ * @param {object} [o] - `hover` (the poster under the pointer, -1 for none).
  * @returns {void}
  * @example
  * homeContent(d, desktopApp(s), { hover: 2 });
  * // the third poster shows its empty heart and ⋯ button
  */
 function homeContent(d, a, o = {}) {
-  const x = a.x + 32;
-  const w = a.w - 64;
-  let y = a.y + 24;
-  y = pageTitle(d, x, y, 'Home');
-  hero(d, x, y, w, o.heroH ?? 250);
-  y += (o.heroH ?? 250) + 20;
-  y +=
-    ui.chips(
-      d,
-      x,
-      y,
-      ['Trending', 'Movies', 'TV shows', 'Comedy', 'Sci-Fi and Fantasy'],
-      { maxW: w }
-    ) + 20;
-  ui.grid(d, x, y, w, { n: 12, maxY: a.bottom - 8, hover: o.hover ?? -1 });
+  const top = homeHeader(d, a);
+  ui.grid(d, top.x, top.y, top.w, {
+    n: 12,
+    maxY: a.bottom - 8,
+    hover: o.hover ?? -1,
+  });
 }
 
 /**
- * Draws Home on the phone: the header with the bell, the hero, the chips and three columns of posters.
+ * Draws Home on the phone: the hero with the logo and the bell over it, the filters and three columns of
+ * posters.
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {object} s - The screen, from `Board.frame`.
@@ -76,19 +75,8 @@ function homeContent(d, a, o = {}) {
  * phoneHome(d, s, phoneApp(s, { active: 'Home' }));
  */
 function phoneHome(d, s, a) {
-  let { y } = a;
-  y += ui.phoneHeader(d, a.x, y, a.w, {
-    title: 'Home',
-    large: true,
-    right: ['bell'],
-  });
-  hero(d, a.x + 16, y, a.w - 32, 190);
-  y += 206;
-  y +=
-    ui.chips(d, a.x + 16, y, ['Trending', 'Movies', 'TV shows'], {
-      maxW: a.w - 32,
-    }) + 16;
-  ui.grid(d, a.x + 16, y, a.w - 32, {
+  const top = homeHeader(d, a);
+  ui.grid(d, top.x, top.y, top.w, {
     cols: 3,
     gap: 12,
     n: 9,
@@ -283,7 +271,7 @@ export default function buildShell() {
       "A full screen has an address and a Back at the top. Back also works with the browser, Alt+← (⌘[ on macOS) and the mouse's back button."
     );
     s.note(
-      'Back returns to the same scroll position, with the same number of titles shown after Show more, the same chips and the same search.'
+      'Back returns to the same scroll position, with the same number of titles shown after Show more, the same filters and the same search.'
     );
     s.note(
       'The sidebar item it was opened from stays highlighted (Home here).'
@@ -339,9 +327,8 @@ export default function buildShell() {
     const a = desktopApp(s, { active: 'Home' });
     const x = a.x + 32;
     const w = a.w - 64;
-    let y = pageTitle(d, x, a.y + 24, 'Home');
-    y +=
-      ui.chips(d, x, y, ['Trending', 'Movies', 'TV shows'], { maxW: w }) + 20;
+    let y = a.y + 24;
+    y += homeFilters(d, x, y, w).h + 20;
     const g = ui.grid(d, x, y, w, {
       n: 12,
       maxY: a.bottom - 8,

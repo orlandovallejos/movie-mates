@@ -37,8 +37,15 @@ As someone opening the app, I want one title shown large, so that there's someth
 
 Wireframes: [desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png).
 
-- [ ] A trending title picked at random each time Home opens, with its backdrop, title, year, type (movie or
-      TV show) and the first two lines of its description
+- [ ] Home has no "Home" title: the hero comes first, edge to edge across the whole content area with no
+      frame, so it stands out. On very wide screens the backdrop stops growing at 1920 px and centers. On the
+      phone it runs under the status bar, with the logo and the bell over it.
+- [ ] It shows a trending title with its backdrop, title, year, type (movie or TV show) and the first two
+      lines of its description, on a dark layer that keeps the text readable (A11Y-3)
+- [ ] It rotates through 5 trending titles, one every 20 seconds, with a crossfade. There is no swiping and
+      nothing slides sideways. Dots show which title it is on.
+- [ ] **Pause** stops the rotation (WCAG 2.2.2). It also stops while the pointer or the keyboard focus is in
+      the hero, so **Like** never changes title under you, and it never starts with reduced motion (A11Y-8)
 - [ ] The heart is the main button (LIKE). **Trailer** is secondary and only appears when there is one
       (TITLE-8). **More info** opens the title page.
 - [ ] Only titles that have a backdrop (TMDB's wide background image) can be picked, because the hero is
@@ -52,14 +59,16 @@ searching.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
-Wireframes: [desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png).
+Wireframes: [desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png), [the type menu](../../design/wireframes/png/browse--home--type-menu--dw.png).
 
-- [ ] Under the hero, a line of chips picks what the grid shows: **Trending** (the default, movies and TV
-      mixed), **Movies**, **TV shows**. The chips wrap onto a second line when they don't fit.
-- [ ] One grid of posters below the chips, scrolling down with the page: 20 titles, then **Show more** adds 30
+- [ ] Under the hero, a heading says what the grid shows ("Trending now", or "Popular in Comedy" with a genre
+      picked), with two filters: the **type** and the **genre** (HOME-3)
+- [ ] The type is a dropdown with two checkboxes, **Movies** and **TV shows**, both checked by default. At
+      least one stays checked. The button says what is picked: "Movies and TV shows", "Movies" or "TV shows".
+- [ ] One grid of posters below, scrolling down with the page: 20 titles, then **Show more** adds 30
 - [ ] Each poster shows the title and year under it and opens the title page
 - [ ] Each poster has the heart (HOME-4)
-- [ ] The chip you picked is remembered on the device
+- [ ] Both filters are remembered on the device
 
 ### HOME-3 · Your genres on Home
 
@@ -67,12 +76,16 @@ As someone who picked genres in onboarding, I want Home to offer them, so that i
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-Wireframes: [a genre picked, phone](../../design/wireframes/png/browse--home--genre-picked--m.png).
+Wireframes: [the genre menu, phone](../../design/wireframes/png/browse--home--genre-menu--m.png), [a genre picked, desktop and web](../../design/wireframes/png/browse--home--next-step-card--dw.png).
 
-- [ ] One chip per picked genre ("Comedy", "Sci-Fi and Fantasy") after the chips in HOME-2; picking one fills
-      the grid with popular titles from that genre, movies and TV mixed
-- [ ] Changing the genres in Settings changes the chips the next time Home opens
-- [ ] Before M7 (no account yet) and for people who skipped the genre step, only the HOME-2 chips show
+- [ ] The genre is a dropdown with one choice at a time: **All genres** (trending, the default), then the genres
+      picked in onboarding ("Comedy", "Sci-Fi and Fantasy"), then the rest. Combining genres isn't offered,
+      since "Comedy and Horror" has no clear meaning.
+- [ ] Picking one fills the grid with popular titles from that genre, of the types picked in HOME-2: Comedy
+      with only **Movies** checked shows comedy movies
+- [ ] Changing the genres in Settings changes the order of the list the next time Home opens
+- [ ] Before M7 (no account yet) and for people who skipped the genre step, the list has no "Your genres"
+      part
 
 ### HOME-4 · The heart on every poster
 
@@ -98,7 +111,7 @@ As a new member, I want Home to tell me the next step, so that I get to my first
 
 Wireframes: [the cards, desktop and web](../../design/wireframes/png/browse--home--next-step-card--dw.png), [matches, phone](../../design/wireframes/png/browse--home--matches-card--m.png).
 
-- [ ] One card at the top, at most, the first one that applies:
+- [ ] One card at most, between the hero and the grid, the first one that applies:
   1. "Like your first titles" when the Likes have no movie or no TV show (ONBOARD-9)
   2. "Invite your person" when there are no connections and no pending invites (ONBOARD-5)
   3. "You have 3 new matches with Sam" when there are matches you haven't seen (MATCH)
