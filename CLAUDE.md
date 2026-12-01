@@ -13,5 +13,8 @@ what Claude is expected to know and do here.
 - **Wireframes:** draft with `node claude-tools/wireframes/run.mjs`, then export the PNGs as in
   [docs/design/wireframes/README.md](docs/design/wireframes/README.md#export-the-pngs). Once a file was
   changed by hand, edit that file directly.
+- **Folders with their own rules have their own CLAUDE.md:** [`apps/desktop`](apps/desktop/CLAUDE.md),
+  [`packages/core`](packages/core/CLAUDE.md) and [`docs/design`](docs/design/CLAUDE.md). Claude reads one when
+  it works in that folder. Keep them short, and link to existing docs instead of copying them.
 - **Format with** `npx prettier --config packages/config/prettier.json`. Install with
   `ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci`, so the commit hooks run.
