@@ -28,3 +28,7 @@ npm-debug.log.*
 *.sass.d.ts
 *.scss.d.ts
 .env
+
+# Claude Code: the project settings and skills in .claude/ are shared; worktrees and personal settings aren't
+.claude/worktrees/
+.claude/settings.local.json
