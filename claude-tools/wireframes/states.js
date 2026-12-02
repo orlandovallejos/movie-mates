@@ -4,7 +4,14 @@
 // messages, not found), drawn once per layout.
 import { C, Doc } from './lib';
 import * as ui from './ui';
-import { Board, desktopApp, phoneApp, pageTitle, hero } from './frames';
+import {
+  Board,
+  desktopApp,
+  homeFilters,
+  homeHeader,
+  phoneApp,
+  pageTitle,
+} from './frames';
 
 // Content area helpers -----------------------------------------------------------------------------
 
@@ -146,18 +153,17 @@ export default function buildStates() {
   // Loading ------------------------------------------------------------------------------------------
   B.frame('Loading · D W', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
-    let y = pageTitle(d, a.cx, a.y + 24, 'Home');
-    hero(d, a.cx, y, a.cw, 250, { skeleton: true });
-    y += 270;
-    y +=
-      ui.chips(d, a.cx, y, ['Trending', 'Movies', 'TV shows'], { maxW: a.cw }) +
-      20;
-    ui.grid(d, a.cx, y, a.cw, { n: 12, skeleton: true, maxY: a.bottom - 8 });
+    const top = homeHeader(d, a, { skeleton: true });
+    ui.grid(d, top.x, top.y, top.w, {
+      n: 12,
+      skeleton: true,
+      maxY: a.bottom - 8,
+    });
     s.note(
       'The layout appears at once, with skeletons where posters, text and grids will be. No spinner over a blank page (principle 4).'
     );
     s.note(
-      'Three skeleton shapes: poster, line and circle (an avatar). What the app knows already, such as the page title and the chips, shows straight away.'
+      'Three skeleton shapes: poster, line and circle (an avatar). What the app knows already, such as the filters, shows straight away.'
     );
     s.note(
       'Skeletons pulse gently; with reduced motion they stay still (A11Y-8). Screen readers hear "Loading" once, not every skeleton.'
@@ -165,14 +171,9 @@ export default function buildStates() {
   });
 
   B.frame('Loading · M', 'phone', (s) => {
-    const a = mArea(s, 'Home', 'Home');
-    let { y } = a;
-    hero(d, a.cx, y, a.cw, 190, { skeleton: true });
-    y += 206;
-    y +=
-      ui.chips(d, a.cx, y, ['Trending', 'Movies', 'TV shows'], { maxW: a.cw }) +
-      16;
-    ui.grid(d, a.cx, y, a.cw, {
+    const a = phoneApp(s, { active: 'Home' });
+    const top = homeHeader(d, a, { skeleton: true });
+    ui.grid(d, top.x, top.y, top.w, {
       cols: 3,
       gap: 12,
       n: 9,
@@ -420,7 +421,6 @@ export default function buildStates() {
   // TMDB down ----------------------------------------------------------------------------------------
   B.frame('TMDB down · D W', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
-    pageTitle(d, a.cx, a.y + 24, 'Home');
     centered(d, a.x + a.w / 2, a.y + 220, {
       icon: 'alert',
       title: "We can't reach the movie database right now.",
@@ -480,9 +480,8 @@ export default function buildStates() {
     const bh = ui.offlineBanner(d, a.x, a.y, a.w);
     const cx = a.x + 32;
     const cw = a.w - 64;
-    let y = pageTitle(d, cx, a.y + bh + 24, 'Home');
-    y +=
-      ui.chips(d, cx, y, ['Trending', 'Movies', 'TV shows'], { maxW: cw }) + 20;
+    let y = a.y + bh + 24;
+    y += homeFilters(d, cx, y, cw).h + 20;
     ui.grid(d, cx, y, cw, {
       n: 12,
       heart: 'disabled',
@@ -510,16 +509,8 @@ export default function buildStates() {
   B.frame('Offline · M · LIKE-3', 'phone', (s) => {
     const a = phoneApp(s, { active: 'Home' });
     const bh = ui.offlineBanner(d, a.x, a.y, a.w, { size: 13 });
-    let y = a.y + bh;
-    y += ui.phoneHeader(d, a.x, y, a.w, {
-      title: 'Home',
-      large: true,
-      right: ['bell'],
-    });
-    y +=
-      ui.chips(d, a.x + 16, y, ['Trending', 'Movies', 'TV shows'], {
-        maxW: a.w - 32,
-      }) + 16;
+    let y = a.y + bh + 16;
+    y += homeFilters(d, a.x + 16, y, a.w - 32).h + 16;
     ui.grid(d, a.x + 16, y, a.w - 32, {
       cols: 3,
       gap: 12,

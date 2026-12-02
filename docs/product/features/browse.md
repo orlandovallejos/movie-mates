@@ -18,6 +18,10 @@ Two rules apply to every screen here ([decisions 17 and 18](../requirements.md#6
 - **Grids grow with Show more, not infinite scroll.** A grid starts with 20 items and each **Show more** adds
   30, so the end of the page is always reachable and you keep your place.
 
+**Wireframes:** [every Home and Search frame](../../design/wireframes/frames.md#browse). Loading, TMDB down
+and offline are drawn once for every screen, in the
+[shared states](../../design/wireframes/frames.md#states).
+
 **Contents:** [Home](#home) · [Search](#search) · [Title page](#title-page) · [Trailer](#trailer) ·
 [Person page](#person-page) · [What we don't show](#what-we-dont-show) · [States](#states) · [Later](#later)
 
@@ -31,8 +35,17 @@ As someone opening the app, I want one title shown large, so that there's someth
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
-- [ ] A trending title picked at random each time Home opens, with its backdrop, title, year, type (movie or
-      TV show) and the first two lines of its description
+Wireframes: [desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png).
+
+- [ ] Home has no "Home" title: the hero comes first, edge to edge across the whole content area with no
+      frame, so it stands out. On very wide screens the backdrop stops growing at 1920 px and centers. On the
+      phone it runs under the status bar, with the logo and the bell over it.
+- [ ] It shows a trending title with its backdrop, title, year, type (movie or TV show) and the first two
+      lines of its description, on a dark layer that keeps the text readable (A11Y-3)
+- [ ] It rotates through 5 trending titles, one every 20 seconds, with a crossfade. There is no swiping and
+      nothing slides sideways. Dots show which title it is on.
+- [ ] **Pause** stops the rotation (WCAG 2.2.2). It also stops while the pointer or the keyboard focus is in
+      the hero, so **Like** never changes title under you, and it never starts with reduced motion (A11Y-8)
 - [ ] The heart is the main button (LIKE). **Trailer** is secondary and only appears when there is one
       (TITLE-8). **More info** opens the title page.
 - [ ] Only titles that have a backdrop (TMDB's wide background image) can be picked, because the hero is
@@ -46,12 +59,16 @@ searching.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
-- [ ] Under the hero, a line of chips picks what the grid shows: **Trending** (the default, movies and TV
-      mixed), **Movies**, **TV shows**. The chips wrap onto a second line when they don't fit.
-- [ ] One grid of posters below the chips, scrolling down with the page: 20 titles, then **Show more** adds 30
+Wireframes: [desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png), [the type menu](../../design/wireframes/png/browse--home--type-menu--dw.png).
+
+- [ ] Under the hero, a heading says what the grid shows ("Trending now", or "Popular in Comedy" with a genre
+      picked), with two filters: the **type** and the **genre** (HOME-3)
+- [ ] The type is a dropdown with two checkboxes, **Movies** and **TV shows**, both checked by default. At
+      least one stays checked. The button says what is picked: "Movies and TV shows", "Movies" or "TV shows".
+- [ ] One grid of posters below, scrolling down with the page: 20 titles, then **Show more** adds 30
 - [ ] Each poster shows the title and year under it and opens the title page
 - [ ] Each poster has the heart (HOME-4)
-- [ ] The chip you picked is remembered on the device
+- [ ] Both filters are remembered on the device
 
 ### HOME-3 · Your genres on Home
 
@@ -59,16 +76,24 @@ As someone who picked genres in onboarding, I want Home to offer them, so that i
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-- [ ] One chip per picked genre ("Comedy", "Sci-Fi and Fantasy") after the chips in HOME-2; picking one fills
-      the grid with popular titles from that genre, movies and TV mixed
-- [ ] Changing the genres in Settings changes the chips the next time Home opens
-- [ ] Before M7 (no account yet) and for people who skipped the genre step, only the HOME-2 chips show
+Wireframes: [the genre menu, phone](../../design/wireframes/png/browse--home--genre-menu--m.png), [a genre picked, desktop and web](../../design/wireframes/png/browse--home--next-step-card--dw.png).
+
+- [ ] The genre is a dropdown with one choice at a time: **All genres** (trending, the default), then the genres
+      picked in onboarding ("Comedy", "Sci-Fi and Fantasy"), then the rest. Combining genres isn't offered,
+      since "Comedy and Horror" has no clear meaning.
+- [ ] Picking one fills the grid with popular titles from that genre, of the types picked in HOME-2: Comedy
+      with only **Movies** checked shows comedy movies
+- [ ] Changing the genres in Settings changes the order of the list the next time Home opens
+- [ ] Before M7 (no account yet) and for people who skipped the genre step, the list has no "Your genres"
+      part
 
 ### HOME-4 · The heart on every poster
 
 As someone browsing a grid, I want to like a title from its poster, so that I don't have to open each one.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web, on hover](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png).
 
 - [ ] Behaves as LIKE: fills at once, undoes itself if saving fails
 - [ ] Titles already in your Likes show a filled heart wherever they appear
@@ -84,13 +109,17 @@ As a new member, I want Home to tell me the next step, so that I get to my first
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-- [ ] One card at the top, at most, the first one that applies:
+Wireframes: [the cards, desktop and web](../../design/wireframes/png/browse--home--next-step-card--dw.png), [matches, phone](../../design/wireframes/png/browse--home--matches-card--m.png).
+
+- [ ] One card at most, between the hero and the grid, the first one that applies:
   1. "Like your first titles" when the Likes have no movie or no TV show (ONBOARD-9)
   2. "Invite your person" when there are no connections and no pending invites (ONBOARD-5)
   3. "You have 3 new matches with Sam" when there are matches you haven't seen (MATCH)
 - [ ] Cards 1 and 2 can be dismissed for good: someone who only wants a list of favorites doesn't need to be
       asked again. Inviting stays one tap away on the Connections screen.
 - [ ] Card 3 goes away once the matches are seen
+- [ ] Each card has one button: **Pick titles** opens the grid from ONBOARD-3, **Invite someone** opens
+      INVITE-1, **See matches** opens the shared list
 - [ ] **Privacy:** card 3 counts only matches, never the other person's Likes
 
 ## Search
@@ -101,16 +130,24 @@ As someone who knows what they want, I want search one step away, so that I don'
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/browse--search--empty--dw.png), [phone](../../design/wireframes/png/browse--search--empty--m.png).
+
 - [ ] Reachable from the navigation on every client: a field at the top of the sidebar on desktop and web,
       and a tab of its own on the phone ([navigation](../navigation.md#3-navigation-per-client))
 - [ ] On desktop and web, ⌘K / Ctrl+K and `/` focus the search field from any screen
 - [ ] Opening search focuses the field and shows the keyboard on the phone
+- [ ] On desktop and web the sidebar's field is the search box: the results fill the screen next to it. In a
+      narrow window, where the sidebar shows only icons, the Search screen has its own field at the top.
+- [ ] Before anything is typed: a hint ("Search for titles, people, or a studio like Marvel") and the trending
+      grid, with the heart, so the screen is never empty
 
 ### SEARCH-2 · Results as you type
 
 As someone searching, I want results while I type, so that I can stop as soon as I see the title.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/browse--search--results--dw.png), [phone](../../design/wireframes/png/browse--search--results--m.png), [people, phone](../../design/wireframes/png/browse--search--people--m.png).
 
 - [ ] Starts after 2 characters, and waits until typing pauses (about 300 ms) before asking TMDB
 - [ ] Searches movies, TV shows and people together, with chips to narrow it: **All**, **Movies**, **TV
@@ -120,6 +157,8 @@ As someone searching, I want results while I type, so that I can stop as soon as
 - [ ] A title result shows its poster, title, year and type, and the heart. A person result shows the photo,
       name and what they're known for ("Acting · Dune, Lady Bird").
 - [ ] Results are in TMDB's order (most relevant first): 20, then **Show more** adds 30
+- [ ] Under **All**, up to 3 matching people come first, with **See all people** (which picks **People**), then
+      the titles
 - [ ] Choosing a result opens the title page or the person page. Back returns to the same results.
 - [ ] Keyboard on desktop and web: ↓ and ↑ move through results, Enter opens, Esc clears the field
 - [ ] Only the latest search's results are shown, even if an earlier request answers last
@@ -130,6 +169,8 @@ As someone whose search found nothing, I want to know it worked and what to try,
 app is broken.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/browse--search--no-results--dw.png), [with a filter, phone](../../design/wireframes/png/browse--search--no-results-filtered--m.png).
 
 - [ ] "No results for "dnue"." with a hint: check the spelling, or try the original title
 - [ ] When a filter is on, it offers to search **All** instead
@@ -142,6 +183,8 @@ As a fan who types "Marvel" or "DC", I want the films and shows from that univer
 or Superman even though the word isn't in their titles.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/browse--search--studio--dw.png).
 
 - [ ] Besides titles and people, search also asks TMDB for matching **collections** ("X-Men Collection"),
       **companies** ("Marvel Studios", "DC Studios") and **keywords** ("marvel cinematic universe", "dc
