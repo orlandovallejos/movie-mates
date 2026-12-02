@@ -73,6 +73,9 @@ the command and its output to the script as JSON. If the command was `gh pr crea
 PR's URL, the script prints a note that Claude Code adds to Claude's context: run `review-pr` on that PR
 now. For any other command, or a `gh pr create` that failed, it prints nothing.
 
+The hook runs after every Bash command and the script decides, rather than a filter in the settings,
+because a settings filter may not match a combined command such as `git push && gh pr create`.
+
 A hook can't start a skill itself, only tell Claude to, so CLAUDE.md asks for the same step. The hook makes
 it reliable; the CLAUDE.md line covers a PR opened some other way.
 

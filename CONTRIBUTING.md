@@ -54,8 +54,9 @@ Issue ──▶ Branch ──▶ Commits ──▶ Pull request ──▶ Review
    document, reads the code for bugs, and posts the review with a verdict and findings grouped Must fix,
    Should fix and Nit. It runs by itself when Claude opens a PR (a hook in
    [`.claude/settings.json`](.claude/settings.json) reminds it); for any other PR, such as Dependabot's, ask
-   Claude for `/review-pr <number>`. The maintainer reads the review and decides; the skill never changes
-   code, approves or merges.
+   Claude for `/review-pr <number>`. The maintainer reads the review and decides. The skill can't edit files
+   (those tools are taken away while it runs), and the only command it may run without asking that changes
+   anything is posting a comment review; approving, pushing or merging would stop at a permission prompt.
 6. **Squash merge.** The PR title becomes the commit message on `main`, so it must follow Conventional
    Commits too. The branch is deleted after merging.
 

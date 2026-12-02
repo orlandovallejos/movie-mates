@@ -7,6 +7,7 @@
 // never gets in the way.
 //
 // A hook can't start a skill itself; it can only tell Claude to. The note is worded as a direct step.
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -87,8 +88,28 @@ async function readStdin() {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+/**
+ * Tells whether this file was started as a program (`node after-pr-create.mjs`) rather than imported.
+ * Both paths are resolved first, so a symlink in the project's path doesn't make the check fail.
+ *
+ * @returns {boolean} `true` when Node started this file directly.
+ * @example
+ * isMain(); // → true under `node claude-tools/pr-review/after-pr-create.mjs`, false when imported
+ */
+function isMain() {
+  if (!process.argv[1]) return false;
+  try {
+    return (
+      fs.realpathSync(process.argv[1]) ===
+      fs.realpathSync(fileURLToPath(import.meta.url))
+    );
+  } catch {
+    return false;
+  }
+}
+
 // Run only when started as a program, so the functions above can be imported to test them.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (isMain()) {
   const output = respond(await readStdin());
   if (output) process.stdout.write(`${output}\n`);
 }

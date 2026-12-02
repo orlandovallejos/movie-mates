@@ -9,7 +9,8 @@ argument-hint: '[pr-number]'
 context: fork
 agent: general-purpose
 background: false
-# Read and post only: no Edit or Write, so the review can't change the code it reviews.
+# The tools the review may use without asking: reading, and posting a review only as a comment. Anything
+# else (another Bash command, `gh pr review --approve`) stops at a permission prompt.
 allowed-tools:
   - Read
   - Grep
@@ -18,9 +19,14 @@ allowed-tools:
   - Bash(gh pr diff *)
   - Bash(gh pr checks *)
   - Bash(gh issue view *)
-  - Bash(gh pr review *)
+  - Bash(gh pr review * --comment *)
   - Bash(git log *)
   - Bash(git diff *)
+# Taken away while the review runs, so it can't change the code it reviews.
+disallowed-tools:
+  - Edit
+  - Write
+  - NotebookEdit
 ---
 
 # Review a pull request
@@ -55,8 +61,8 @@ and **Code style** sections as they are written today. On top of that, check the
 - **Description:** `Closes #N`; milestone and labels set; "How it was tested" says what was run and seen.
 - **Lesson:** answers the issue's "What we'll learn" questions and explains _why_. A summary of the diff
   is not a lesson.
-- **Size:** roughly 300 to 600 changed lines, not counting lock files or generated data such as
-  `.excalidraw` files and PNGs. One new idea per PR; any new config is explained.
+- **Size:** roughly 300 to 500 changed lines, and too big to review over about 600, not counting lock
+  files or generated data such as `.excalidraw` files and PNGs. One new idea per PR; any new config is explained.
 - **Functions:** every new or changed function has a JSDoc comment with an `@example`; comments say why;
   no commented-out code; no `any`.
 - **Place:** code sits where CONTRIBUTING's "Where code goes" says (`packages/core` uses no DOM, Node,
