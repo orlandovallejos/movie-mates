@@ -1,7 +1,7 @@
 {
   "$comment": "Fingerprints of the wireframe files as Claude last drafted them. Written by run.mjs; don't edit. See claude-tools/README.md.",
   "auth.excalidraw": "15b1786cb108446d2b7d363b1efa12135ebf2d688fc83a1256db3913ddfdd387",
-  "browse.excalidraw": "8763f4fceccd887c82b1bfde019b8c4403fb2b6643c0630d29c2bf288fd0326f",
+  "browse.excalidraw": "0b9e80b26686f83b7735dfaec8220af3a62a2b38eab81402d41c72c3e5025e73",
   "kit.excalidraw": "fbf9fad20509067ad4d68ec1649eefdeb8a02c7d8ccba7e6e981a08f4f0f83e9",
   "kit.excalidrawlib": "2055c36c29decd4456f758adfa2ff3cf58391a1a07bc72c4bc716928d431b732",
   "shell.excalidraw": "15a0c39fe0bdbfb2306b1ed70cbf8f4e91c1d5dad56d8b86bbc1f4f8d1981ad9",

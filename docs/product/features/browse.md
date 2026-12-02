@@ -222,7 +222,10 @@ Wireframes: [a movie, desktop and web](../../design/wireframes/png/browse--title
 - [ ] Movie: runtime and age rating for your region. TV show: years running ("2019–2023", or "2019–" if still
       running) and the number of seasons.
 - [ ] Genres, the TMDB rating as a ring with the number of votes, and the tagline when there is one
-- [ ] The heart is the main action. **Add to list** (LIST) and **Trailer** (TITLE-8) are secondary.
+- [ ] The heart is the main action. **Add to list** (the two-part button from LIST-2, which names your last
+      used list: "Add to Watch later ▾") and **Trailer** (TITLE-8) are secondary. On the phone, the add button
+      takes its own row and **Trailer** is a play icon at the end of it, named "Play trailer" for screen
+      readers.
 - [ ] The poster's colors tint the page, as today
 - [ ] **Back** returns to the previous screen at the same scroll position
 

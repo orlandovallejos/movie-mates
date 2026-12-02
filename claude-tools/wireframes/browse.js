@@ -589,17 +589,19 @@ function titleHeader(d, x, y, w, o = {}) {
       size: 'lg',
     });
     ty += 56;
+    // The add button names your last used list (LIST-2), so it takes the row; Trailer is a play icon
     const noTrailer = o.trailer === false;
-    const bw = noTrailer ? tw : (tw - 12) / 2;
-    ui.button(d, tx, ty, 'Add to list', {
+    const playW = 44;
+    const bw = noTrailer ? tw : tw - playW - 12;
+    ui.button(d, tx, ty, 'Add to Watch later', {
       menu: true,
       w: bw,
       disabled: o.loading,
     });
     if (!noTrailer) {
-      ui.button(d, tx + bw + 12, ty, 'Trailer', {
+      ui.button(d, tx + bw + 12, ty, '', {
         icon: 'play',
-        w: bw,
+        w: playW,
         disabled: o.loading,
       });
     }
@@ -1194,7 +1196,7 @@ export default function buildBrowse() {
         "Drawn full length, as if the window were tall; the sidebar stays put while the page scrolls. The poster's colors tint the page, as today (TITLE-1)."
       );
       s.note(
-        'Header: the heart is the main button (Liked here). Add to list (LIST) and Trailer (TITLE-8) are secondary; Trailer is hidden when there is none.'
+        'Header: the heart is the main button (Liked here). Add to Watch later (LIST-2: it names your last used list, and ▾ opens every list) and Trailer (TITLE-8) are secondary; Trailer is hidden when there is none.'
       );
       s.note(
         '"Match with Sam +1" appears only when the title is on a shared list, and opens it (TITLE-7). A title someone else likes but you don\'t shows nothing (privacy).'
@@ -1252,6 +1254,9 @@ export default function buildBrowse() {
       );
       s.note(
         'Like is full width under the title, within thumb reach. ⋯ in the header opens Share (later, TITLE-9).'
+      );
+      s.note(
+        'Add to Watch later takes the next row, since it names your last used list (LIST-2); ▾ opens the list sheet. Trailer is the ▶ button at its end, named "Play trailer" for screen readers.'
       );
     }
   );
@@ -1531,7 +1536,7 @@ export default function buildBrowse() {
     });
     y += 56;
     let bx = x;
-    ['Like', 'Add to list ▾', 'Trailer'].forEach((label, i) => {
+    ['Like', 'Add to Watch later ▾', 'Trailer'].forEach((label, i) => {
       bx += bigButton(d, bx, y, label, { primary: i === 0 }) + 16;
     });
     y += 96;
