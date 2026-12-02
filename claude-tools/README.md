@@ -22,6 +22,7 @@ session.
 | Tool                         | What it does                                                    | Its output                                     |
 | ---------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
 | [`wireframes/`](wireframes/) | Draws the first drafts of the wireframes from code (#155, #175) | `docs/design/wireframes/*.excalidraw`, the kit |
+| [`pr-review/`](pr-review/)   | Tells Claude to review each pull request it opens (#187)        | A note to Claude, nothing written to disk      |
 
 ### wireframes
 
@@ -59,3 +60,22 @@ node claude-tools/wireframes/run.mjs
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |
+
+### pr-review
+
+After Claude opens a pull request, it reviews it with the
+[`review-pr` skill](../.claude/skills/review-pr/SKILL.md), which posts the PR's "Comment" review
+([CONTRIBUTING.md](../CONTRIBUTING.md#workflow)). This tool makes sure that step isn't forgotten.
+
+It's a Claude Code [hook](https://code.claude.com/docs/en/hooks), registered in
+[`.claude/settings.json`](../.claude/settings.json). After each Bash command Claude runs, Claude Code passes
+the command and its output to the script as JSON. If the command was `gh pr create` and it printed the new
+PR's URL, the script prints a note that Claude Code adds to Claude's context: run `review-pr` on that PR
+now. For any other command, or a `gh pr create` that failed, it prints nothing.
+
+A hook can't start a skill itself, only tell Claude to, so CLAUDE.md asks for the same step. The hook makes
+it reliable; the CLAUDE.md line covers a PR opened some other way.
+
+| File                  | What it holds                                                            |
+| --------------------- | ------------------------------------------------------------------------ |
+| `after-pr-create.mjs` | The hook: finds the PR's URL in the command's output and writes the note |
