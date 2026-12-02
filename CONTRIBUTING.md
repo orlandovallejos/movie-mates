@@ -50,6 +50,12 @@ Issue ──▶ Branch ──▶ Commits ──▶ Pull request ──▶ Review
    [PR template](.github/pull_request_template.md) has the structure.
 5. **Review.** Leave a review on the PR before merging. On this project there is one maintainer, and GitHub
    does not let authors approve their own PRs, so the convention is a **"Comment" review** on every PR.
+   Claude writes it: the [`review-pr`](.claude/skills/review-pr/SKILL.md) skill checks the PR against this
+   document, reads the code for bugs, and posts the review with a verdict and findings grouped Must fix,
+   Should fix and Nit. It runs by itself when Claude opens a PR (a hook in
+   [`.claude/settings.json`](.claude/settings.json) reminds it); for any other PR, such as Dependabot's, ask
+   Claude for `/review-pr <number>`. The maintainer reads the review and decides; the skill never changes
+   code, approves or merges.
 6. **Squash merge.** The PR title becomes the commit message on `main`, so it must follow Conventional
    Commits too. The branch is deleted after merging.
 

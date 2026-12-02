@@ -16,5 +16,8 @@ what Claude is expected to know and do here.
 - **Folders with their own rules have their own CLAUDE.md:** [`apps/desktop`](apps/desktop/CLAUDE.md),
   [`packages/core`](packages/core/CLAUDE.md) and [`docs/design`](docs/design/CLAUDE.md). Claude reads one when
   it works in that folder. Keep them short, and link to existing docs instead of copying them.
+- **Review every pull request you open** with the [`review-pr`](.claude/skills/review-pr/SKILL.md) skill
+  (`/review-pr <number>`). It posts the PR's "Comment" review. A hook reminds you after `gh pr create`;
+  if you opened the PR another way, run it yourself.
 - **Format with** `npx prettier --config packages/config/prettier.json`. Install with
   `ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci`, so the commit hooks run.
