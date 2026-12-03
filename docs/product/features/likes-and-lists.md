@@ -115,7 +115,7 @@ As someone with many Likes, I want to sort and filter them, so that I can find t
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
-Wireframes: [the sort menu](../../design/wireframes/png/likes-and-lists--likes--sort-menu--dw.png), [nothing matches, phone](../../design/wireframes/png/likes-and-lists--likes--nothing-matches--m.png).
+Wireframes: [the sort menu](../../design/wireframes/png/likes-and-lists--likes--sort-menu--dw.png), [nothing matches, phone](../../design/wireframes/png/likes-and-lists--likes--nothing-matches--m.png). On the phone the dropdowns open as sheets, like [Home's genre sheet](../../design/wireframes/png/browse--home--genre-menu--m.png).
 
 - [ ] Sort: **Date liked** (newest first, the default), **Title** (A to Z), **TMDB rating**, **Release date**
 - [ ] Filter: the same **Type** dropdown as Home (HOME-2), with **Movies** and **TV shows** checkboxes, both

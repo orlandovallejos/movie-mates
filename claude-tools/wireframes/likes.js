@@ -251,13 +251,14 @@ function addMenu(d, x, y, o = {}) {
  * gives back the add button's box.
  *
  * @param {object} s - The screen, from `Board.frame`.
+ * @param {string} [lastList] - The list the add button names ('Watch later').
  * @returns {{ a: object, add: { x: number, y: number, w: number, h: number } }} The content area and the
  *   add button's box.
  * @example
  * titlePage(s).add;
  * // → { x: 595, y: 588, w: 177, h: 36 }
  */
-function titlePage(s) {
+function titlePage(s, lastList = 'Watch later') {
   const { d } = s;
   const a = desktopApp(s, { active: 'Home' });
   const x = a.x + 32;
@@ -265,7 +266,7 @@ function titlePage(s) {
   ui.button(d, x, a.y + 16, 'Back', { variant: 'ghost', icon: 'back' });
   const place = {};
   let y = a.y + 64;
-  y += titleHeader(d, x, y, w, { liked: true, inList: true, place }) + 40;
+  y += titleHeader(d, x, y, w, { liked: true, inList: lastList, place }) + 40;
   d.text(x, y, 'About', { size: 20 });
   ui.skeletonLines(d, x, y + 40, [w * 0.6, w * 0.62, w * 0.55, w * 0.3], {
     h: 10,
@@ -449,7 +450,7 @@ export default function buildLikes() {
   );
   const tall = { w: 1280, h: 960 };
   B.frame('Title page · add menu · D W · LIST-1 LIST-2', tall, (s) => {
-    const { a, add } = titlePage(s);
+    const { a, add } = titlePage(s, 'Sunday films');
     s.flush();
     addMenu(d, add.x, add.y + add.h + 4, { focus: 5 });
     ui.message(d, a.x + a.w / 2, s.bottom - 72, 'Added to Sunday films', {
@@ -459,7 +460,7 @@ export default function buildLikes() {
       'Drawn taller than the window so the menu fits under its button; in a short window it opens above it.'
     );
     s.note(
-      'The main part names your last used list. Dune is already in it, so it says "In Watch later" with a check; clicking it removes the title, with Undo (LIST-2).'
+      'The main part names the list you added to last, on every device. Sunday films was just ticked, so it now says "In Sunday films" with a check; clicking it removes the title, with Undo (LIST-2). The other frames show it before, on Watch later.'
     );
     s.note(
       '▾ opens every list with a checkbox. Ticking adds and unticking removes at once, with no Save; a message confirms each. The menu stays open, so several lists take several clicks.'
@@ -467,9 +468,7 @@ export default function buildLikes() {
     s.note(
       'New list sits at the top (LIST-1). A full list (1,000 titles) is disabled with "Full"; its tooltip says "This list is full (1,000 titles)." (Limits).'
     );
-    s.note(
-      "The list you add to last becomes the main part's list, on every device. Adding to a list doesn't like the title."
-    );
+    s.note("Adding to a list doesn't like the title.");
   });
   B.frame(
     'Title page · new list in the menu · D W · LIST-1 LIST-2',
@@ -538,7 +537,7 @@ export default function buildLikes() {
       "The ▾ part opens the list sheet (shell.excalidraw, Bottom sheet). New list at its top swaps the sheet's content for this field, never a sheet on a sheet (LIST-1)."
     );
     s.note(
-      '"Create and add" makes the list and puts Severance in it; the sheet goes back to the lists with it ticked. The sheet rides above the keyboard.'
+      '"Create and add" makes the list and puts Severance in it; the sheet goes back to the lists with it ticked. Swiping the sheet down cancels. The sheet rides above the keyboard.'
     );
   });
   B.frame('Poster menu · M · LIST-2', 'phone', (s) => {

@@ -505,7 +505,8 @@ function matchChip(d, x, y) {
  * @param {object} [o] - `t` (MOVIE or SHOW), `match` (the chip from TITLE-7), `backdrop: false` (the
  *   poster's colors instead), `poster: false` (a plain tile), `loading` (only what the grid already knew),
  *   `liked`, `trailer: false` (no trailer, so no button), `inList` (the title is in the last used list, so
- *   the add button says "In Watch later" with a check, LIST-2), `place` (an object that gets `add`, the add
+ *   the add button says "In Watch later" with a check, LIST-2; a list's name instead of true names that
+ *   list), `place` (an object that gets `add`, the add
  *   button's box, to open its menu under it).
  * @returns {number} The height it takes.
  * @example
@@ -583,7 +584,8 @@ export function titleHeader(d, x, y, w, o = {}) {
     }
   }
   const heart = o.liked ? 'heart-filled' : 'heart';
-  const addLabel = o.inList ? 'In Watch later' : 'Add to Watch later';
+  const lastList = typeof o.inList === 'string' ? o.inList : 'Watch later';
+  const addLabel = o.inList ? `In ${lastList}` : 'Add to Watch later';
   const addIcon = o.inList ? 'check' : undefined;
   if (narrow) {
     ui.button(d, tx, ty, o.liked ? 'Liked' : 'Like', {
