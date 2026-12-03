@@ -34,6 +34,8 @@ effort.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [every state](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png).
+
 - [ ] On every poster, on the Home hero and on the title page, the same heart in the same place relative to
       the poster
 - [ ] The heart fills at once, before the save finishes, with a short animation (none when the system asks
@@ -50,6 +52,8 @@ honest.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the heart](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png), [Undo, desktop and web](../../design/wireframes/png/states--message--dw.png), [Undo, phone](../../design/wireframes/png/states--message--m.png).
+
 - [ ] No confirmation. A short message offers **Undo** for 5 seconds: "Removed from your Likes. Undo"
 - [ ] When the title is a match, the message says so: "Removed from your Likes and your matches with Sam.
       Undo". The match leaves the shared list (decision 6).
@@ -63,6 +67,8 @@ As someone whose connection dropped, I want to know right away that nothing can 
 count on a Like or a match that never happened.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [the heart](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png), [offline, desktop and web](../../design/wireframes/png/states--offline--dw.png), [offline, phone](../../design/wireframes/png/states--offline--m.png), [a failed save](../../design/wireframes/png/states--message--dw.png).
 
 - [ ] Offline: a banner at the top of the app, on every screen, says "You're offline. Likes and lists can't
       be saved until you're back online." ([decision 20](../requirements.md#6-decisions))
@@ -92,6 +98,8 @@ that I can browse them.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--likes--dw.png), [phone](../../design/wireframes/png/likes-and-lists--likes--m.png).
+
 - [ ] A grid of posters with title and year, and the number of Likes in the header ("48 Likes"). It scrolls
       down: 20 titles, then **Show more** adds 30 ([decisions 17 and 18](../requirements.md#6-decisions)).
 - [ ] A lock and "Only you can see your Likes" in the header, the same cue as on your own lists
@@ -107,16 +115,22 @@ As someone with many Likes, I want to sort and filter them, so that I can find t
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the sort menu](../../design/wireframes/png/likes-and-lists--likes--sort-menu--dw.png), [nothing matches, phone](../../design/wireframes/png/likes-and-lists--likes--nothing-matches--m.png).
+
 - [ ] Sort: **Date liked** (newest first, the default), **Title** (A to Z), **TMDB rating**, **Release date**
-- [ ] Filter: **All**, **Movies**, **TV shows**
+- [ ] Filter: the same **Type** dropdown as Home (HOME-2), with **Movies** and **TV shows** checkboxes, both
+      checked by default; at least one stays checked
 - [ ] The choice is remembered on the device
-- [ ] With a filter that matches nothing: "No TV shows in your Likes yet" and **Show all**
+- [ ] With a filter that matches nothing: "No TV shows in your Likes yet" and **Show all**, which checks both
+      types again
 
 ### LIKE-7 · No Likes yet
 
 As a new member, I want the empty Likes screen to tell me what to do, so that I start liking.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/states--empty--with-an-action--dw.png), [phone](../../design/wireframes/png/states--empty--with-an-action--m.png).
 
 - [ ] A short animation shows what to do instead of a paragraph: a finger taps the heart on a poster and the
       heart fills. One line under it: "Tap the heart on anything you'd like to watch." and **Browse titles**
@@ -134,6 +148,8 @@ apart from the rest.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [in the add menu](../../design/wireframes/png/likes-and-lists--title-page--new-list-in-the-menu--dw.png), [phone](../../design/wireframes/png/likes-and-lists--title-page--new-list--m.png), [the dialog](../../design/wireframes/png/shell--dialog--dw.png).
+
 - [ ] **New list** on the Your lists screen and in the "Add to list" menu (LIST-2)
 - [ ] A name of 1 to 50 characters, trimmed; two of your lists can't have the same name (ignoring case)
 - [ ] Creating from the menu adds the title to the new list at the same time
@@ -144,6 +160,8 @@ apart from the rest.
 As someone looking at a title, I want to put it in one or more of my lists, so that I find it there later.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [the add menu](../../design/wireframes/png/likes-and-lists--title-page--add-menu--dw.png), [a failed add](../../design/wireframes/png/likes-and-lists--title-page--add-failed--dw.png), [the list sheet, phone](../../design/wireframes/png/shell--bottom-sheet--m.png), [the poster menu, desktop and web](../../design/wireframes/png/shell--menu-and-message--dw.png), [the poster menu, phone](../../design/wireframes/png/likes-and-lists--poster-menu--m.png).
 
 - [ ] On the title page, a two-part button:
   - **The main part** names your last used list and adds to it in one tap: "Add to Watch later". Your first

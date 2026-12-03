@@ -493,6 +493,70 @@ From [`kit.excalidraw`](kit.excalidraw).
 
 ![Kit · D W M](png/kit--kit--dwm.png)
 
+## likes-and-lists
+
+From [`likes-and-lists.excalidraw`](likes-and-lists.excalidraw).
+
+### The heart · D W M
+
+Stories: LIKE-1, LIKE-2, LIKE-3
+
+![The heart · D W M](png/likes-and-lists--the-heart--dwm.png)
+
+### Likes · D W
+
+Stories: LIKE-5, LIKE-6
+
+![Likes · D W](png/likes-and-lists--likes--dw.png)
+
+### Likes · M
+
+Stories: LIKE-5, LIKE-6
+
+![Likes · M](png/likes-and-lists--likes--m.png)
+
+### Likes · sort menu · D W
+
+Stories: LIKE-6
+
+![Likes · sort menu · D W](png/likes-and-lists--likes--sort-menu--dw.png)
+
+### Likes · nothing matches · M
+
+Stories: LIKE-6
+
+![Likes · nothing matches · M](png/likes-and-lists--likes--nothing-matches--m.png)
+
+### Title page · add menu · D W
+
+Stories: LIST-1, LIST-2
+
+![Title page · add menu · D W](png/likes-and-lists--title-page--add-menu--dw.png)
+
+### Title page · new list in the menu · D W
+
+Stories: LIST-1, LIST-2
+
+![Title page · new list in the menu · D W](png/likes-and-lists--title-page--new-list-in-the-menu--dw.png)
+
+### Title page · add failed · D W
+
+Stories: LIST-2
+
+![Title page · add failed · D W](png/likes-and-lists--title-page--add-failed--dw.png)
+
+### Title page · new list · M
+
+Stories: LIST-1, LIST-2
+
+![Title page · new list · M](png/likes-and-lists--title-page--new-list--m.png)
+
+### Poster menu · M
+
+Stories: LIST-2
+
+![Poster menu · M](png/likes-and-lists--poster-menu--m.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).
