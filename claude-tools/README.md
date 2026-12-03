@@ -58,6 +58,7 @@ node claude-tools/wireframes/run.mjs
 | `auth.js`               | The frames of `auth.excalidraw`: sign-in, onboarding and arriving from an invite  |
 | `browse.js`             | The frames of `browse.excalidraw`: Home, Search, the title and person pages       |
 | `likes.js`              | The frames of `likes-and-lists.excalidraw`: the heart, Likes, adding to lists     |
+| `lists.js`              | The rest of `likes-and-lists.excalidraw`: Your lists, one list, an empty list     |
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |

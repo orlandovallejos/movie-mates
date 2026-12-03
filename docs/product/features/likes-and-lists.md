@@ -148,7 +148,7 @@ apart from the rest.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
-Wireframes: [in the add menu](../../design/wireframes/png/likes-and-lists--title-page--new-list-in-the-menu--dw.png), [phone](../../design/wireframes/png/likes-and-lists--title-page--new-list--m.png), [the dialog](../../design/wireframes/png/shell--dialog--dw.png).
+Wireframes: [in the add menu](../../design/wireframes/png/likes-and-lists--title-page--new-list-in-the-menu--dw.png), [phone](../../design/wireframes/png/likes-and-lists--title-page--new-list--m.png), [the dialog](../../design/wireframes/png/shell--dialog--dw.png), [on Your lists](../../design/wireframes/png/likes-and-lists--your-lists--dw.png), [the new, empty list](../../design/wireframes/png/likes-and-lists--empty-list--dw.png).
 
 - [ ] **New list** on the Your lists screen and in the "Add to list" menu (LIST-2)
 - [ ] A name of 1 to 50 characters, trimmed; two of your lists can't have the same name (ignoring case)
@@ -188,6 +188,8 @@ As someone with several lists, I want them all on one screen, so that I can open
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--your-lists--dw.png), [phone](../../design/wireframes/png/likes-and-lists--your-lists--m.png), [no lists](../../design/wireframes/png/likes-and-lists--your-lists--no-lists--dw.png).
+
 - [ ] Each list shows its name, the number of titles and the first four posters as a small collage
 - [ ] Ordered by the last change, newest first
 - [ ] The same "Only you can see your lists" cue as on Likes
@@ -200,6 +202,8 @@ As someone picking from one of my lists, I want to see its titles, so that I can
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--a-list--dw.png), [phone](../../design/wireframes/png/likes-and-lists--a-list--m.png).
+
 - [ ] The list's name, its number of titles and the privacy cue at the top
 - [ ] A grid like Likes, with the same sort, filter and **Show more** (LIKE-5, LIKE-6). The default sort is
       **Date added**.
@@ -211,6 +215,8 @@ As someone tidying a list, I want to take a title out of it, so that the list st
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the poster menu and Undo](../../design/wireframes/png/likes-and-lists--a-list--dw.png).
+
 - [ ] From the poster's menu on the list page, or by unticking it in the list menu (LIST-2)
 - [ ] No confirmation. A message offers **Undo** for 5 seconds.
 - [ ] The title stays in your Likes and your other lists
@@ -221,6 +227,8 @@ As someone whose list grew beyond its name, I want to rename it, so that the nam
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the list page's menu](../../design/wireframes/png/likes-and-lists--a-list--menu--dw.png), [desktop and web](../../design/wireframes/png/likes-and-lists--rename--dw.png), [phone](../../design/wireframes/png/likes-and-lists--rename--m.png).
+
 - [ ] From the list page's menu; the same rules as LIST-1 for the name
 - [ ] Esc or **Cancel** keeps the old name
 
@@ -229,6 +237,8 @@ As someone whose list grew beyond its name, I want to rename it, so that the nam
 As someone who doesn't need a list anymore, I want to delete it, so that my lists stay short.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [the list page's menu](../../design/wireframes/png/likes-and-lists--a-list--menu--dw.png), [asking first, desktop and web](../../design/wireframes/png/shell--confirmation--dw.png), [asking first, phone](../../design/wireframes/png/shell--confirmation--m.png), [Undo, phone](../../design/wireframes/png/likes-and-lists--deleted--m.png).
 
 - [ ] From the list page's menu, as a destructive action
 - [ ] A list with titles asks first: "Delete "Horror to watch alone"? The list and its 12 titles will be
@@ -242,6 +252,8 @@ As someone who doesn't need a list anymore, I want to delete it, so that my list
 As someone who just made a list, I want to know how to fill it, so that I don't stare at an empty screen.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--empty-list--dw.png), [Watch later, phone](../../design/wireframes/png/likes-and-lists--empty-list--watch-later--m.png).
 
 - [ ] A short, playful animation instead of a block of text: a poster dropping into the list. One line under
       it: "Nothing here yet." with **Browse titles**. Still picture with reduced motion on.
@@ -259,6 +271,8 @@ As a new member, I want a couple of lists ready, so that I can sort titles from 
 setting anything up.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [the first day, phone](../../design/wireframes/png/likes-and-lists--your-lists--first-day--m.png), [Watch later empty](../../design/wireframes/png/likes-and-lists--empty-list--watch-later--m.png).
 
 - [ ] Every account starts with two empty lists, **Watch later** and **Binge-watch**, in that order
       ([decision 21](../requirements.md#6-decisions)). In M6, before accounts, they're created on the device
@@ -291,7 +305,7 @@ From M7, Likes and your own lists live on your account and every device shows th
 - [ ] When two devices change the same thing at almost the same time, the latest change wins, for each title
       and each list name separately. Adding different titles to the same list on two devices keeps both.
 - [ ] Deleting a list on one device while another adds to it: the delete wins, and the other device says
-      "This list was deleted on another device"
+      "This list was deleted on another device" ([wireframe](../../design/wireframes/png/likes-and-lists--deleted--m.png))
 - [ ] **Privacy:** syncing is between your own devices only; nothing in it reaches a connection
 
 ## States
