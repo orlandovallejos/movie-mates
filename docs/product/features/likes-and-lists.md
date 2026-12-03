@@ -215,7 +215,7 @@ As someone tidying a list, I want to take a title out of it, so that the list st
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
-Wireframes: [the poster menu and Undo](../../design/wireframes/png/likes-and-lists--a-list--dw.png).
+Wireframes: [the poster menu and Undo](../../design/wireframes/png/likes-and-lists--a-list--dw.png), [the poster menu, phone](../../design/wireframes/png/likes-and-lists--poster-menu--m.png) (on a list page, Remove from this list comes first).
 
 - [ ] From the poster's menu on the list page, or by unticking it in the list menu (LIST-2)
 - [ ] No confirmation. A message offers **Undo** for 5 seconds.
@@ -230,7 +230,7 @@ As someone whose list grew beyond its name, I want to rename it, so that the nam
 Wireframes: [the list page's menu](../../design/wireframes/png/likes-and-lists--a-list--menu--dw.png), [desktop and web](../../design/wireframes/png/likes-and-lists--rename--dw.png), [phone](../../design/wireframes/png/likes-and-lists--rename--m.png).
 
 - [ ] From the list page's menu; the same rules as LIST-1 for the name
-- [ ] Esc or **Cancel** keeps the old name
+- [ ] Esc or **Cancel** keeps the old name; on the phone, swiping the sheet down does
 
 ### LIST-7 · Delete a list
 
@@ -272,7 +272,7 @@ setting anything up.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
-Wireframes: [the first day, phone](../../design/wireframes/png/likes-and-lists--your-lists--first-day--m.png), [Watch later empty](../../design/wireframes/png/likes-and-lists--empty-list--watch-later--m.png).
+Wireframes: [Your lists, desktop and web](../../design/wireframes/png/likes-and-lists--your-lists--dw.png), [the first day, phone](../../design/wireframes/png/likes-and-lists--your-lists--first-day--m.png), [Watch later empty](../../design/wireframes/png/likes-and-lists--empty-list--watch-later--m.png).
 
 - [ ] Every account starts with two empty lists, **Watch later** and **Binge-watch**, in that order
       ([decision 21](../requirements.md#6-decisions)). In M6, before accounts, they're created on the device

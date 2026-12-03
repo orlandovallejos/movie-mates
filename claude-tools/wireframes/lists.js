@@ -6,7 +6,7 @@
 import { C } from './lib';
 import * as ui from './ui';
 import { desktopApp, listFilters, pageTitle, phoneApp } from './frames';
-import { cutRow, phoneGrid } from './browse';
+import { phoneGrid } from './browse';
 
 /** Your lists, newest change first (LIST-3): name, count, and how many posters the collage has. */
 const YOUR_LISTS = [
@@ -55,7 +55,7 @@ const TRENDING = [
  * @returns {number} Its height.
  * @example
  * listCard(d, 288, 160, 232, YOUR_LISTS[0]);
- * // → 232
+ * // → 171
  */
 function listCard(d, x, y, w, [name, count, posters]) {
   const pad = 10;
@@ -96,7 +96,7 @@ function listCard(d, x, y, w, [name, count, posters]) {
  * @returns {number} The height it takes.
  * @example
  * listCards(d, 288, 160, 976, YOUR_LISTS, 4);
- * // → 480 (two rows)
+ * // → 358 (two rows)
  */
 function listCards(d, x, y, w, lists, cols) {
   const gap = cols > 2 ? 16 : 12;
@@ -120,7 +120,7 @@ function listCards(d, x, y, w, lists, cols) {
  * @returns {{ a: object, y: number }} The content area, and the y under the cards.
  * @example
  * yourListsDW(s, YOUR_LISTS);
- * // → { a: { x: 256, … }, y: 600 }
+ * // → { a: { x: 256, … }, y: 529 }
  */
 function yourListsDW(s, lists) {
   const { d } = s;
@@ -150,7 +150,7 @@ function yourListsDW(s, lists) {
  * @returns {{ a: object, y: number }} The area above the tab bar, and the y under the cards.
  * @example
  * yourListsM(s, YOUR_LISTS);
- * // → { a: { x: 16, … }, y: 760 }
+ * // → { a: { x: 16, … }, y: 621 }
  */
 function yourListsM(s, lists) {
   const { d } = s;
@@ -211,8 +211,6 @@ function listPageDW(s, o = {}) {
       menuOn: o.menuOn,
       maxY: a.bottom - 8,
     });
-    const next = y + g.h + 16;
-    if (next < a.bottom - 24) cutRow(d, x, next, w, g.cols, a.bottom);
   }
   return { a, x, y, w, more, g };
 }
@@ -226,7 +224,7 @@ function listPageDW(s, o = {}) {
  * @returns {{ a: object, y: number }} The area above the tab bar, and the y where the grid starts.
  * @example
  * listPageM(s).y;
- * // → 266
+ * // → 240
  */
 function listPageM(s, o = {}) {
   const { d } = s;
@@ -372,7 +370,7 @@ export default function drawLists(B, d) {
     'Its titles, with the same filters as Likes. Deleting a list with titles asks first: shell.excalidraw, Confirmation.'
   );
   B.frame('A list · D W · LIST-4 LIST-5', 'desktop', (s) => {
-    const { a, x, y, g } = listPageDW(s, { menuOn: 1 });
+    const { a, x, y, g } = listPageDW(s, { menuOn: 1, count: '11 titles' });
     s.flush();
     ui.menu(d, x + g.pw + 16 + 6, y + 40, 300, [
       { text: 'Remove from Horror to watch alone', icon: 'close' },
@@ -437,7 +435,7 @@ export default function drawLists(B, d) {
     ui.button(d, dx + dw - 24 - 90, by, 'Save', { variant: 'primary', w: 90 });
     ui.button(d, dx + dw - 24 - 90 - 10 - 90, by, 'Cancel', { w: 90 });
     s.note(
-      'The same dialog as New list, with the current name selected (LIST-6). Same rules: 1 to 50 characters, trimmed, not the name of another of your lists.'
+      'The same dialog as New list. It opens with the current name selected; here it is being changed (LIST-6). Same rules: 1 to 50 characters, trimmed, not the name of another of your lists.'
     );
     s.note('Esc or Cancel keeps the old name.');
   });
@@ -466,7 +464,7 @@ export default function drawLists(B, d) {
     );
   });
   B.frame('Deleted · M · LIST-7', 'phone', (s) => {
-    yourListsM(s, YOUR_LISTS.slice(0, 4));
+    yourListsM(s, YOUR_LISTS);
     s.flush();
     ui.message(d, s.x + s.w / 2, s.bottom - 83 - 76, 'Deleted "Road trip".', {
       action: 'Undo',
