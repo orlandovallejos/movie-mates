@@ -247,7 +247,7 @@ function phoneSearch(s, o = {}) {
  * @example
  * cutRow(d, 288, 760, 976, 6, 816);
  */
-function cutRow(d, x, y, w, cols, bottom, o = {}) {
+export function cutRow(d, x, y, w, cols, bottom, o = {}) {
   const gap = o.gap ?? 16;
   const pw = (w - gap * (cols - 1)) / cols;
   const hs = o.size ?? 32;
@@ -287,7 +287,7 @@ function cutRow(d, x, y, w, cols, bottom, o = {}) {
  * @example
  * phoneGrid(d, phoneApp(s, { active: 'Home' }), 500, { n: 9 });
  */
-function phoneGrid(d, a, y, o = {}) {
+export function phoneGrid(d, a, y, o = {}) {
   const x = a.x + 16;
   const w = a.w - 32;
   const g = ui.grid(d, x, y, w, {
@@ -356,7 +356,7 @@ const MOVIE = {
 };
 
 /** The TV show the phone title page shows. */
-const SHOW = {
+export const SHOW = {
   name: 'Severance',
   meta: 'TV show · 2022– · 2 seasons · TV-MA',
   rating: '8.4',
@@ -504,13 +504,16 @@ function matchChip(d, x, y) {
  * @param {number} w - The width; under 600 px it's the one-column version, edge to edge.
  * @param {object} [o] - `t` (MOVIE or SHOW), `match` (the chip from TITLE-7), `backdrop: false` (the
  *   poster's colors instead), `poster: false` (a plain tile), `loading` (only what the grid already knew),
- *   `liked`, `trailer: false` (no trailer, so no button).
+ *   `liked`, `trailer: false` (no trailer, so no button), `inList` (the title is in the last used list, so
+ *   the add button says "In Watch later" with a check, LIST-2; a list's name instead of true names that
+ *   list), `place` (an object that gets `add`, the add
+ *   button's box, to open its menu under it).
  * @returns {number} The height it takes.
  * @example
  * titleHeader(d, 272, 112, 976, { match: true });
  * // → 562
  */
-function titleHeader(d, x, y, w, o = {}) {
+export function titleHeader(d, x, y, w, o = {}) {
   const t = o.t ?? MOVIE;
   const narrow = w < 600;
   const bh = narrow ? 200 : 300;
@@ -581,6 +584,9 @@ function titleHeader(d, x, y, w, o = {}) {
     }
   }
   const heart = o.liked ? 'heart-filled' : 'heart';
+  const lastList = typeof o.inList === 'string' ? o.inList : 'Watch later';
+  const addLabel = o.inList ? `In ${lastList}` : 'Add to Watch later';
+  const addIcon = o.inList ? 'check' : undefined;
   if (narrow) {
     ui.button(d, tx, ty, o.liked ? 'Liked' : 'Like', {
       variant: 'primary',
@@ -593,11 +599,13 @@ function titleHeader(d, x, y, w, o = {}) {
     const noTrailer = o.trailer === false;
     const playW = 44;
     const bw = noTrailer ? tw : tw - playW - 12;
-    ui.button(d, tx, ty, 'Add to Watch later', {
+    ui.button(d, tx, ty, addLabel, {
       menu: true,
+      icon: addIcon,
       w: bw,
       disabled: o.loading,
     });
+    if (o.place) o.place.add = { x: tx, y: ty, w: bw, h: 36 };
     if (!noTrailer) {
       ui.button(d, tx + bw + 12, ty, '', {
         icon: 'play',
@@ -614,11 +622,13 @@ function titleHeader(d, x, y, w, o = {}) {
         icon: heart,
         size: 'lg',
       }).w + 12;
-    bx +=
-      ui.button(d, bx, ty + 6, 'Add to Watch later', {
-        menu: true,
-        disabled: o.loading,
-      }).w + 12;
+    const add = ui.button(d, bx, ty + 6, addLabel, {
+      menu: true,
+      icon: addIcon,
+      disabled: o.loading,
+    });
+    if (o.place) o.place.add = { x: bx, y: ty + 6, ...add };
+    bx += add.w + 12;
     ui.button(d, bx, ty + 6, 'Trailer', { icon: 'play', disabled: o.loading });
     ty += 60;
   }

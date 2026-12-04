@@ -34,6 +34,8 @@ effort.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [every state](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png).
+
 - [ ] On every poster, on the Home hero and on the title page, the same heart in the same place relative to
       the poster
 - [ ] The heart fills at once, before the save finishes, with a short animation (none when the system asks
@@ -50,6 +52,8 @@ honest.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the heart](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png), [Undo, desktop and web](../../design/wireframes/png/states--message--dw.png), [Undo, phone](../../design/wireframes/png/states--message--m.png).
+
 - [ ] No confirmation. A short message offers **Undo** for 5 seconds: "Removed from your Likes. Undo"
 - [ ] When the title is a match, the message says so: "Removed from your Likes and your matches with Sam.
       Undo". The match leaves the shared list (decision 6).
@@ -63,6 +67,8 @@ As someone whose connection dropped, I want to know right away that nothing can 
 count on a Like or a match that never happened.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [the heart](../../design/wireframes/png/likes-and-lists--the-heart--dwm.png), [offline, desktop and web](../../design/wireframes/png/states--offline--dw.png), [offline, phone](../../design/wireframes/png/states--offline--m.png), [a failed save](../../design/wireframes/png/states--message--dw.png).
 
 - [ ] Offline: a banner at the top of the app, on every screen, says "You're offline. Likes and lists can't
       be saved until you're back online." ([decision 20](../requirements.md#6-decisions))
@@ -92,6 +98,8 @@ that I can browse them.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--likes--dw.png), [phone](../../design/wireframes/png/likes-and-lists--likes--m.png).
+
 - [ ] A grid of posters with title and year, and the number of Likes in the header ("48 Likes"). It scrolls
       down: 20 titles, then **Show more** adds 30 ([decisions 17 and 18](../requirements.md#6-decisions)).
 - [ ] A lock and "Only you can see your Likes" in the header, the same cue as on your own lists
@@ -107,16 +115,22 @@ As someone with many Likes, I want to sort and filter them, so that I can find t
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the sort menu](../../design/wireframes/png/likes-and-lists--likes--sort-menu--dw.png), [nothing matches, phone](../../design/wireframes/png/likes-and-lists--likes--nothing-matches--m.png). On the phone the dropdowns open as sheets, like [Home's genre sheet](../../design/wireframes/png/browse--home--genre-menu--m.png).
+
 - [ ] Sort: **Date liked** (newest first, the default), **Title** (A to Z), **TMDB rating**, **Release date**
-- [ ] Filter: **All**, **Movies**, **TV shows**
+- [ ] Filter: the same **Type** dropdown as Home (HOME-2), with **Movies** and **TV shows** checkboxes, both
+      checked by default; at least one stays checked
 - [ ] The choice is remembered on the device
-- [ ] With a filter that matches nothing: "No TV shows in your Likes yet" and **Show all**
+- [ ] With a filter that matches nothing: "No TV shows in your Likes yet" and **Show all**, which checks both
+      types again
 
 ### LIKE-7 · No Likes yet
 
 As a new member, I want the empty Likes screen to tell me what to do, so that I start liking.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/states--empty--with-an-action--dw.png), [phone](../../design/wireframes/png/states--empty--with-an-action--m.png).
 
 - [ ] A short animation shows what to do instead of a paragraph: a finger taps the heart on a poster and the
       heart fills. One line under it: "Tap the heart on anything you'd like to watch." and **Browse titles**
@@ -134,6 +148,8 @@ apart from the rest.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [in the add menu](../../design/wireframes/png/likes-and-lists--title-page--new-list-in-the-menu--dw.png), [phone](../../design/wireframes/png/likes-and-lists--title-page--new-list--m.png), [the dialog](../../design/wireframes/png/shell--dialog--dw.png).
+
 - [ ] **New list** on the Your lists screen and in the "Add to list" menu (LIST-2)
 - [ ] A name of 1 to 50 characters, trimmed; two of your lists can't have the same name (ignoring case)
 - [ ] Creating from the menu adds the title to the new list at the same time
@@ -145,6 +161,8 @@ As someone looking at a title, I want to put it in one or more of my lists, so t
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
+Wireframes: [the add menu](../../design/wireframes/png/likes-and-lists--title-page--add-menu--dw.png), [a failed add](../../design/wireframes/png/likes-and-lists--title-page--add-failed--dw.png), [the list sheet, phone](../../design/wireframes/png/shell--bottom-sheet--m.png), [the poster menu, desktop and web](../../design/wireframes/png/shell--menu-and-message--dw.png), [the poster menu, phone](../../design/wireframes/png/likes-and-lists--poster-menu--m.png).
+
 - [ ] On the title page, a two-part button:
   - **The main part** names your last used list and adds to it in one tap: "Add to Watch later". Your first
     time, it's **Watch later** (LIST-10). When the title is already there, it says "In Watch later ✓", and
@@ -153,6 +171,10 @@ As someone looking at a title, I want to put it in one or more of my lists, so t
     at once, without a Save button. **New list** at the top creates one right there (LIST-1) and adds the
     title to it.
 - [ ] The list you add to last becomes the main part's list, on every device (stored on the account from M7)
+- [ ] The menu, the phone's list sheet and **Add to list…** show your lists by last used, newest first. Each
+      list stores when you last added a title to it (`lastUsedAt`); a new list starts with the time it was
+      made. Removing a title or renaming the list doesn't change it. The order is set when the menu opens, so
+      rows don't move while you tick.
 - [ ] On posters, the poster's menu has, in this order:
   - **Add to Watch later**, or **Remove from Watch later** when the title is there
   - **Add to** your last used list, by name ("Add to Horror to watch alone"), when it isn't Watch later
@@ -171,7 +193,7 @@ As someone with several lists, I want them all on one screen, so that I can open
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
 - [ ] Each list shows its name, the number of titles and the first four posters as a small collage
-- [ ] Ordered by the last change, newest first
+- [ ] Ordered by last used, newest first, the same order as the list menu (LIST-2)
 - [ ] The same "Only you can see your lists" cue as on Likes
 - [ ] No lists (only if you deleted the starter lists too): "Make lists for any mood, like "Sunday films" or "Horror to watch alone". Only you see
       them." with **New list**
@@ -247,22 +269,24 @@ setting anything up.
       the first time the app opens.
 - [ ] They're ordinary lists: you can rename or delete them, and they count toward the limit of 100
 - [ ] A deleted starter list doesn't come back
-- [ ] **Watch later** is the list the add button (LIST-2) starts with
+- [ ] **Watch later** is the list the add button (LIST-2) starts with, so its `lastUsedAt` is set a moment after
+      Binge-watch's and it comes first in the menu and on Your lists
 
 ## Limits
 
-Your own lists have limits high enough that nobody reaches them by normal use, low enough to protect the server
-and the screens. Likes have none.
+The number of lists and the length of a name have limits high enough that nobody reaches them by normal use,
+low enough to protect the server and the screens. Likes and the titles in a list have none.
 
-| What               | Limit         | At the limit                                                                    |
-| ------------------ | ------------- | ------------------------------------------------------------------------------- |
-| Likes              | None          | No limit ([decision 14](../requirements.md#6-decisions))                        |
-| Your own lists     | 100           | **New list** is disabled with "You've reached 100 lists."                       |
-| Titles in one list | 1,000         | That list is disabled in the list menu with "This list is full (1,000 titles)." |
-| List name          | 50 characters | The field stops accepting characters and shows the count                        |
+| What               | Limit         | At the limit                                              |
+| ------------------ | ------------- | --------------------------------------------------------- |
+| Likes              | None          | No limit ([decision 14](../requirements.md#6-decisions))  |
+| Your own lists     | 100           | **New list** is disabled with "You've reached 100 lists." |
+| Titles in one list | None          | No limit, as for Likes (below)                            |
+| List name          | 50 characters | The field stops accepting characters and shows the count  |
 
-Grids show 20 titles and add 30 with each **Show more** (decision 18), so a list of 1,000 titles opens as fast
-as one of 20.
+Grids show 20 titles and add 30 with each **Show more** (decision 18), so a list of thousands of titles opens
+as fast as one of 20. A script adding titles in bulk is slowed by the request limit (decision 16), the same
+protection Likes have.
 
 ## Syncing
 

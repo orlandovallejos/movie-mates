@@ -828,7 +828,8 @@ const SAMPLE = [
  *   (16), `n` (how many; two rows by default), `maxY`, `offset` (where in SAMPLE to start), `liked` (the
  *   indexes with a filled heart, [1, 4]) or `allLiked`, `heart` (false or 'disabled' for all), `hover`
  *   (desktop and web: the index under the pointer, -1 for none), `menuOn` (the index with its menu open),
- *   and `skeleton`, `plain`, `textSize`, `wrapTitle`, `rowExtra` (the room for the text, 48).
+ *   `badges` (the match badge's initial, by index, such as { 2: 'S' }), and `skeleton`, `plain`,
+ *   `textSize`, `wrapTitle`, `rowExtra` (the room for the text, 48).
  * @returns {{ h: number, cols: number, pw: number }} The height it takes, the columns, the poster width.
  * @example
  * grid(d, 0, 0, 976, { n: 12 });
@@ -866,6 +867,7 @@ export function grid(d, x, y, w, o = {}) {
       textSize: o.textSize,
       wrapTitle: o.wrapTitle,
       menu: o.menuOn === i,
+      badgeAvatar: o.badges?.[i],
       plain: o.plain,
       hoverable: o.hover !== undefined,
       hovered: o.hover === i || o.menuOn === i,
@@ -1260,8 +1262,9 @@ export const KEYBOARD_H = 291;
  * Draws the phone's keyboard at the bottom of the screen, so the frames show what stays above it.
  *
  * @param {object} s - The phone screen, from `Board.frame`.
- * @param {object} [o] - `kind`: 'email' (letters with @ and .), 'search' (letters, with a Search key) or
- *   'code' (the number pad); `suggestion`: the line above the keys, such as the code from Mail.
+ * @param {object} [o] - `kind`: 'email' (letters with @ and .), 'search' (letters, with a Search key),
+ *   'text' (letters, with Done, for a name) or 'code' (the number pad); `suggestion`: the line above the
+ *   keys, such as the code from Mail.
  * @returns {number} The y of the keyboard's top edge, where content must end.
  * @example
  * keyboard(s, { kind: 'code', suggestion: 'From Mail: 482913' });
@@ -1301,6 +1304,7 @@ export function keyboard(s, o = {}) {
       [
         [o.kind === 'code', 'Keyboard: numbers'],
         [o.kind === 'search', 'Keyboard: letters, with Search'],
+        [o.kind === 'text', 'Keyboard: letters, with Done'],
       ],
       'Keyboard: email (@ .)'
     ),

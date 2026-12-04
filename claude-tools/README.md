@@ -36,7 +36,7 @@ node claude-tools/wireframes/run.mjs
 ```
 
 - It drafts `shell.excalidraw`, `states.excalidraw`, `auth.excalidraw`, `browse.excalidraw`,
-  `kit.excalidrawlib` and `kit.excalidraw`. Name files to draft only those: `node claude-tools/wireframes/run.mjs states.excalidraw`.
+  `likes-and-lists.excalidraw`, `kit.excalidrawlib` and `kit.excalidraw`. Name files to draft only those: `node claude-tools/wireframes/run.mjs states.excalidraw`.
 - `--out <folder>` writes the drafts somewhere else instead, to compare them with the files in the repo.
 - It uses the packages installed for the export script (`npm --prefix scripts/wireframes ci`), so both use
   the same Excalidraw version.
@@ -57,6 +57,7 @@ node claude-tools/wireframes/run.mjs
 | `shell.js`, `states.js` | The frames of `shell.excalidraw` and `states.excalidraw`                          |
 | `auth.js`               | The frames of `auth.excalidraw`: sign-in, onboarding and arriving from an invite  |
 | `browse.js`             | The frames of `browse.excalidraw`: Home, Search, the title and person pages       |
+| `likes.js`              | The frames of `likes-and-lists.excalidraw`: the heart, Likes, adding to lists     |
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |

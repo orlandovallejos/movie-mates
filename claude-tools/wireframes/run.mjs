@@ -1,7 +1,7 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
-// Drafts the wireframes from code: shell, states, auth and browse (.excalidraw), and the kit (kit.excalidrawlib and
-// kit.excalidraw).
+// Drafts the wireframes from code: shell, states, auth, browse and likes-and-lists (.excalidraw), and the kit
+// (kit.excalidrawlib and kit.excalidraw).
 // The drawing code runs in headless Chromium, so text is measured with the fonts Excalidraw uses, and the
 // files are written into docs/design/wireframes.
 //
@@ -36,6 +36,7 @@ const FILES = [
   'kit.excalidraw',
   'auth.excalidraw',
   'browse.excalidraw',
+  'likes-and-lists.excalidraw',
 ];
 // A made-up origin that only exists inside the headless browser; every other request is blocked
 const ORIGIN = 'http://drafts.localhost';
@@ -67,7 +68,7 @@ function sha256(text) {
  * parseArgs(['likes.excalidraw']);
  * // → { out: null, files: [], problems: ['likes.excalidraw: not drafted here; drafted files are
  * //    shell.excalidraw, states.excalidraw, kit.excalidrawlib, kit.excalidraw, auth.excalidraw,
- * //    browse.excalidraw'] }
+ * //    browse.excalidraw, likes-and-lists.excalidraw'] }
  */
 function parseArgs(args) {
   const outAt = args.indexOf('--out');
@@ -122,7 +123,7 @@ function handEdited(names, drafts, fingerprints) {
  * const drafts = await draftAll();
  * Object.keys(drafts);
  * // → ['shell.excalidraw', 'states.excalidraw', 'kit.excalidrawlib', 'kit.excalidraw',
- * //    'auth.excalidraw', 'browse.excalidraw']
+ * //    'auth.excalidraw', 'browse.excalidraw', 'likes-and-lists.excalidraw']
  */
 async function draftAll() {
   const bundle = await build({
