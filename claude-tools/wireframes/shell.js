@@ -578,9 +578,9 @@ export default function buildShell() {
     const rows = [
       { text: 'New list', icon: 'plus' },
       { text: 'Watch later', check: true },
-      { text: 'Binge-watch', check: false },
       { text: 'Horror to watch alone', check: false },
       { text: 'Sunday films', check: true },
+      { text: 'Binge-watch', check: false },
     ];
     ui.menu(d, s.x + 8, y - 8, s.w - 16, rows, {
       rowH: 48,
@@ -594,7 +594,7 @@ export default function buildShell() {
       'One sheet at a time, never a sheet on a sheet. Rows are at least 48 tall.'
     );
     s.note(
-      "Here: the list menu from Add to list (LIST-2). Ticking adds and unticking removes at once; there's no Save."
+      "Here: the list menu from Add to list (LIST-2), the list you added to last first. Ticking adds and unticking removes at once; there's no Save."
     );
   });
 
