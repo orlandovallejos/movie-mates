@@ -444,6 +444,34 @@ export function homeFilters(d, x, y, w, o = {}) {
 }
 
 /**
+ * Draws the filters of Likes and your lists: the Type dropdown from Home (Movies, TV shows or both) and Sort
+ * (LIKE-6, LIST-4).
+ *
+ * @param {import('./lib').Doc} d - The drawing.
+ * @param {number} x - The left edge, or the right edge with `right: true`.
+ * @param {number} y - The top edge.
+ * @param {object} [o] - `type` ('Movies and TV shows'), `sort` ('Date liked'), `open` ('type' or 'sort'),
+ *   `right` (the row ends at x instead of starting there).
+ * @returns {{ typeX: number, sortX: number, end: number, y: number }} Where each dropdown starts, where
+ *   the row ends, and the y under them, where a menu opens.
+ * @example
+ * listFilters(d, 1264, 72, { right: true });
+ * // → { typeX: 919, sortX: 1112, end: 1264, y: 112 }
+ */
+export function listFilters(d, x, y, o = {}) {
+  const size = 14;
+  const type = o.type ?? 'Movies and TV shows';
+  const sort = `Sort: ${o.sort ?? 'Date liked'}`;
+  const typeW = measure(type, size).w + size * 3.4;
+  const sortW = measure(sort, size).w + size * 3.4;
+  const typeX = o.right ? x - sortW - 8 - typeW : x;
+  const sortX = typeX + typeW + 8;
+  dropdown(d, typeX, y, type, { open: o.open === 'type' });
+  dropdown(d, sortX, y, sort, { open: o.open === 'sort' });
+  return { typeX, sortX, end: sortX + sortW, y: y + 40 };
+}
+
+/**
  * Draws the top of Home: the hero edge to edge, a next-step card when there is one, and the line with the
  * heading and the filters. On the phone the logo and the bell sit over the hero, since Home has no title
  * bar of its own.

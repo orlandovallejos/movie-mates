@@ -1242,7 +1242,7 @@ export function phoneHeader(d, x, y, w, o = {}) {
         ['gear', 'more', 'close', 'search', 'people'].includes(r)
       )
         iconButton(d, rx, y + 22, r, { target: 44 });
-      else d.textMid(rx + 18, y + 22, r.text, { size: 16, align: 'right' });
+      else d.textMid(rx + 10, y + 22, r.text, { size: 16, align: 'right' });
       rx -= 44;
     }
     if (o.large) {
