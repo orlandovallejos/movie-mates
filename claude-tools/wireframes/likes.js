@@ -18,13 +18,16 @@ import {
 import { SHOW, cutRow, phoneGrid, titleHeader } from './browse';
 import drawLists from './lists';
 
-/** Your lists in the add menu, in the order they were last changed (LIST-3), with their checkboxes. */
+/**
+ * Your lists in the add menu, with their checkboxes, the one you added to last first (LIST-2). A list
+ * nobody has added to yet, like Binge-watch on the first day, goes by when it was made.
+ */
 const LISTS = [
   { text: 'Watch later', check: true },
-  { text: 'Binge-watch', check: false },
   { text: 'Horror to watch alone', check: false },
   { text: 'Sunday films', check: true },
-  { text: 'Marvel', check: false, muted: true, sub: 'Full' },
+  { text: 'Marvel', check: false },
+  { text: 'Binge-watch', check: false },
 ];
 
 /** The Sort menu's choices (LIKE-6). */
@@ -168,7 +171,7 @@ function burst(d, cx, cy, r) {
  *   (the name being typed: the top row becomes a field with Create and Cancel).
  * @returns {number} Its height.
  * @example
- * addMenu(d, 560, 640, { focus: 5 });
+ * addMenu(d, 560, 640, { focus: 4 });
  * // → 237
  */
 function addMenu(d, x, y, o = {}) {
@@ -427,7 +430,7 @@ export default function buildLikes() {
   B.frame('Title page · add menu · D W · LIST-1 LIST-2', tall, (s) => {
     const { a, add } = titlePage(s, 'Sunday films');
     s.flush();
-    addMenu(d, add.x, add.y + add.h + 4, { focus: 5 });
+    addMenu(d, add.x, add.y + add.h + 4, { focus: 4 });
     ui.message(d, a.x + a.w / 2, s.bottom - 72, 'Added to Sunday films', {
       icon: 'check',
     });
@@ -441,7 +444,7 @@ export default function buildLikes() {
       '▾ opens every list with a checkbox. Ticking adds and unticking removes at once, with no Save; a message confirms each. The menu stays open, so several lists take several clicks.'
     );
     s.note(
-      'New list sits at the top (LIST-1). A full list (1,000 titles) is disabled with "Full"; its tooltip says "This list is full (1,000 titles)." (Limits).'
+      'New list sits at the top (LIST-1). Then your lists, the one you added to last first. The order is set when the menu opens, so rows stay put while you tick; Sunday films moves up next time.'
     );
     s.note("Adding to a list doesn't like the title.");
   });
@@ -469,7 +472,7 @@ export default function buildLikes() {
   B.frame('Title page · add failed · D W · LIST-2', tall, (s) => {
     const { a, add } = titlePage(s);
     s.flush();
-    addMenu(d, add.x, add.y + add.h + 4, { focus: 4 });
+    addMenu(d, add.x, add.y + add.h + 4, { focus: 3 });
     ui.message(d, a.x + a.w / 2, s.bottom - 72, "Couldn't add to the list.", {
       action: 'Try again',
       icon: 'alert',

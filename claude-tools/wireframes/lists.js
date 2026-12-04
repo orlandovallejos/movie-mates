@@ -8,13 +8,16 @@ import * as ui from './ui';
 import { desktopApp, listFilters, pageTitle, phoneApp } from './frames';
 import { phoneGrid } from './browse';
 
-/** Your lists, newest change first (LIST-3): name, count, and how many posters the collage has. */
+/**
+ * Your lists, last used first, in the same order as the add menu (LIST-2, LIST-3): name, count, and how
+ * many posters the collage has.
+ */
 const YOUR_LISTS = [
-  ['Sunday films', '9 titles', 4],
-  ['Horror to watch alone', '12 titles', 4],
   ['Watch later', '14 titles', 4],
+  ['Horror to watch alone', '12 titles', 4],
+  ['Sunday films', '9 titles', 4],
+  ['Marvel', '48 titles', 4],
   ['Binge-watch', '6 titles', 4],
-  ['Marvel', '1,000 titles · Full', 4],
 ];
 
 /** A new account's lists (LIST-10). */
@@ -316,7 +319,7 @@ export default function drawLists(B, d) {
   B.frame('Your lists · D W · LIST-1 LIST-3 LIST-10', 'desktop', (s) => {
     yourListsDW(s, YOUR_LISTS);
     s.note(
-      'Each list shows a collage of its first four posters, its name and how many titles it has; the newest change comes first (LIST-3).'
+      'Each list shows a collage of its first four posters, its name and how many titles it has. The list you added to last comes first, as in the add menu (LIST-3).'
     );
     s.note(
       'The same "Only you can see your lists" cue as on Likes. Clicking a card opens the list.'
@@ -325,7 +328,7 @@ export default function drawLists(B, d) {
       'New list opens the dialog (shell.excalidraw, Dialog; LIST-1). At 100 lists it is disabled: "You\'ve reached 100 lists."'
     );
     s.note(
-      'Watch later and Binge-watch are ordinary lists: renamed, deleted and counted like the others (LIST-10). Marvel is full (1,000 titles), so the add menu disables it.'
+      'Watch later and Binge-watch are ordinary lists: renamed, deleted and counted like the others (LIST-10). A list has no limit on titles.'
     );
   });
   B.frame('Your lists · M · LIST-3', 'phone', (s) => {

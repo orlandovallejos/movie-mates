@@ -171,6 +171,10 @@ Wireframes: [the add menu](../../design/wireframes/png/likes-and-lists--title-pa
     at once, without a Save button. **New list** at the top creates one right there (LIST-1) and adds the
     title to it.
 - [ ] The list you add to last becomes the main part's list, on every device (stored on the account from M7)
+- [ ] The menu, the phone's list sheet and **Add to list…** show your lists by last used, newest first. Each
+      list stores when you last added a title to it (`lastUsedAt`); a new list starts with the time it was
+      made. Removing a title or renaming the list doesn't change it. The order is set when the menu opens, so
+      rows don't move while you tick.
 - [ ] On posters, the poster's menu has, in this order:
   - **Add to Watch later**, or **Remove from Watch later** when the title is there
   - **Add to** your last used list, by name ("Add to Horror to watch alone"), when it isn't Watch later
@@ -191,7 +195,7 @@ As someone with several lists, I want them all on one screen, so that I can open
 Wireframes: [desktop and web](../../design/wireframes/png/likes-and-lists--your-lists--dw.png), [phone](../../design/wireframes/png/likes-and-lists--your-lists--m.png), [no lists](../../design/wireframes/png/likes-and-lists--your-lists--no-lists--dw.png).
 
 - [ ] Each list shows its name, the number of titles and the first four posters as a small collage
-- [ ] Ordered by the last change, newest first
+- [ ] Ordered by last used, newest first, the same order as the list menu (LIST-2)
 - [ ] The same "Only you can see your lists" cue as on Likes
 - [ ] No lists (only if you deleted the starter lists too): "Make lists for any mood, like "Sunday films" or "Horror to watch alone". Only you see
       them." with **New list**
@@ -279,22 +283,24 @@ Wireframes: [Your lists, desktop and web](../../design/wireframes/png/likes-and-
       the first time the app opens.
 - [ ] They're ordinary lists: you can rename or delete them, and they count toward the limit of 100
 - [ ] A deleted starter list doesn't come back
-- [ ] **Watch later** is the list the add button (LIST-2) starts with
+- [ ] **Watch later** is the list the add button (LIST-2) starts with, so its `lastUsedAt` is set a moment after
+      Binge-watch's and it comes first in the menu and on Your lists
 
 ## Limits
 
-Your own lists have limits high enough that nobody reaches them by normal use, low enough to protect the server
-and the screens. Likes have none.
+The number of lists and the length of a name have limits high enough that nobody reaches them by normal use,
+low enough to protect the server and the screens. Likes and the titles in a list have none.
 
-| What               | Limit         | At the limit                                                                    |
-| ------------------ | ------------- | ------------------------------------------------------------------------------- |
-| Likes              | None          | No limit ([decision 14](../requirements.md#6-decisions))                        |
-| Your own lists     | 100           | **New list** is disabled with "You've reached 100 lists."                       |
-| Titles in one list | 1,000         | That list is disabled in the list menu with "This list is full (1,000 titles)." |
-| List name          | 50 characters | The field stops accepting characters and shows the count                        |
+| What               | Limit         | At the limit                                              |
+| ------------------ | ------------- | --------------------------------------------------------- |
+| Likes              | None          | No limit ([decision 14](../requirements.md#6-decisions))  |
+| Your own lists     | 100           | **New list** is disabled with "You've reached 100 lists." |
+| Titles in one list | None          | No limit, as for Likes (below)                            |
+| List name          | 50 characters | The field stops accepting characters and shows the count  |
 
-Grids show 20 titles and add 30 with each **Show more** (decision 18), so a list of 1,000 titles opens as fast
-as one of 20.
+Grids show 20 titles and add 30 with each **Show more** (decision 18), so a list of thousands of titles opens
+as fast as one of 20. A script adding titles in bulk is slowed by the request limit (decision 16), the same
+protection Likes have.
 
 ## Syncing
 
