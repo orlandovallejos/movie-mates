@@ -2,8 +2,9 @@
 //
 // matching.excalidraw (#159), part 4: notifications. The list (NOTIF-5) and where notifications arrive on
 // each client (NOTIF-4): a system notification on desktop, a message in the page on the web, push on the
-// phone and the permission it asks for first. connections.js calls drawNotifications after drawPick. The bell and the first look at the panel are in shell.excalidraw. Every frame has a "Privacy:"
-// note, checked against P1 to P6 in matching.md.
+// phone and the permission it asks for first. connections.js calls drawNotifications after drawPick.
+// The bell and the first look at the panel are in shell.excalidraw. Every frame has a "Privacy:" note,
+// checked against P1 to P6 in matching.md.
 import { C, measure, wrap } from './lib';
 import * as ui from './ui';
 import { desktopApp, homeHeader, phoneApp } from './frames';
@@ -146,7 +147,9 @@ function phoneList(s, o = {}) {
   const hh = ui.phoneHeader(d, a.x, a.y, a.w, {
     back: 'Home',
     title: 'Notifications',
-    right: o.empty ? [] : [{ text: 'Mark all read' }],
+    // The large title leaves the top row free for "Mark all as read", which crowds a centered title
+    large: true,
+    right: o.empty ? [] : [{ text: 'Mark all as read' }],
   });
   if (o.empty) {
     emptyList(d, a.x + a.w / 2, a.y + 220, a.w - 64);
@@ -169,7 +172,12 @@ function phoneList(s, o = {}) {
  * @param {object} n - `title` (bold first line), `text`, `when`, `poster` (draw one).
  * @returns {number} Its height.
  * @example
- * systemCard(d, 900, 60, 360, { title: 'New match with Sam', text: 'Dune: Part Two', when: 'now', poster: true });
+ * systemCard(d, 900, 60, 360, {
+ *   title: 'New match with Sam',
+ *   text: 'Dune: Part Two',
+ *   when: 'now',
+ *   poster: true,
+ * });
  * // → 91.5 (one line of text)
  */
 function systemCard(d, x, y, w, n) {
@@ -216,7 +224,7 @@ export default function drawNotifications(B, d) {
       'The last 30 days, newest first. Matches with the same person within 10 minutes are one entry: "3 new matches with Sam: Dune: Part Two, Past Lives and 1 more" (NOTIF-3). Each person is grouped on their own.'
     );
     s.note(
-      'Opening an entry marks it read and goes where its notification goes: a match to the shared list with the title highlighted, an accepted invite to the new list. Mark all as read clears the dots and the bell.'
+      'Opening an entry marks it read and goes where its notification goes: a match to the shared list with the title highlighted, an accepted invite to the new list. A grouped entry rings its newest title; the others already show New. Mark all as read clears the dots and the bell.'
     );
     s.note(
       "Robin is muted: Robin's entries still appear, with the struck-through bell, but never count as unread (CONN-2). A connection that ends takes its entries with it (P5)."
@@ -238,7 +246,7 @@ export default function drawNotifications(B, d) {
   B.frame('Notifications · M · NOTIF-3 NOTIF-5', 'phone', (s) => {
     phoneList(s);
     s.note(
-      'A full screen from the bell on Home and Matches. Mark all read sits in the header; the entries are larger, for a finger.'
+      'A full screen from the bell on Home and Matches. Mark all as read sits in the header; the entries are larger, for a finger.'
     );
     s.note(
       'Read on one device means read on all of them: the phone, the desktop app and the web share the dots (NOTIF-4).'
@@ -278,7 +286,7 @@ export default function drawNotifications(B, d) {
         'Clicking it brings Movie Mates to the front, on the screen it was on, and opens the shared list with Dune: Part Two highlighted (NOTIF-1).'
       );
       s.note(
-        'Privacy: the text says only the match and the person, so it is safe on a shared screen. It never says when Sam liked it (P2).'
+        'Privacy: it names only the person and the matched title, never when Sam liked it (P2). macOS and Windows can hold notifications back while the screen is shared.'
       );
     }
   );
@@ -303,7 +311,7 @@ export default function drawNotifications(B, d) {
         "The web has no browser push in the first version. While a tab is open, a match shows as a message at the bottom for 6 seconds, and the bell's number goes up."
       );
       s.note(
-        'Open goes to the shared list with the title highlighted. Screen readers hear the message once, politely, without moving focus.'
+        'Open goes to the shared list with the title highlighted. Screen readers hear the message once, politely, without moving focus. The same entry stays in the list, so nothing is lost when the message goes.'
       );
       s.note('Privacy: the same words as the system notification (P2).');
     },
@@ -340,7 +348,7 @@ export default function drawNotifications(B, d) {
         'Tapping one opens the app on that shared list, with the title highlighted; for an invite, on the new list (NOTIF-1, NOTIF-2).'
       );
       s.note(
-        'Muted people send no push (CONN-2), and Settings → Notifications can turn off each kind (SET-3).'
+        "A muted connection's matches send no push (CONN-2), and Settings → Notifications can turn off each kind (SET-3)."
       );
       s.note(
         'Privacy: a lock screen is seen by others, so the push names only the person and the titles, never a count of Likes (P1). The system can hide the text until the phone is unlocked.'
@@ -401,7 +409,10 @@ export default function drawNotifications(B, d) {
         'Opened from a notification: the shared list, scrolled to the title, with a ring around it for a few seconds. With reduced motion the ring stays until you move on (A11Y-8).'
       );
       s.note(
-        'If the title is already in Watched, or filters hide it, the list opens with the filters cleared and the title in view.'
+        'The phone opens the same list with the same ring. The bell says 2 because opening this notification marked its own entry read.'
+      );
+      s.note(
+        'If the title is already in Watched, or filters hide it, the list opens with the filters cleared and the title in view. If it left the list (one of you unliked it), the list opens without a ring and says nothing more (P1).'
       );
       s.note('Privacy: as on the shared list (P1, P2).');
     }
