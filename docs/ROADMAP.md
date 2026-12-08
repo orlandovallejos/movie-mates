@@ -196,9 +196,10 @@ clients exist and it is clearer what is missing, and record it in an ADR.
 Milestones are ordered: foundation and safety first, then the shared structure, then features and clients.
 Each one has a clear "done when", so it's obvious when it can close. M0–M3 are done; the rest is the plan.
 
-The [feature map](product/requirements.md#4-feature-map) gives every first-version feature the milestone that
-builds it first, and each story repeats it. "Done when" names those features, so a milestone can't close
-without them.
+The [feature map](product/requirements.md#4-feature-map) is the full list of what each milestone builds:
+every first-version feature has the milestone that builds it first, and each story repeats it. A milestone
+closes when its rows there are done. "Done when" names the main ones, so the table alone shows what each
+milestone is for.
 
 |     | Milestone                                                                                   | Goal                                                          | Done when                                                                                                                                                                                                                                                                                                       |
 | --- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
