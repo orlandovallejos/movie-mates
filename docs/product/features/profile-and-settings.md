@@ -116,7 +116,7 @@ find them when I need them.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png).
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png); what its actions open: [Delete account](../../design/wireframes/png/profile-and-settings--delete-account--dw.png), [with the code](../../design/wireframes/png/profile-and-settings--delete-account--code--dw.png), [on the phone](../../design/wireframes/png/profile-and-settings--delete-account--m.png), [Download my data](../../design/wireframes/png/profile-and-settings--download-my-data--dw.png), [on the phone](../../design/wireframes/png/profile-and-settings--download-my-data--m.png).
 
 - [ ] **Email:** shown, read only (changing it is AUTH-16, later)
 - [ ] **Sign-in methods:** the ones used so far (email link, Google, Apple), read only (AUTH-10)

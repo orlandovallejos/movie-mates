@@ -28,7 +28,7 @@ export const GROUPS = [
  * toggle(d, 900, 200, true);
  * // → 40
  */
-export function toggle(d, x, cy, on, o = {}) {
+function toggle(d, x, cy, on, o = {}) {
   const w = o.phone ? 51 : 40;
   const h = o.phone ? 31 : 22;
   d.group(() => {
@@ -179,11 +179,12 @@ export function section(d, x, y, text, o = {}) {
  * @param {string} group - The picked group, one of GROUPS.
  * @param {object} [o] - `groups` (the groups to list; all of GROUPS by default), `beforeAccounts` (M5 and
  *   M6: the sidebar has no Matches, Connections, bell or Alex).
- * @returns {{ x: number, y: number, w: number }} Where the group's rows start, and their width.
+ * @returns {{ x: number, y: number, w: number, app: object }} Where the group's rows start, their width,
+ *   and `app`, the content area beside the sidebar (from `desktopApp`).
  * @example
  * // in a desktop frame at (16, 16)
  * settingsDW(s, 'Account');
- * // → { x: 536, y: 161, w: 560 }
+ * // → { x: 536, y: 161, w: 560, app: { x: 256, y: 44, w: 1040, h: 772, bottom: 816 } }
  */
 export function settingsDW(s, group, o = {}) {
   const { d } = s;
@@ -204,7 +205,7 @@ export function settingsDW(s, group, o = {}) {
   });
   const px = x + 248;
   d.text(px, top, group, { size: 22 });
-  return { x: px, y: top + 48, w: 560 };
+  return { x: px, y: top + 48, w: 560, app: a };
 }
 
 /**
@@ -230,9 +231,11 @@ export function settingsM(s, title) {
  * Delete account set apart at the end (SET-2).
  *
  * @param {object} s - The desktop screen, from `Board.frame`.
- * @returns {void}
+ * @returns {ReturnType<typeof settingsDW>} The rows' place, and the content area, from `settingsDW`.
  * @example
- * accountDW(s);
+ * // in a desktop frame at (16, 16)
+ * accountDW(s).app;
+ * // → { x: 256, y: 44, w: 1040, h: 772, bottom: 816 }, after drawing the 5 rows
  */
 export function accountDW(s) {
   const { d } = s;
@@ -257,6 +260,7 @@ export function accountDW(s) {
     buttonIcon: 'trash',
     last: true,
   });
+  return c;
 }
 
 /**
@@ -266,6 +270,7 @@ export function accountDW(s) {
  * @returns {void}
  * @example
  * accountM(s);
+ * // draws the 5 rows under Back to Settings, with Delete account set apart at the end
  */
 export function accountM(s) {
   const { d } = s;

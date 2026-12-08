@@ -86,6 +86,7 @@ function downloadFirst(d, x, y, w, o = {}) {
  * @returns {void}
  * @example
  * deleteDW(d, 288, 112, 560, { code: true });
+ * // draws the page with the code typed in, Send a new code waiting, and Delete account
  */
 function deleteDW(d, x, y, w, o = {}) {
   let yy = pageTitle(d, x, y, 'Delete your account');
@@ -99,7 +100,14 @@ function deleteDW(d, x, y, w, o = {}) {
       size: 13,
       color: C.muted,
     });
-    yy += 40;
+    yy += 28;
+    // As on sign-in (AUTH-3): ready 30 seconds after the code was sent
+    ui.button(d, x, yy, 'Send a new code in 0:24', {
+      variant: 'ghost',
+      size: 'sm',
+      disabled: true,
+    });
+    yy += 52;
   } else {
     d.text(
       x,
@@ -305,7 +313,7 @@ export default function drawAccount(B) {
       'Download my data is offered first (AUTH-15). Until it comes in M11, the box isn’t there.'
     );
     s.note(
-      'Send code emails a fresh 6-digit code. If you signed up with Google only, the button is Continue with Google instead: a fresh sign-in does the same job.'
+      'Send code emails a fresh 6-digit code. If you sign in only with Google, or with Apple on iOS, the button is Continue with Google or Continue with Apple instead: a fresh sign-in does the same job.'
     );
     s.note(
       'Cancel has the focus and goes back to Settings. So does Back, and Escape.'
@@ -329,7 +337,10 @@ export default function drawAccount(B) {
       'Delete account stays disabled until the 6 digits are in. Pressing Enter in the field doesn’t delete; only the button does.'
     );
     s.note(
-      'The code works once, for 15 minutes, like the sign-in code. A wrong or old one says so under the field (AUTH-5), and nothing is deleted.'
+      'The code works once, for 15 minutes, like the sign-in code. A wrong or old one says so under the field (AUTH-5), and nothing is deleted. After 3 wrong codes the code stops working and the page asks you to send a new one.'
+    );
+    s.note(
+      'Send a new code is ready 30 seconds after the last one was sent, with a countdown until then, as on sign-in (AUTH-3).'
     );
     s.note(
       'Deleting is immediate. The app signs out on every device and shows the welcome screen with "Your account was deleted." in its notice line, as Welcome · Google cancelled shows (auth.excalidraw).'
@@ -355,7 +366,16 @@ export default function drawAccount(B) {
     y += bullets(d, x, y, w, LOST, 15) + 12;
     y += downloadFirst(d, x, y, w, { phone: true }) + 20;
     y += codeField(d, x, y, w, { value: '482931' }) + 8;
-    d.text(x, y, `Sent to ${EMAIL}.`, { size: 13, color: C.muted });
+    y += d.text(x, y, `Sent to ${EMAIL}. It works once, for 15 minutes.`, {
+      size: 13,
+      color: C.muted,
+      wrap: w,
+    }).height;
+    ui.button(d, x - 8, y + 8, 'Send a new code in 0:24', {
+      variant: 'ghost',
+      size: 'sm',
+      disabled: true,
+    });
     ui.button(d, x, s.bottom - 34 - 48 - 12 - 48, 'Delete account', {
       variant: 'destructive',
       icon: 'trash',
@@ -374,13 +394,18 @@ export default function drawAccount(B) {
       'Delete account is disabled until the 6 digits are in, so the screen opens with nothing that can delete. Cancel and Back leave without deleting.'
     );
     s.note(
+      'Delete account sits above Cancel, as stacked full-width buttons go on iOS and Android: the action first, the way out under it, nearest the thumb.'
+    );
+    s.note(
+      'Send a new code, wrong codes and the 15 minutes work as on desktop and web.'
+    );
+    s.note(
       'Required by Apple and Google: deleting must be possible inside the app (AUTH-14).'
     );
     s.note('Privacy: as on desktop and web.');
   });
   B.frame('Download my data · D W · AUTH-15', 'desktop', (s) => {
-    accountDW(s);
-    const a = { x: s.x + 240, w: s.w - 240 };
+    const { app: a } = accountDW(s);
     ui.message(
       d,
       a.x + a.w / 2,
@@ -497,6 +522,9 @@ export default function drawAccount(B) {
       );
       s.note(
         "On the phone the question is the system's own alert, with the same words; the platform marks the destructive button its way."
+      );
+      s.note(
+        'Privacy: a question names only the thing it is about. Ending a connection tells Sam only that it ended, never why (CONN-3).'
       );
     },
     { bare: true }
