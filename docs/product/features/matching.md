@@ -221,6 +221,8 @@ like something.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--it-s-a-match--dw.png), [several people, phone](../../design/wireframes/png/matching--it-s-a-match--several-people--m.png).
+
 - [ ] When you like a title your connection already likes, it goes onto your shared list at once
 - [ ] A short celebration appears over the screen, with an animation (a burst of hearts or stars around the
       poster): "It's a match with Sam!" ([decision 13](../requirements.md#6-decisions))
@@ -291,7 +293,7 @@ watching.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-Wireframes: [disabled, nothing fits](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
+Wireframes: [desktop and web](../../design/wireframes/png/matching--pick-one-for-us--dw.png), [only one, phone](../../design/wireframes/png/matching--pick-one-for-us--only-one--m.png), [disabled](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
 
 - [ ] Picks at random from the matches that fit the current filters, never from Watched
 - [ ] Shows the pick large: poster, title, runtime, where to watch, **Trailer**, **Open** and **Pick
@@ -309,7 +311,7 @@ something to watch.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-Wireframes: [poster menu](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--poster-menu--shared-list--m.png).
+Wireframes: [poster menu](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--poster-menu--shared-list--m.png), [on the pick](../../design/wireframes/png/matching--pick-one-for-us--dw.png).
 
 - [ ] **Mark as watched** from the poster's menu on the shared list, from "pick one for us" and from the title
       page's match chip
