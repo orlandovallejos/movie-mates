@@ -32,6 +32,8 @@ const ICONS = [
   'trash',
   'sort',
   'refresh',
+  'camera',
+  'external',
 ];
 
 /**

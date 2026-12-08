@@ -107,7 +107,7 @@ function underline(d, x, y, label, size) {
  * settingRow(d, 520, 200, 600, 'New matches', { toggle: true });
  * // → 52
  * settingRow(d, 520, 200, 600, 'Email', { sub: 'alex@example.com' });
- * // → 60
+ * // → 63
  */
 function settingRow(d, x, y, w, label, o = {}) {
   const size = o.phone ? 17 : 15;
@@ -147,7 +147,7 @@ function settingRow(d, x, y, w, label, o = {}) {
       });
     } else {
       if (o.chevron || o.link) {
-        ui.icon(d, 'forward', rx - 8, cy, 16, {
+        ui.icon(d, o.link ? 'external' : 'forward', rx - 8, cy, 16, {
           color: C.muted,
         });
         rx -= 24;
@@ -194,17 +194,20 @@ function section(d, x, y, text, o = {}) {
  *
  * @param {object} s - The desktop screen, from `Board.frame`.
  * @param {string} group - The picked group, one of GROUPS.
- * @param {object} [o] - `groups` (the groups to list; all of GROUPS by default), `signedOut` (no account
- *   yet: the sidebar has no Alex).
+ * @param {object} [o] - `groups` (the groups to list; all of GROUPS by default), `beforeAccounts` (M5 and
+ *   M6: the sidebar has no Matches, Connections, bell or Alex).
  * @returns {{ x: number, y: number, w: number }} Where the group's rows start, and their width.
  * @example
  * // in a desktop frame at (16, 16)
  * settingsDW(s, 'Account');
- * // → { x: 552, y: 148, w: 560 }
+ * // → { x: 536, y: 161, w: 560 }
  */
 function settingsDW(s, group, o = {}) {
   const { d } = s;
-  const a = desktopApp(s, { active: 'Settings' });
+  const a = desktopApp(s, {
+    active: 'Settings',
+    account: o.beforeAccounts ? false : undefined,
+  });
   const x = a.x + 32;
   const top = pageTitle(d, x, a.y + 16, 'Settings');
   const groups = o.groups ?? GROUPS;
@@ -275,7 +278,7 @@ function count(d, x, y, w, n, label, o = {}) {
  * @returns {number} The y under it.
  * @example
  * profileHeader(d, 288, 68, 976);
- * // → 172
+ * // → 156
  */
 function profileHeader(d, x, y, w, o = {}) {
   const size = o.phone ? 72 : 88;
@@ -403,7 +406,7 @@ function profile(s, o = {}) {
  * @param {number} x - The left edge.
  * @param {number} y - The top edge.
  * @param {number} w - The width.
- * @param {object} [o] - `error` (the failed upload's message), `phone`.
+ * @param {object} [o] - `error` (the failed upload's message).
  * @returns {number} The y under it.
  * @example
  * editProfile(d, 452, 196, 376);
@@ -566,7 +569,7 @@ export default function buildProfile() {
       title: 'Edit profile',
       right: [{ text: 'Save' }],
     });
-    editProfile(d, a.x + 16, a.y + 64, a.w - 32, { phone: true });
+    editProfile(d, a.x + 16, a.y + 64, a.w - 32);
     s.note(
       'A full screen, opened from Edit profile. Cancel leaves without saving; Save keeps the name and photo.'
     );
@@ -712,6 +715,9 @@ export default function buildProfile() {
     );
     s.note(
       'Here the system has notifications turned off for the app: the row says so and links to the system settings, instead of showing a switch that pretends to be on.'
+    );
+    s.note(
+      'On the web the How row is In-app messages, a switch that is on by default: there is no browser push in the first version, so there are no system settings to link to.'
     );
     s.note(
       'Muted connections lists everyone you muted, each with Unmute (CONN-2). Turning everything off keeps the notification list in the app (NOTIF-5).'
@@ -997,6 +1003,7 @@ export default function buildProfile() {
   B.frame('Settings · before accounts · D W · SET-1', 'desktop', (s) => {
     const c = settingsDW(s, 'Content', {
       groups: ['Content', 'Appearance', 'About'],
+      beforeAccounts: true,
     });
     let { y } = c;
     y += settingRow(d, c.x, y, c.w, 'Language for titles and descriptions', {

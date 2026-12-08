@@ -21864,6 +21864,268 @@
       "id": "kit-80",
       "status": "published",
       "created": 1,
+      "name": "Icon · camera",
+      "elements": [
+        {
+          "id": "kit-i1",
+          "type": "line",
+          "x": 1,
+          "y": 5.5,
+          "width": 18,
+          "height": 15,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 1.5,
+          "strokeStyle": "solid",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "kit-i0"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 756245092,
+          "version": 1,
+          "versionNonce": 756245092,
+          "isDeleted": false,
+          "boundElements": null,
+          "updated": 1,
+          "link": null,
+          "locked": false,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6.5,
+              -3
+            ],
+            [
+              11.5,
+              -3
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              18,
+              0
+            ],
+            [
+              18,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "lastCommittedPoint": null,
+          "startBinding": null,
+          "endBinding": null,
+          "startArrowhead": null,
+          "endArrowhead": null,
+          "polygon": true
+        },
+        {
+          "id": "kit-i2",
+          "type": "ellipse",
+          "x": 6.4,
+          "y": 7.4,
+          "width": 7.199999999999999,
+          "height": 7.199999999999999,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 1.5,
+          "strokeStyle": "solid",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "kit-i0"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 1403038298,
+          "version": 1,
+          "versionNonce": 1403038298,
+          "isDeleted": false,
+          "boundElements": null,
+          "updated": 1,
+          "link": null,
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "kit-81",
+      "status": "published",
+      "created": 1,
+      "name": "Icon · external",
+      "elements": [
+        {
+          "id": "kit-i4",
+          "type": "line",
+          "x": 9.5,
+          "y": 3,
+          "width": 15,
+          "height": 15,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 1.5,
+          "strokeStyle": "solid",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "kit-i3"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 1494230426,
+          "version": 1,
+          "versionNonce": 1494230426,
+          "isDeleted": false,
+          "boundElements": null,
+          "updated": 1,
+          "link": null,
+          "locked": false,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              -7.5,
+              0
+            ],
+            [
+              -7.5,
+              15
+            ],
+            [
+              7.5,
+              15
+            ],
+            [
+              7.5,
+              7.5
+            ]
+          ],
+          "lastCommittedPoint": null,
+          "startBinding": null,
+          "endBinding": null,
+          "startArrowhead": null,
+          "endArrowhead": null
+        },
+        {
+          "id": "kit-i5",
+          "type": "line",
+          "x": 9,
+          "y": 11,
+          "width": 9.5,
+          "height": 9.5,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 1.5,
+          "strokeStyle": "solid",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "kit-i3"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 857001764,
+          "version": 1,
+          "versionNonce": 857001764,
+          "isDeleted": false,
+          "boundElements": null,
+          "updated": 1,
+          "link": null,
+          "locked": false,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              9.5,
+              -9.5
+            ]
+          ],
+          "lastCommittedPoint": null,
+          "startBinding": null,
+          "endBinding": null,
+          "startArrowhead": null,
+          "endArrowhead": null
+        },
+        {
+          "id": "kit-i6",
+          "type": "line",
+          "x": 13,
+          "y": 1.5,
+          "width": 5.5,
+          "height": 5.5,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 1.5,
+          "strokeStyle": "solid",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "kit-i3"
+          ],
+          "frameId": null,
+          "roundness": null,
+          "seed": 455827119,
+          "version": 1,
+          "versionNonce": 455827119,
+          "isDeleted": false,
+          "boundElements": null,
+          "updated": 1,
+          "link": null,
+          "locked": false,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5.5,
+              0
+            ],
+            [
+              5.5,
+              5.5
+            ]
+          ],
+          "lastCommittedPoint": null,
+          "startBinding": null,
+          "endBinding": null,
+          "startArrowhead": null,
+          "endArrowhead": null
+        }
+      ]
+    },
+    {
+      "id": "kit-82",
+      "status": "published",
+      "created": 1,
       "name": "Rounded toggle (ON) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
       "elements": [
         {
@@ -21927,7 +22189,7 @@
       ]
     },
     {
-      "id": "kit-81",
+      "id": "kit-83",
       "status": "published",
       "created": 1,
       "name": "Rounded toggle (OFF) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
@@ -21993,7 +22255,7 @@
       ]
     },
     {
-      "id": "kit-82",
+      "id": "kit-84",
       "status": "published",
       "created": 1,
       "name": "Checkbox (text+icon) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
@@ -22067,7 +22329,7 @@
       ]
     },
     {
-      "id": "kit-83",
+      "id": "kit-85",
       "status": "published",
       "created": 1,
       "name": "Selected checkbox (text+icon) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
@@ -22189,7 +22451,7 @@
       ]
     },
     {
-      "id": "kit-84",
+      "id": "kit-86",
       "status": "published",
       "created": 1,
       "name": "Radio button (text+icon) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
@@ -22263,7 +22525,7 @@
       ]
     },
     {
-      "id": "kit-85",
+      "id": "kit-87",
       "status": "published",
       "created": 1,
       "name": "Selected radio button (text+icon) · from Basic UX/wireframing elements (Gabriela Macakova, MIT)",
