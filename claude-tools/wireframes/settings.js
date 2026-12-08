@@ -224,3 +224,71 @@ export function settingsM(s, title) {
   const hh = ui.phoneHeader(d, a.x, a.y, a.w, { back: 'Settings', title });
   return { x: a.x + 16, y: a.y + hh + 16, w: a.w - 32 };
 }
+
+/**
+ * Draws Settings → Account on desktop and web: email, sign-in methods, Sign out, Download my data, and
+ * Delete account set apart at the end (SET-2).
+ *
+ * @param {object} s - The desktop screen, from `Board.frame`.
+ * @returns {void}
+ * @example
+ * accountDW(s);
+ */
+export function accountDW(s) {
+  const { d } = s;
+  const c = settingsDW(s, 'Account');
+  let { y } = c;
+  y += settingRow(d, c.x, y, c.w, 'Email', { sub: 'alex@example.com' });
+  y += settingRow(d, c.x, y, c.w, 'Sign-in methods', {
+    sub: 'Email link, Google',
+  });
+  y += settingRow(d, c.x, y, c.w, 'Sign out', {
+    sub: 'Removes your data from this device. Other devices stay signed in.',
+    button: 'Sign out',
+  });
+  y += settingRow(d, c.x, y, c.w, 'Download my data', {
+    sub: 'A file with your profile, Likes, lists and matches',
+    button: 'Download',
+  });
+  settingRow(d, c.x, y + 24, c.w, 'Delete account', {
+    sub: 'Deletes everything, for good',
+    button: 'Delete account…',
+    buttonVariant: 'destructive',
+    buttonIcon: 'trash',
+    last: true,
+  });
+}
+
+/**
+ * Draws Settings → Account on the phone, with the same rows as on desktop and web (SET-2).
+ *
+ * @param {object} s - The phone screen, from `Board.frame`.
+ * @returns {void}
+ * @example
+ * accountM(s);
+ */
+export function accountM(s) {
+  const { d } = s;
+  const c = settingsM(s, 'Account');
+  let { y } = c;
+  y += settingRow(d, c.x, y, c.w, 'Email', {
+    sub: 'alex@example.com',
+    phone: true,
+  });
+  y += settingRow(d, c.x, y, c.w, 'Sign-in methods', {
+    sub: 'Email link, Google',
+    phone: true,
+  });
+  y += settingRow(d, c.x, y, c.w, 'Sign out', { phone: true });
+  y += settingRow(d, c.x, y, c.w, 'Download my data', {
+    chevron: true,
+    phone: true,
+    last: true,
+  });
+  settingRow(d, c.x, y + 32, c.w, 'Delete account', {
+    chevron: true,
+    phone: true,
+    destructive: true,
+    last: true,
+  });
+}

@@ -1,12 +1,21 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
-// profile-and-settings.excalidraw (#160), part 1: your profile, editing it, and every settings group, on
-// desktop and web and on the phone. The account actions (delete your account, download your data) and the
-// confirmation dialogs come in part 2.
+// profile-and-settings.excalidraw (#160): your profile, editing it, and every settings group, on desktop
+// and web and on the phone. account.js adds deleting your account, downloading your data and the
+// confirmations.
 import { C, Doc, measure, wrap } from './lib';
 import * as ui from './ui';
 import { Board, desktopApp, phoneApp } from './frames';
-import { GROUPS, section, settingRow, settingsDW, settingsM } from './settings';
+import drawAccount from './account';
+import {
+  accountDW,
+  accountM,
+  GROUPS,
+  section,
+  settingRow,
+  settingsDW,
+  settingsM,
+} from './settings';
 
 /** Alex's own lists, as on Likes and lists (LIST-10 puts Watch later and Binge-watch first). */
 const LISTS = [
@@ -278,7 +287,7 @@ function editProfile(d, x, y, w, o = {}) {
  * @returns {import('./lib').Doc} The drawing.
  * @example
  * buildProfile().elements.filter((e) => e.type === 'frame').length;
- * // → 17
+ * // → 23
  */
 export default function buildProfile() {
   const d = new Doc('profile');
@@ -394,27 +403,7 @@ export default function buildProfile() {
     'Groups in a side list on desktop and web; one screen per group on the phone. Changes apply at once: there is no Save (SET-1).'
   );
   B.frame('Settings · Account · D W · SET-1 SET-2 AUTH-13', 'desktop', (s) => {
-    const c = settingsDW(s, 'Account');
-    let { y } = c;
-    y += settingRow(d, c.x, y, c.w, 'Email', { sub: 'alex@example.com' });
-    y += settingRow(d, c.x, y, c.w, 'Sign-in methods', {
-      sub: 'Email link, Google',
-    });
-    y += settingRow(d, c.x, y, c.w, 'Sign out', {
-      sub: 'Removes your data from this device. Other devices stay signed in.',
-      button: 'Sign out',
-    });
-    y += settingRow(d, c.x, y, c.w, 'Download my data', {
-      sub: 'A file with your profile, Likes, lists and matches',
-      button: 'Download',
-    });
-    settingRow(d, c.x, y + 24, c.w, 'Delete account', {
-      sub: 'Deletes everything, for good',
-      button: 'Delete account…',
-      buttonVariant: 'destructive',
-      buttonIcon: 'trash',
-      last: true,
-    });
+    accountDW(s);
     s.note(
       'Groups in the order of SET-1: Account, Notifications, Content, Appearance, About. Desktop app joins later (SET-12).'
     );
@@ -449,28 +438,7 @@ export default function buildProfile() {
     s.note('Privacy: no setting is ever visible to a connection.');
   });
   B.frame('Settings · Account · M · SET-2 AUTH-13', 'phone', (s) => {
-    const c = settingsM(s, 'Account');
-    let { y } = c;
-    y += settingRow(d, c.x, y, c.w, 'Email', {
-      sub: 'alex@example.com',
-      phone: true,
-    });
-    y += settingRow(d, c.x, y, c.w, 'Sign-in methods', {
-      sub: 'Email link, Google',
-      phone: true,
-    });
-    y += settingRow(d, c.x, y, c.w, 'Sign out', { phone: true });
-    y += settingRow(d, c.x, y, c.w, 'Download my data', {
-      chevron: true,
-      phone: true,
-      last: true,
-    });
-    settingRow(d, c.x, y + 32, c.w, 'Delete account', {
-      chevron: true,
-      phone: true,
-      destructive: true,
-      last: true,
-    });
+    accountM(s);
     s.note(
       'Sign out acts at once, with no confirmation (AUTH-13), then shows the welcome screen.'
     );
@@ -814,5 +782,7 @@ export default function buildProfile() {
     );
     s.note('Privacy: nothing leaves the device.');
   });
+
+  drawAccount(B);
   return d;
 }

@@ -242,7 +242,7 @@ As someone who doesn't need a list anymore, I want to delete it, so that my list
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M6 (D), M8 (W), M9 (M)
 
-Wireframes: [the list page's menu](../../design/wireframes/png/likes-and-lists--a-list--menu--dw.png), [asking first, desktop and web](../../design/wireframes/png/shell--confirmation--dw.png), [asking first, phone](../../design/wireframes/png/shell--confirmation--m.png), [Undo, phone](../../design/wireframes/png/likes-and-lists--deleted--m.png).
+Wireframes: [the list page's menu](../../design/wireframes/png/likes-and-lists--a-list--menu--dw.png), [asking first, desktop and web](../../design/wireframes/png/shell--confirmation--dw.png), [asking first, phone](../../design/wireframes/png/shell--confirmation--m.png), [Undo, phone](../../design/wireframes/png/likes-and-lists--deleted--m.png), [next to the other confirmations](../../design/wireframes/png/profile-and-settings--confirmations--dwm.png).
 
 - [ ] From the list page's menu, as a destructive action
 - [ ] A list with titles asks first: "Delete "Horror to watch alone"? The list and its 12 titles will be

@@ -237,7 +237,7 @@ As someone on a shared computer, I want to sign out, so that the next person can
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
-Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png).
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png), [why it asks nothing](../../design/wireframes/png/profile-and-settings--confirmations--dwm.png).
 
 - [ ] In Settings → Account, and on desktop also in the app menu
 - [ ] No confirmation: signing back in takes a minute, and an extra dialog doesn't protect anything
@@ -253,6 +253,8 @@ As someone who no longer wants to use the app, I want to delete my account from 
 gone without emailing anyone.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--delete-account--dw.png), [with the code](../../design/wireframes/png/profile-and-settings--delete-account--code--dw.png), [phone](../../design/wireframes/png/profile-and-settings--delete-account--m.png), [after deleting](../../design/wireframes/png/auth--welcome--google-cancelled--dw.png), [next to the other confirmations](../../design/wireframes/png/profile-and-settings--confirmations--dwm.png).
 
 - [ ] In Settings → Account, at the bottom, as a destructive action
 - [ ] A full screen (not a small dialog) lists what will be deleted: your Likes, your own lists, your
@@ -272,6 +274,8 @@ As someone who wants to know what the app keeps, I want a copy of my data, so th
 with me.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M11
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--download-my-data--dw.png), [phone](../../design/wireframes/png/profile-and-settings--download-my-data--m.png), [offered before deleting](../../design/wireframes/png/profile-and-settings--delete-account--dw.png).
 
 - [ ] In Settings → Account, and offered again before deleting the account
 - [ ] Prepares one JSON file with your profile, settings, Likes, your own lists, your connections (name only)
