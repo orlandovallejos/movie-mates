@@ -1045,7 +1045,8 @@ export function logo(d, x, y, o = {}) {
  * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only, for windows under
  *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
  *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field), `badges`
- *   (a main item's badge by its name, null for none, such as { Connections: null }).
+ *   (a main item's badge by its name, or Notifications' number, null for none, such as
+ *   { Connections: null }).
  * @returns {number} Its width: 240, or 64 when collapsed.
  * @example
  * sidebar(d, 0, 0, 772, { active: 'Home' });
@@ -1122,7 +1123,11 @@ export function sidebar(d, x, y, h, o = {}) {
       { stroke: C.line }
     );
     const bottom = [
-      ['bell', L.Notifications ?? 'Notifications', 2],
+      [
+        'bell',
+        L.Notifications ?? 'Notifications',
+        o.badges && 'Notifications' in o.badges ? o.badges.Notifications : 2,
+      ],
       ['avatar', 'Alex'],
       ['gear', L.Settings ?? 'Settings'],
     ];

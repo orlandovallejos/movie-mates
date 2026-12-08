@@ -62,6 +62,7 @@ node claude-tools/wireframes/run.mjs
 | `connections.js`        | The frames of `matching.excalidraw`: Connections, muting and ending, invites      |
 | `matches.js`            | More of `matching.excalidraw`: Matches and a shared list, with its states         |
 | `pick.js`               | More of `matching.excalidraw`: Pick one for us, and the match celebration         |
+| `notifications.js`      | The rest of `matching.excalidraw`: the notification list, and where they arrive   |
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |

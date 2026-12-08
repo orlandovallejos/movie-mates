@@ -10,6 +10,7 @@ import { Board, desktopApp, pageTitle, phoneApp } from './frames';
 import { heading, inviteLink, screenM } from './auth';
 import drawMatches from './matches';
 import drawPick from './pick';
+import drawNotifications from './notifications';
 
 /** Alex's connections (CONN-1): initial, name, since when, matches. Robin is muted (CONN-2). */
 const PEOPLE = [
@@ -431,7 +432,7 @@ function cameraView(s) {
  * @returns {import('./lib').Doc} The drawing.
  * @example
  * buildMatching().elements.filter((e) => e.type === 'frame').length;
- * // → 33 (15 here, 14 from matches.js, 4 from pick.js)
+ * // → 42 (15 here, 14 from matches.js, 4 from pick.js, 9 from notifications.js)
  */
 export default function buildMatching() {
   const d = new Doc('matching');
@@ -817,5 +818,6 @@ export default function buildMatching() {
   });
   drawMatches(B, d);
   drawPick(B, d);
+  drawNotifications(B, d);
   return d;
 }
