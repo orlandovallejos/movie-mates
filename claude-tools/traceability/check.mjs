@@ -9,13 +9,16 @@
 // Where it looks:
 // - stories: the "### ID · Title" sections of docs/product/features/*.md, with their **Release:** and
 //   "Wireframes:" lines;
-// - requirements: the IDs in the first column of docs/product/non-functional.md (A11Y-1, …), which a frame
-//   may cite but which need no frame of their own;
+// - requirements: the IDs of docs/product/non-functional.md (A11Y-1, …), in a table's first column or at the
+//   start of a paragraph ("PRIV-1: …"). A frame may cite them, and they need no frame of their own;
 // - frames: docs/design/wireframes/frames.md, written by the export script, with each frame's "Stories:";
 // - components: the rows of docs/design/components.md, and the IDs they cite.
 //
 // A story with no screen of its own (such as one about what happens in the background) says so with a
 // line "Wireframes: none", followed by why. Such a story counts as covered.
+//
+// A frame counts when it cites a story or a requirement. The kit's frames are the exception: they show the
+// components, not a screen, so they need neither (see KIT_AREAS).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +30,8 @@ const NON_FUNCTIONAL = path.join(repo, 'docs/product/non-functional.md');
 const FRAMES = path.join(repo, 'docs/design/wireframes/frames.md');
 const COMPONENTS = path.join(repo, 'docs/design/components.md');
 const ID = /\b[A-Z][A-Z0-9]*-\d+\b/g;
+/** The wireframe files whose frames show components rather than screens, so they cite no story. */
+const KIT_AREAS = new Set(['kit']);
 
 /**
  * Reads the stories of one feature file.
@@ -37,7 +42,7 @@ const ID = /\b[A-Z][A-Z0-9]*-\d+\b/g;
  *   links: string[] }[]} Each story: its ID and title, whether it's for later, its "Wireframes:" line (null
  *   when there's none) and the PNG paths that line links to.
  * @example
- * parseStories('### LIKE-1 · Like a title\n\n**Release:** first version\n\nWireframes: [a](x.png).', 'likes.md');
+ * parseStories('### LIKE-1 · Like a title\n\n**Clients:** D W M · **Release:** first version\n\nWireframes: [a](x.png).', 'likes.md');
  * // → [{ id: 'LIKE-1', title: 'Like a title', file: 'likes.md', later: false,
  * //      wireframes: 'Wireframes: [a](x.png).', links: ['x.png'] }]
  */
@@ -60,8 +65,7 @@ export function parseStories(text, file) {
       // Any other heading ends the story
       current = null;
     } else if (current) {
-      if (/^\*\*Clients:\*\*.*\*\*Release:\*\* later/.test(line))
-        current.later = true;
+      if (/\*\*Release:\*\* later\b/.test(line)) current.later = true;
       if (line.startsWith('Wireframes:')) {
         current.wireframes = line;
         current.links = [...line.matchAll(/\]\(([^)]+\.png)\)/g)].map(
@@ -74,18 +78,19 @@ export function parseStories(text, file) {
 }
 
 /**
- * Reads the requirement IDs from the first column of the tables in non-functional.md.
+ * Reads the requirement IDs from non-functional.md: the first column of its tables, and the paragraphs that
+ * start with an ID and a colon.
  *
  * @param {string} text - The file's Markdown.
  * @returns {Set<string>} The IDs.
  * @example
- * parseRequirements('| A11Y-1 | Every screen meets WCAG 2.2 AA | axe |');
- * // → Set { 'A11Y-1' }
+ * parseRequirements('| A11Y-1 | Every screen meets WCAG 2.2 AA | axe |\n\nPRIV-2: no ads, no tracking.');
+ * // → Set { 'A11Y-1', 'PRIV-2' }
  */
 export function parseRequirements(text) {
   const ids = new Set();
   for (const line of text.split('\n')) {
-    const m = line.match(/^\| *([A-Z][A-Z0-9]*-\d+) *\|/);
+    const m = line.match(/^(?:\| *)?([A-Z][A-Z0-9]*-\d+)(?: *\||:)/);
     if (m) ids.add(m[1]);
   }
   return ids;
@@ -137,10 +142,10 @@ export function parseComponents(text) {
  * Compares the stories, the frames and the components, and lists what doesn't line up.
  *
  * @param {object} input - What the parsers read: `stories`, `requirements`, `frames`, `components`, and
- *   `exists(file, link)`, which says whether a story's link points to a file.
- * @returns {{ counts: object, noFrame: object[], noWireframesLine: object[], brokenLinks: object[],
- *   frameWithoutStory: object[], unknownInFrames: object[], unknownInComponents: object[] }} The counts,
- *   and each kind of problem.
+ *   `exists(file, link)`, which says whether a link in a story's file points to a file.
+ * @returns {{ counts: object, noFrame: object[], noWireframesLine: object[], noneButFramed: object[],
+ *   brokenLinks: object[], frameWithoutStory: object[], unknownInFrames: object[],
+ *   unknownInComponents: object[] }} The counts, and each kind of problem.
  * @example
  * check({ stories, requirements, frames, components, exists: () => true }).noFrame;
  * // → [{ id: 'AUTH-13', title: 'Sign out', file: 'accounts.md' }, …], on main before #196 to #201
@@ -164,13 +169,16 @@ export function check({ stories, requirements, frames, components, exists }) {
     noWireframesLine: firstVersion
       .filter((s) => framed.has(s.id) && !s.wireframes)
       .map(brief),
+    noneButFramed: stories
+      .filter((s) => framed.has(s.id) && declaredNone(s))
+      .map(brief),
     brokenLinks: stories.flatMap((s) =>
       s.links
         .filter((link) => !exists(s.file, link))
         .map((link) => ({ id: s.id, file: s.file, link }))
     ),
     frameWithoutStory: frames
-      .filter((f) => f.ids.length === 0)
+      .filter((f) => f.ids.length === 0 && !KIT_AREAS.has(f.file))
       .map(({ name, file }) => ({ name, file })),
     unknownInFrames: frames.flatMap((f) =>
       f.ids
@@ -215,6 +223,11 @@ export function report(r) {
   section(
     'Stories with a frame but no "Wireframes:" line',
     r.noWireframesLine,
+    (s) => `${s.id} · ${s.title} (${s.file})`
+  );
+  section(
+    'Stories that say "Wireframes: none" but a frame cites',
+    r.noneButFramed,
     (s) => `${s.id} · ${s.title} (${s.file})`
   );
   section(
@@ -263,7 +276,9 @@ function main(args) {
     requirements: parseRequirements(read(NON_FUNCTIONAL)),
     frames: parseFrames(read(FRAMES)),
     components: parseComponents(read(COMPONENTS)),
-    exists: (file, link) => fs.existsSync(path.join(FEATURES, link)),
+    // A link is relative to the story's file
+    exists: (file, link) =>
+      fs.existsSync(path.join(path.dirname(path.join(FEATURES, file)), link)),
   });
   if (args.includes('--json')) console.log(JSON.stringify(r, null, 2));
   else process.stdout.write(report(r));

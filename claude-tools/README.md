@@ -99,13 +99,17 @@ node claude-tools/traceability/check.mjs
 
 - It reads the stories in `docs/product/features/`, the requirement IDs in `docs/product/non-functional.md`,
   the frames in `docs/design/wireframes/frames.md` and the rows of `docs/design/components.md`.
-- It lists first-version stories with no frame, stories with a frame but no "Wireframes:" line, links to
-  PNGs that don't exist, frames with no story, and IDs that are neither a story nor a requirement.
+- It lists first-version stories with no frame, stories with a frame but no "Wireframes:" line, stories
+  marked `Wireframes: none` that a frame cites anyway, links to PNGs that don't exist, frames with no story,
+  and IDs that are neither a story nor a requirement.
 - A story with no screen of its own (one about what happens in the background, say) says so with a line
   `Wireframes: none`, followed by why, and counts as covered.
+- A frame counts when it cites a story or a requirement (a loading state can cite PERF-1, say). The kit's
+  frames show components, not screens, so they need neither.
 - It exits with 1 when anything is listed, so it can run in CI once everything lines up. `--json` prints the
   same findings for another tool.
 
-| File        | What it holds                                                  |
-| ----------- | -------------------------------------------------------------- |
-| `check.mjs` | Reads the docs, compares them, and prints what doesn't line up |
+| File             | What it holds                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `check.mjs`      | Reads the docs, compares them, and prints what doesn't line up                               |
+| `check.test.mjs` | Tests for it, with Node's own runner: `node --test claude-tools/traceability/check.test.mjs` |
