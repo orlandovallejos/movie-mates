@@ -47,22 +47,23 @@ node claude-tools/wireframes/run.mjs
 - `kit.excalidraw` is laid out from the drafted kit. If `kit.excalidrawlib` was changed by hand, the sheet
   is updated by hand too.
 
-| File                    | What it holds                                                                     |
-| ----------------------- | --------------------------------------------------------------------------------- |
-| `run.mjs`               | The command: bundles the drawing code, runs it in headless Chromium, writes files |
-| `main.js`               | Runs in the browser: loads Excalidraw's fonts, then builds every file             |
-| `lib.js`                | The palette, text measuring, and `Doc`, which collects Excalidraw elements        |
-| `ui.js`                 | Icons and components: buttons, posters, grids, sidebar, tab bar, keyboard, …      |
-| `frames.js`             | Frames on the canvas, and the desktop and phone app layouts                       |
-| `shell.js`, `states.js` | The frames of `shell.excalidraw` and `states.excalidraw`                          |
-| `auth.js`               | The frames of `auth.excalidraw`: sign-in, onboarding and arriving from an invite  |
-| `browse.js`             | The frames of `browse.excalidraw`: Home, Search, the title and person pages       |
-| `likes.js`              | The frames of `likes-and-lists.excalidraw`: the heart, Likes, adding to lists     |
-| `lists.js`              | The rest of `likes-and-lists.excalidraw`: Your lists, one list, an empty list     |
-| `connections.js`        | The frames of `matching.excalidraw`: Connections, muting and ending, invites      |
-| `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
-| `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
-| `drafted.json`          | The fingerprints, written by `run.mjs`                                            |
+| File                    | What it holds                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| `run.mjs`               | The command: bundles the drawing code, runs it in headless Chromium, writes files    |
+| `main.js`               | Runs in the browser: loads Excalidraw's fonts, then builds every file                |
+| `lib.js`                | The palette, text measuring, and `Doc`, which collects Excalidraw elements           |
+| `ui.js`                 | Icons and components: buttons, posters, grids, sidebar, tab bar, keyboard, …         |
+| `frames.js`             | Frames on the canvas, and the desktop and phone app layouts                          |
+| `shell.js`, `states.js` | The frames of `shell.excalidraw` and `states.excalidraw`                             |
+| `auth.js`               | The frames of `auth.excalidraw`: sign-in, onboarding and arriving from an invite     |
+| `browse.js`             | The frames of `browse.excalidraw`: Home, Search, the title and person pages          |
+| `likes.js`              | The frames of `likes-and-lists.excalidraw`: the heart, Likes, adding to lists        |
+| `lists.js`              | The rest of `likes-and-lists.excalidraw`: Your lists, one list, an empty list        |
+| `connections.js`        | The frames of `matching.excalidraw`: Connections, muting and ending, invites         |
+| `matches.js`            | The rest of `matching.excalidraw`: Matches, a shared list, pick one, the celebration |
+| `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows          |
+| `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                            |
+| `drafted.json`          | The fingerprints, written by `run.mjs`                                               |
 
 ### pr-review
 
