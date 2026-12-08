@@ -178,6 +178,7 @@ Wireframes: [menu](../../design/wireframes/png/matching--connection-menu--dw.png
 - [ ] **Mute** in the connection's menu; muted connections show a muted bell icon
 - [ ] Muted: no system, push or in-app alerts for that connection, and its entries in the notification list
       don't count as unread. The shared list keeps updating.
+- [ ] Mute doesn't hide a match you make yourself: the celebration (MATCH-1) still names a muted connection
 - [ ] **Unmute** in the same place; Settings also lists muted connections (SET)
 - [ ] **Privacy:** only you know you muted someone
 
@@ -227,7 +228,7 @@ Wireframes: [desktop and web](../../design/wireframes/png/matching--it-s-a-match
 - [ ] A short celebration appears over the screen, with an animation (a burst of hearts or stars around the
       poster): "It's a match with Sam!" ([decision 13](../requirements.md#6-decisions))
 - [ ] A Like can match with several connections at once. The message lists every one of them, with their
-      photos: "It's a match with Sam, Jo and Alex!"
+      photos: "It's a match with Sam, Jo and Robin!"
 - [ ] **See your matches** opens the shared list (with several people, the Matches screen), and **Keep
       browsing** closes it. It also closes by itself after a few seconds, or with Esc.
 - [ ] With reduced motion on, the message appears without the animation

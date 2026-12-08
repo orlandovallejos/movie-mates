@@ -239,7 +239,7 @@ export default function drawPick(B, d) {
       'Robin is muted, and still named here: muting stops alerts from Robin (CONN-2), but you made this match yourself, on this screen.'
     );
     s.note(
-      'Privacy: each of them learns only about this match, each on their own list (P1).'
+      'Privacy: each of them learns only about this match, each on their own list (P1), and nothing says when they liked it (P2).'
     );
   });
 }
