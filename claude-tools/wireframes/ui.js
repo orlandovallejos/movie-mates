@@ -1023,7 +1023,8 @@ export function logo(d, x, y, o = {}) {
  * @param {number} h - The height.
  * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only, for windows under
  *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
- *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field).
+ *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field), `badges`
+ *   (a main item's badge by its name, null for none, such as { Connections: null }).
  * @returns {number} Its width: 240, or 64 when collapsed.
  * @example
  * sidebar(d, 0, 0, 772, { active: 'Home' });
@@ -1065,7 +1066,9 @@ export function sidebar(d, x, y, h, o = {}) {
         });
       }
     }
-    SIDEBAR_ITEMS.forEach(([ic, label, b], i) => {
+    SIDEBAR_ITEMS.forEach(([ic, label, b0], i) => {
+      // a frame can hide or change a badge, such as the Connections dot when no invite waits
+      const b = o.badges && label in o.badges ? o.badges[label] : b0;
       const iy = y + 112 + i * 44;
       const text = L[label] ?? label;
       const isActive = active === label;
@@ -1698,8 +1701,13 @@ export function note(d, x, y, w, text, o = {}) {
  *   desktop and web, 'trash'), `w` (the dialog's width, 440), `phone`.
  * @returns {{ x: number, y: number, w: number, h: number }} The dialog or alert's box.
  * @example
- * confirm(s, { title: 'End your connection with Sam?', body: '…', action: 'End connection' });
- * // → { x: 436, y: 312, w: 440, h: 208 } in the first desktop frame
+ * confirm(s, {
+ *   title: 'End your connection with Sam?',
+ *   body: 'Your shared list (12 matches, 3 watched) is deleted for both of you. Your Likes and your lists stay.',
+ *   action: 'End connection',
+ *   w: 460,
+ * });
+ * // → { x: 426, y: 322.5, w: 460, h: 187 } in a desktop frame at (16, 16): the body takes two lines
  */
 export function confirm(s, o) {
   const { d } = s;

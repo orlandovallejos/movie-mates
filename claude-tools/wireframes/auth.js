@@ -954,14 +954,15 @@ export function qrCode(d, x, y, size) {
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {{ x: number, y: number, w: number }} c - The column; the box starts at `c.y`.
+ * @param {object} [o] - `link` (INVITE_LINK) and `until` ('Nov 17'), for another invite.
  * @returns {number} The y under it.
  * @example
  * inviteLink(d, { x: 456, y: 300, w: 400 });
  * // → 388
  */
-export function inviteLink(d, c) {
+export function inviteLink(d, c, o = {}) {
   d.rect(c.x, c.y, c.w, 52, { r: 8, fill: C.fill, stroke: C.line });
-  d.textMid(c.x + 14, c.y + 26, INVITE_LINK, { size: 15 });
+  d.textMid(c.x + 14, c.y + 26, o.link ?? INVITE_LINK, { size: 15 });
   ui.button(d, c.x + c.w - 112, c.y + 8, 'Copy link', {
     variant: 'primary',
     w: 104,
@@ -969,7 +970,7 @@ export function inviteLink(d, c) {
   d.text(
     c.x,
     c.y + 62,
-    'Works once, until Nov 17. Only your name and photo show.',
+    `Works once, until ${o.until ?? 'Nov 17'}. Only your name and photo show.`,
     {
       size: 13,
       color: C.muted,

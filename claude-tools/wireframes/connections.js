@@ -17,7 +17,7 @@ const PEOPLE = [
 ];
 
 /** More people, to fill the screen at the limit of 20 connections. */
-const MORE = ['Priya', 'Lee', 'Mia', 'Noor', 'Kai', 'Ana'].map((name) => ({
+const MORE = ['Dev', 'Lee', 'Mia', 'Noor', 'Kai', 'Ana'].map((name) => ({
   init: name[0],
   name,
   since: 'October',
@@ -29,6 +29,9 @@ const PENDING = [
   { code: '7Kp2xQ9m', made: 'Nov 10', until: 'Nov 17' },
   { code: 'Qm3v8Lr2', made: 'Nov 12', until: 'Nov 19' },
 ];
+
+/** The invite the Invite someone dialog has just made. */
+const FRESH = { code: 'Hx5nR8tq', made: 'Nov 14', until: 'Nov 21' };
 
 /** Five invites waiting, the most at a time (INVITE-1). */
 const FIVE = [
@@ -223,12 +226,13 @@ function pendingRow(d, x, y, w, p, o = {}) {
  * @param {object} s - The screen, from `Board.frame`.
  * @param {object} [o] - `phone`, `invites` (false hides Invites for you), `people` (PEOPLE), `pending`
  *   (PENDING), `open` (the index of the connection whose menu is open), `offline`, `limit` (20
- *   connections: Invite someone is disabled with the reason).
+ *   connections: Invite someone is disabled with the reason), `badges` (the sidebar's, as for
+ *   `ui.sidebar`; the Connections dot shows only while Invites for you does).
  * @returns {{ a: object, rows: object[], y: number }} The content area, each connection row's box, and the
  *   y under the last section.
  * @example
  * connectionsScreen(s).rows[0];
- * // → { x: 288, y: 293, w: 720, h: 68 } in the first desktop frame
+ * // → { x: 288, y: 293, w: 720, h: 68 } in a desktop frame at (16, 16)
  */
 function connectionsScreen(s, o = {}) {
   const { d } = s;
@@ -278,7 +282,13 @@ function connectionsScreen(s, o = {}) {
     }
     y += 12;
   } else {
-    a = desktopApp(s, { active: 'Connections' });
+    a = desktopApp(s, {
+      active: 'Connections',
+      badges: {
+        Connections: o.invites === false ? null : '',
+        ...o.badges,
+      },
+    });
     x = a.x + 32;
     w = Math.min(a.w - 64, 720);
     y = a.y;
@@ -345,19 +355,20 @@ function connectionsScreen(s, o = {}) {
  * @param {number} x - The left edge.
  * @param {number} y - The top edge.
  * @param {number} w - The width.
+ * @param {object} [o] - `link` and `until`, as for `inviteLink`.
  * @returns {number} The y under it.
  * @example
  * inviteBody(d, 424, 266, 432);
- * // → 410
+ * // → 407.5 (the text takes two lines)
  */
-function inviteBody(d, x, y, w) {
+function inviteBody(d, x, y, w, o = {}) {
   const t = d.text(
     x,
     y,
     "Send this link to the person you watch with. When they accept, you'll both see the titles you both like.",
     { size: 15, color: C.text, wrap: w }
   );
-  return inviteLink(d, { x, y: y + t.height + 16, w });
+  return inviteLink(d, { x, y: y + t.height + 16, w }, o);
 }
 
 /**
@@ -468,7 +479,10 @@ export default function buildMatching() {
     }
   );
   B.frame('Connections · no connections · D W · CONN-1', 'desktop', (s) => {
-    const a = desktopApp(s, { active: 'Connections' });
+    const a = desktopApp(s, {
+      active: 'Connections',
+      badges: { Matches: null, Connections: null },
+    });
     const x = a.x + 32;
     pageTitle(d, x, a.y + 24, 'Connections');
     const cx = a.x + a.w / 2;
@@ -533,16 +547,10 @@ export default function buildMatching() {
   );
   B.frame('Connections · invite revoked · D W · INVITE-3', 'desktop', (s) => {
     const { a } = connectionsScreen(s, { pending: PENDING.slice(1) });
-    ui.message(
-      d,
-      a.x + a.w / 2,
-      s.bottom - 72,
-      "Invite revoked. Its link doesn't work anymore.",
-      {
-        action: 'Undo',
-        icon: 'check',
-      }
-    );
+    ui.message(d, a.x + a.w / 2, s.bottom - 72, 'Invite revoked.', {
+      action: 'Undo',
+      icon: 'check',
+    });
     s.note(
       'Revoke asks nothing: the invite leaves the list at once, with Undo for 5 seconds. After that the link stops working (INVITE-3).'
     );
@@ -589,7 +597,7 @@ export default function buildMatching() {
     connectionsScreen(s, { phone: true, pending: PENDING.slice(0, 1) });
     s.flush();
     ui.scrim(d, s.x, s.y, s.w, s.h, { r: 48 });
-    const sh = 66 + 3 * 52 + 8 + 34;
+    const sh = 66 + 3 * 52 + 9 + 8 + 34;
     const c = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, { title: 'Robin' });
     ui.menu(
       d,
@@ -599,6 +607,7 @@ export default function buildMatching() {
       [
         { text: 'See your matches', icon: 'matches' },
         { text: 'Unmute', icon: 'bell' },
+        { sep: true },
         { text: 'End connection…', icon: 'trash' },
       ],
       { bare: true, rowH: 52, size: 16 }
@@ -641,10 +650,10 @@ export default function buildMatching() {
       phone: true,
       title: 'End your connection with Sam?',
       body: endBody,
-      action: 'End',
+      action: 'End connection',
     });
     s.note(
-      "The system's own alert, as for deleting a list (shell.excalidraw, Confirmation · M). Cancel comes first; End is marked as destructive the platform's way."
+      "The system's own alert, as for deleting a list (shell.excalidraw, Confirmation · M). Cancel comes first; End connection is marked as destructive the platform's way."
     );
     s.note("Privacy: as on desktop and web, Sam isn't told (P5).");
   });
@@ -655,7 +664,7 @@ export default function buildMatching() {
     'Making a link from Connections, and scanning one on the phone. Onboarding draws the same link, and the QR code (auth.excalidraw).'
   );
   B.frame('Invite someone · D W · INVITE-1', 'desktop', (s) => {
-    connectionsScreen(s);
+    connectionsScreen(s, { pending: [...PENDING, FRESH] });
     s.flush();
     ui.scrim(d, s.x, s.y, s.w, s.h, { r: 10 });
     const dw = 480;
@@ -663,7 +672,10 @@ export default function buildMatching() {
     const dx = s.x + (s.w - dw) / 2;
     const dy = s.y + (s.h - dh) / 2;
     const c = ui.dialog(d, dx, dy, dw, dh, { title: 'Invite someone' });
-    inviteBody(d, dx + 24, c.body, dw - 48);
+    inviteBody(d, dx + 24, c.body, dw - 48, {
+      link: `movie-mates…/invite/${FRESH.code}`,
+      until: FRESH.until,
+    });
     d.textMid(dx + 24, dy + dh - 42, '3 of 5 invites waiting', {
       size: 13,
       color: C.muted,
@@ -686,7 +698,7 @@ export default function buildMatching() {
     );
   });
   B.frame('Invite someone · M · INVITE-1 INVITE-2', 'phone', (s) => {
-    connectionsScreen(s, { phone: true, pending: PENDING.slice(0, 1) });
+    connectionsScreen(s, { phone: true, pending: [FRESH] });
     s.flush();
     ui.scrim(d, s.x, s.y, s.w, s.h, { r: 48 });
     const x = s.x + 16;
@@ -695,7 +707,11 @@ export default function buildMatching() {
     const c = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, {
       title: 'Invite someone',
     });
-    const y = inviteBody(d, x, c, w) + 4;
+    const y =
+      inviteBody(d, x, c, w, {
+        link: `movie-mates…/invite/${FRESH.code}`,
+        until: FRESH.until,
+      }) + 4;
     const bw = (w - 12) / 2;
     ui.button(d, x, y, 'Share…', { size: 'lg', w: bw });
     ui.button(d, x + bw + 12, y, 'Show QR code', { size: 'lg', w: bw });
