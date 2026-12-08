@@ -8,6 +8,7 @@ import { exportToBlob } from '@excalidraw/excalidraw';
 import buildAuth from './auth';
 import buildBrowse from './browse';
 import buildLikes from './likes';
+import buildProfile from './profile';
 import buildShell from './shell';
 import buildStates from './states';
 import buildKit from './kit';
@@ -105,7 +106,7 @@ async function loadFonts() {
  * const files = await window.draftAll(thirdParty);
  * Object.keys(files);
  * // → ['shell.excalidraw', 'states.excalidraw', 'kit.excalidrawlib', 'kit.excalidraw', 'auth.excalidraw',
- * //    'browse.excalidraw', 'likes-and-lists.excalidraw']
+ * //    'browse.excalidraw', 'likes-and-lists.excalidraw', 'profile-and-settings.excalidraw']
  */
 window.draftAll = async (thirdParty) => {
   await loadFonts();
@@ -118,6 +119,7 @@ window.draftAll = async (thirdParty) => {
     'auth.excalidraw': scene(buildAuth()),
     'browse.excalidraw': scene(buildBrowse()),
     'likes-and-lists.excalidraw': scene(buildLikes()),
+    'profile-and-settings.excalidraw': scene(buildProfile()),
   };
 };
 window.draftsReady = true;

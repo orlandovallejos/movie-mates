@@ -237,6 +237,8 @@ As someone on a shared computer, I want to sign out, so that the next person can
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png).
+
 - [ ] In Settings → Account, and on desktop also in the app menu
 - [ ] No confirmation: signing back in takes a minute, and an extra dialog doesn't protect anything
 - [ ] Removes everything the app stored on the device for that account (Likes, lists, images it cached), then

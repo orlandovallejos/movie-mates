@@ -994,7 +994,7 @@ export function logo(d, x, y, o = {}) {
  * @param {number} x - The left edge.
  * @param {number} y - The top edge.
  * @param {number} h - The height.
- * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only, for windows under
+ * @param {object} [o] - `active` (the current item, 'Home'; also 'Alex' or 'Settings' at the bottom), `collapsed` (icons only, for windows under
  *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
  *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field).
  * @returns {number} Its width: 240, or 64 when collapsed.
@@ -1078,6 +1078,15 @@ export function sidebar(d, x, y, h, o = {}) {
     bottom.forEach(([ic, label, b], i) => {
       const cy = by + 20 + i * 44;
       d.group(() => {
+        // Profile (your name) and Settings can be the current page too
+        if (active === label && !o.collapsed) {
+          d.rect(x + 8, cy - 20, w - 16, 40, {
+            r: 8,
+            fill: C.mid,
+            stroke: C.mid,
+          });
+          d.rect(x + 8, cy - 12, 4, 24, { r: 2, fill: C.ink, stroke: C.ink });
+        }
         if (ic === 'avatar') {
           d.circle(x + 32, cy, 26, { fill: C.mid, stroke: C.dim });
           d.textMid(x + 32, cy, 'A', { size: 12, align: 'center' });

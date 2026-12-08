@@ -6,15 +6,15 @@ theme come later, in the tokens and Storybook.
 
 **See them:** [every frame on one page](frames.md).
 
-| File                                     | What it holds                                                                                 |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [`kit.excalidrawlib`](kit.excalidrawlib) | The kit: posters, hearts, buttons, chips, fields, sidebar, tab bar, sheets, dialogs, icons, … |
-| [`kit.excalidraw`](kit.excalidraw)       | The same kit laid out on one frame, so it can be reviewed as a PNG                            |
-| [`shell.excalidraw`](shell.excalidraw)   | The app frame per client, each kind of screen (dialog, sheet, menu, …) and two checks         |
-| [`states.excalidraw`](states.excalidraw) | Loading, empty, error, TMDB down, offline, signed out, messages and not found, per layout     |
-| `<area>.excalidraw`                      | One file per area, from R3 on: `auth`, `browse`, `likes-and-lists`, then matching and profile |
-| [`png/`](png/)                           | One PNG per frame, written by the export script. These are what gets reviewed.                |
-| [`frames.md`](frames.md)                 | Every PNG with its name and story IDs, written by the export script                           |
+| File                                     | What it holds                                                                                             |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [`kit.excalidrawlib`](kit.excalidrawlib) | The kit: posters, hearts, buttons, chips, fields, sidebar, tab bar, sheets, dialogs, icons, …             |
+| [`kit.excalidraw`](kit.excalidraw)       | The same kit laid out on one frame, so it can be reviewed as a PNG                                        |
+| [`shell.excalidraw`](shell.excalidraw)   | The app frame per client, each kind of screen (dialog, sheet, menu, …) and two checks                     |
+| [`states.excalidraw`](states.excalidraw) | Loading, empty, error, TMDB down, offline, signed out, messages and not found, per layout                 |
+| `<area>.excalidraw`                      | One file per area, from R3 on: `auth`, `browse`, `likes-and-lists`, `profile-and-settings`, then matching |
+| [`png/`](png/)                           | One PNG per frame, written by the export script. These are what gets reviewed.                            |
+| [`frames.md`](frames.md)                 | Every PNG with its name and story IDs, written by the export script                                       |
 
 ## How they're made
 
