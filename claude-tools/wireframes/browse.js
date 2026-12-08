@@ -242,7 +242,7 @@ function phoneSearch(s, o = {}) {
  * @param {number} cols - How many posters.
  * @param {number} bottom - Where the window ends.
  * @param {object} [o] - `hearts` (draw the heart, with the second one filled), `allLiked` (fill every
- *   heart), `size` (the heart, 32), `gap` (16).
+ *   heart), `skeleton` (gray shapes, no outline), `size` (the heart, 32), `gap` (16).
  * @returns {void}
  * @example
  * cutRow(d, 288, 760, 976, 6, 816);
@@ -253,12 +253,15 @@ export function cutRow(d, x, y, w, cols, bottom, o = {}) {
   const hs = o.size ?? 32;
   for (let i = 0; i < cols; i += 1) {
     const px = x + i * (pw + gap);
-    d.rect(px, y, pw, bottom - y - 2, {
-      r: 6,
-      rough: 1,
-      fill: C.fill,
-      stroke: C.line,
-    });
+    d.rect(
+      px,
+      y,
+      pw,
+      bottom - y - 2,
+      o.skeleton
+        ? { r: 6, fill: C.faint, stroke: C.faint }
+        : { r: 6, rough: 1, fill: C.fill, stroke: C.line }
+    );
     if (o.hearts) {
       d.circle(px + pw - hs / 2 - 12, y + hs / 2 + 12, hs, {
         fill: C.white,
@@ -300,6 +303,7 @@ export function phoneGrid(d, a, y, o = {}) {
   if (next < a.bottom - 24) {
     cutRow(d, x, next, w, 3, a.bottom + 12, {
       hearts: !o.skeleton,
+      skeleton: o.skeleton,
       gap: 12,
       allLiked: o.allLiked,
     });

@@ -1,13 +1,13 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
-// matching.excalidraw (#159), part 2: Matches, one shared list (filters, Watched, its states), "pick one for
-// us" and the match celebration. connections.js calls drawMatches after its own frames. The title page's
-// match chip (TITLE-7) is in browse.excalidraw; error, offline and TMDB down follow states.excalidraw. Every
-// frame has a "Privacy:" note, checked against P1 to P6 in matching.md.
-import { C, measure, wrap } from './lib';
+// matching.excalidraw (#159), part 2: Matches and one shared list (filters, Watched, its states).
+// connections.js calls drawMatches after its own frames. The title page's match chip (TITLE-7) is in
+// browse.excalidraw; error, offline and TMDB down follow states.excalidraw. Every frame has a "Privacy:"
+// note, checked against P1 to P6 in matching.md.
+import { C, measure } from './lib';
 import * as ui from './ui';
 import { desktopApp, dropdown, pageTitle, phoneApp, showMore } from './frames';
-import { cutRow, phoneGrid, titleHeader } from './browse';
+import { cutRow, phoneGrid } from './browse';
 
 /** What the grid shows under each title: a movie's runtime, a show's seasons (MATCH-3). */
 const FACTS = {
@@ -28,7 +28,7 @@ const FACTS = {
 /** Alex's shared lists (MATCH-2): initial, name, matches, new ones. Robin is muted. */
 const LISTS = [
   { init: 'S', name: 'Sam', matches: 12, fresh: 3 },
-  { init: 'J', name: 'Jo', matches: 5, fresh: 1 },
+  { init: 'J', name: 'Jo', matches: 5, fresh: 0 },
   { init: 'R', name: 'Robin', matches: 3, fresh: 0, muted: true },
 ];
 
@@ -36,9 +36,10 @@ const LISTS = [
 const NEW = { 0: 'New', 1: 'New', 2: 'New' };
 
 /**
- * Gives the line under a title on a shared list: year, type and runtime, or year and seasons on the phone.
+ * Gives the line under a title on a shared list: year, type, and runtime or seasons. The phone's three
+ * columns leave out the type.
  *
- * @param {boolean} phone - The short version, for the phone's three columns.
+ * @param {boolean} phone - The short version, for the phone.
  * @returns {(sample: string[]) => string} The function `ui.grid` calls for each title.
  * @example
  * facts(false)(['Dune: Part Two', '2024']);
@@ -162,8 +163,9 @@ function matchFilters(d, x, y, w, o = {}) {
  * Draws a shared list on desktop and web: Back, the header with Pick one for us, the filters and the grid.
  *
  * @param {object} s - The screen, from `Board.frame`.
- * @param {object} [o] - `n` (titles in the grid, 12; 0 draws none), `picks` (exactly these titles, as for `ui.grid`; the grid then ends), `sub`, `filters` (as for
- *   `matchFilters`), `noPick` (no Pick one for us), `pickDisabled`.
+ * @param {object} [o] - `n` (titles in the grid, 12; 0 draws none), `picks` (exactly these titles, as
+ *   for `ui.grid`; the grid then ends), `tags` (as for `ui.grid`; the three newest by default), `sub`,
+ *   `filters` (as for `matchFilters`), `noPick` (no Pick one for us), `pickDisabled`.
  * @returns {{ a: object, x: number, w: number, y: number, filters: object }} The content area, the
  *   column, the y under the filters, and where the filters are.
  * @example
@@ -213,8 +215,8 @@ function sharedListDW(s, o = {}) {
  * Draws a shared list on the phone: Back, the header, Filters and Pick one for us, and the grid.
  *
  * @param {object} s - The phone screen, from `Board.frame`.
- * @param {object} [o] - `grid` (false draws none), `skeleton`, `filters` (how many are on), `sub`,
- *   `pickDisabled`.
+ * @param {object} [o] - `grid` (false draws none), `buttons` (false: no Filters or Pick one for us),
+ *   `skeleton`, `filters` (how many are on), `sub`, `pickDisabled`.
  * @returns {{ a: object, x: number, w: number, y: number }} The content area, the column and the y under
  *   the buttons.
  * @example
@@ -230,6 +232,7 @@ function sharedListM(s, o = {}) {
     a.y +
     ui.phoneHeader(d, a.x, a.y, a.w, { back: 'Matches', right: ['more'] });
   y = sharedHeader(d, x, y + 4, { phone: true, sub: o.sub });
+  if (o.buttons === false) return { a, x, w, y };
   const fw = 120;
   ui.button(d, x, y, o.filters ? `Filters (${o.filters})` : 'Filters', {
     icon: 'sort',
@@ -312,120 +315,6 @@ function matchesRow(d, x, y, w, l, o = {}) {
 }
 
 /**
- * Draws the celebration on a card over a dimmed screen: the animation's box around the poster, who it's
- * a match with, and the two buttons (MATCH-1).
- *
- * @param {object} s - The screen, from `Board.frame`.
- * @param {object} [o] - `people` (initials of everyone it matched with, ['S']), `names` ('Sam'),
- *   `phone`.
- * @returns {{ y: number, h: number }} Where the card starts, and its height.
- * @example
- * celebration(s, { people: ['S', 'J', 'R'], names: 'Sam, Jo and Robin', phone: true });
- * // → { y: 139, h: 598 } for a phone screen at (16, 16): the line takes two lines
- */
-function celebration(s, o = {}) {
-  const { d } = s;
-  s.flush();
-  ui.scrim(d, s.x, s.y, s.w, s.h, { r: o.phone ? 48 : 10 });
-  const people = o.people ?? ['S'];
-  const cx = s.x + s.w / 2;
-  const cw = o.phone ? s.w - 32 : 560;
-  const bw = cw - 48;
-  const bh = o.phone ? 250 : 280;
-  const size = o.phone ? 24 : 30;
-  const line = `It's a match with ${o.names ?? 'Sam'}!`;
-  const th = measure(wrap(line, size, bw), size).h;
-  const buttons = o.phone ? 48 + 12 + 48 : 48;
-  const h = 24 + bh + 20 + 44 + 16 + th + 8 + 20 + 24 + buttons + 24;
-  const top = s.y + Math.round((s.h - h) / 2);
-  d.rect(cx - cw / 2, top, cw, h, { r: 16, fill: C.white, stroke: C.line });
-  let y = top + 24;
-  ui.animation(d, cx - bw / 2, y, bw, bh, '');
-  d.text(cx, y + 10, 'Animation: hearts burst around the poster', {
-    size: 12,
-    color: C.muted,
-    align: 'center',
-  });
-  const pw = o.phone ? 130 : 150;
-  ui.poster(d, cx - pw / 2, y + 36, pw, { title: false, heart: 'filled' });
-  y += bh + 20;
-  const n = people.length;
-  const step = 44 * 0.75;
-  const rw = 44 + step * n;
-  pair(d, cx - rw / 2, y + 22, 44, ['A', ...people]);
-  y += 44 + 16;
-  d.text(cx, y, line, { size, align: 'center', wrap: bw });
-  y += th + 8;
-  d.text(cx, y, 'Dune: Part Two', { size: 15, color: C.text, align: 'center' });
-  y += 20 + 24;
-  if (o.phone) {
-    ui.button(d, cx - bw / 2, y, 'See your matches', {
-      variant: 'primary',
-      size: 'lg',
-      w: bw,
-    });
-    ui.button(d, cx - bw / 2, y + 60, 'Keep browsing', { size: 'lg', w: bw });
-  } else {
-    const w = (bw - 12) / 2;
-    ui.button(d, cx - w - 6, y, 'See your matches', {
-      variant: 'primary',
-      size: 'lg',
-      w,
-    });
-    ui.button(d, cx + 6, y, 'Keep browsing', { size: 'lg', w });
-  }
-  return { y: top, h };
-}
-
-/**
- * Draws a "pick one for us" result in a column: the poster large, its facts, where to watch and the
- * actions (MATCH-5).
- *
- * @param {import('./lib').Doc} d - The drawing.
- * @param {number} x - The left edge.
- * @param {number} y - The top edge.
- * @param {number} w - The text column's width.
- * @param {object} [o] - `only` (one title fits: no Pick another, and the line that says so), `phone`.
- * @returns {number} The y under it.
- * @example
- * pickDetails(d, 700, 260, 320);
- * // → 444
- */
-function pickDetails(d, x, y, w, o = {}) {
-  let ny = y;
-  if (o.only) {
-    d.text(x, ny, "There's only one, and it's this one.", {
-      size: 14,
-      color: C.text,
-    });
-    ny += 28;
-  }
-  d.text(x, ny, 'Past Lives', { size: 26 });
-  ny += 38;
-  d.text(x, ny, 'Movie · 2023 · 1 h 46 · Drama', { size: 14, color: C.muted });
-  ny += 30;
-  d.text(x, ny, 'Stream on Max · Rent on Apple TV', { size: 14 });
-  ny += 36;
-  const half = (w - 8) / 2;
-  const size = o.phone ? 'lg' : 'md';
-  const bh = o.phone ? 48 : 36;
-  ui.button(d, x, ny, 'Open', { variant: 'primary', size, w: half });
-  ui.button(d, x + half + 8, ny, 'Trailer', { icon: 'play', size, w: half });
-  ny += bh + 8;
-  if (!o.only) {
-    ui.button(d, x, ny, 'Pick another', { icon: 'refresh', size, w: half });
-    ui.button(d, x + half + 8, ny, 'Mark as watched', {
-      icon: 'check',
-      size,
-      w: half,
-    });
-  } else {
-    ui.button(d, x, ny, 'Mark as watched', { icon: 'check', size, w });
-  }
-  return ny + bh;
-}
-
-/**
  * Adds part 2 of matching.excalidraw to the board: Matches, the shared list, pick one for us and the
  * celebration (#159).
  *
@@ -434,7 +323,7 @@ function pickDetails(d, x, y, w, o = {}) {
  * @returns {void}
  * @example
  * drawMatches(B, d);
- * // adds 15 frames
+ * // adds 14 frames
  */
 export default function drawMatches(B, d) {
   // Matches ----------------------------------------------------------------------------------------------
@@ -473,6 +362,7 @@ export default function drawMatches(B, d) {
         title: 'Matches',
         large: true,
         right: ['bell', 'people'],
+        peopleBadge: '',
       });
     LISTS.forEach((l) => {
       y += matchesRow(d, x, y, w, l, { phone: true }) + 12;
@@ -575,6 +465,16 @@ export default function drawMatches(B, d) {
     const w = s.w - 32;
     const sh = 548;
     let y = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, { title: 'Filters' });
+    /**
+     * Draws one group of chips under its label, wrapping to a new row when a chip doesn't fit.
+     *
+     * @param {string} label - The group's name.
+     * @param {string[]} chips - The choices.
+     * @param {number[]} on - The indexes that are picked.
+     * @returns {void}
+     * @example
+     * group('Type', ['All', 'Movies', 'TV shows'], [1]);
+     */
     const group = (label, chips, on) => {
       d.text(x, y, label, { size: 15 });
       y += 28;
@@ -688,10 +588,51 @@ export default function drawMatches(B, d) {
       );
     }
   );
+  B.frame('Shared match list · no matches yet · M · MATCH-8', 'phone', (s) => {
+    const { a } = sharedListM(s, {
+      grid: false,
+      buttons: false,
+      sub: '0 matches',
+    });
+    const cx = a.x + a.w / 2;
+    const y = a.y + 230;
+    ui.animation(
+      d,
+      cx - 150,
+      y,
+      300,
+      150,
+      'Animation: two hearts drift toward each other'
+    );
+    d.text(
+      cx,
+      y + 176,
+      'No matches yet. Keep liking titles: when you both like the same one, it shows up here.',
+      { size: 16, align: 'center', wrap: a.w - 64 }
+    );
+    ui.button(d, cx, y + 250, 'Browse titles', {
+      variant: 'primary',
+      center: true,
+      size: 'lg',
+    });
+    s.note(
+      'The same words as on desktop and web. Filters and Pick one for us are hidden, and ⋯ still has Mute and End connection.'
+    );
+    s.note(
+      'Privacy: it never says how many titles either of you has liked (P1).'
+    );
+  });
   B.frame(
     'Shared match list · Watched · D W · MATCH-6 MATCH-7',
     { w: 1280, h: 960 },
     (s) => {
+      d.rect(s.x, s.y, s.w, s.h, {
+        r: 10,
+        fill: C.white,
+        stroke: C.ink,
+        sw: 1.5,
+      });
+      s.top += ui.windowBar(d, s.x, s.y, s.w);
       const a = desktopApp(s, { active: 'Matches' });
       const x = a.x + 32;
       const w = a.w - 64;
@@ -724,7 +665,8 @@ export default function drawMatches(B, d) {
         })
       );
       ui.poster(d, x + 2 * (g.pw + 16), y, g.pw, {
-        title: 'Not available anymore',
+        title: 'Aftersun',
+        inside: 'Not available anymore',
         plain: true,
         year: dates[2],
         heart: false,
@@ -762,6 +704,87 @@ export default function drawMatches(B, d) {
       );
     }
   );
+  B.frame('Poster menu · shared list · M · MATCH-6', 'phone', (s) => {
+    sharedListM(s);
+    s.flush();
+    ui.scrim(d, s.x, s.y, s.w, s.h, { r: 48 });
+    const sh = 66 + 4 * 52 + 9 + 8 + 34;
+    const c = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, { title: 'Past Lives' });
+    ui.menu(
+      d,
+      s.x + 8,
+      c - 8,
+      s.w - 16,
+      [
+        { text: 'Open', icon: 'forward' },
+        { text: 'Mark as watched', icon: 'check' },
+        { sep: true },
+        { text: 'Add to Watch later', icon: 'plus' },
+        { text: 'Add to list…', icon: 'list' },
+      ],
+      { bare: true, rowH: 52, size: 16 }
+    );
+    ui.homeIndicator(d, s.x, s.bottom, s.w);
+    s.note(
+      'A long press on a poster opens its menu as a sheet, as on your own lists. On a shared list it adds Mark as watched (MATCH-6).'
+    );
+    s.note(
+      'The title moves to Watched for both of you, with a message and Undo for 5 seconds.'
+    );
+    s.note(
+      'Privacy: Sam sees that it was marked watched and when, never who marked it.'
+    );
+  });
+  B.frame('Shared match list · Watched · M · MATCH-7', 'phone', (s) => {
+    const a = phoneApp(s, { active: 'Matches' });
+    const x = a.x + 16;
+    const w = a.w - 32;
+    let y =
+      a.y +
+      ui.phoneHeader(d, a.x, a.y, a.w, {
+        back: 'Matches',
+        title: 'You and Sam',
+        right: ['more'],
+      }) +
+      12;
+    const g = ui.grid(d, x, y, w, {
+      cols: 3,
+      gap: 12,
+      n: 3,
+      offset: 9,
+      allLiked: true,
+      sub: facts(true),
+    });
+    y += g.h + 20;
+    showMore(d, a.x + a.w / 2, y);
+    y += 64;
+    d.text(x, y, 'Watched together (3)', { size: 18 });
+    ui.icon(
+      d,
+      'up',
+      x + measure('Watched together (3)', 18).w + 16,
+      y + 12,
+      14
+    );
+    y += 40;
+    const dates = ['Nov 14', 'Nov 2', 'Oct 20'];
+    ['Spirited Away', 'Succession', 'Aftersun'].forEach((t, i) =>
+      ui.poster(d, x + i * (g.pw + 12), y, g.pw, {
+        title: t,
+        year: dates[i],
+        heart: i < 2 ? 'filled' : false,
+        plain: i === 2,
+        inside: i === 2 ? 'Not available anymore' : undefined,
+      })
+    );
+    s.note(
+      'Scrolled to the bottom, opened. The header turns compact on scroll. On the phone the date is shorter: "Nov 14" is the day you watched it.'
+    );
+    s.note('A long press inside Watched gives Move back to matches (MATCH-6).');
+    s.note(
+      'Privacy: the date is when you watched it together, never when anyone liked it (P2).'
+    );
+  });
   B.frame(
     'Shared match list · list ended · D W · MATCH-3 CONN-3',
     'desktop',
@@ -789,106 +812,4 @@ export default function drawMatches(B, d) {
       );
     }
   );
-
-  // Pick one for us --------------------------------------------------------------------------------------
-  B.heading(
-    'Pick one for us',
-    'A random title from the matches that fit the filters. Only the person who tapped sees the pick.'
-  );
-  B.frame('Pick one for us · D W · MATCH-5 MATCH-6', 'desktop', (s) => {
-    sharedListDW(s);
-    s.flush();
-    ui.scrim(d, s.x, s.y, s.w, s.h, { r: 10 });
-    const dw = 640;
-    const dh = 400;
-    const dx = s.x + (s.w - dw) / 2;
-    const dy = s.y + (s.h - dh) / 2;
-    const c = ui.dialog(d, dx, dy, dw, dh, { title: 'Pick one for us' });
-    ui.poster(d, dx + 24, c.body, 200, { title: false, heart: 'filled' });
-    pickDetails(d, dx + 248, c.body + 8, dw - 272);
-    d.text(
-      dx + 248,
-      dy + dh - 40,
-      'Picked from 4 titles that fit your filters.',
-      {
-        size: 13,
-        color: C.muted,
-      }
-    );
-    s.note(
-      'At random from the matches that fit the current filters, never from Watched. The pick is large: poster, facts, where to watch, Open and Trailer (MATCH-5).'
-    );
-    s.note(
-      "Pick another doesn't repeat a title until every one that fits has been picked. Mark as watched is here too (MATCH-6)."
-    );
-    s.note(
-      "Privacy: the pick is shown only to the person who tapped; it isn't sent to Sam (MATCH-5)."
-    );
-  });
-  B.frame('Pick one for us · only one · M · MATCH-5', 'phone', (s) => {
-    sharedListM(s, { filters: 3 });
-    s.flush();
-    ui.scrim(d, s.x, s.y, s.w, s.h, { r: 48 });
-    const x = s.x + 16;
-    const w = s.w - 32;
-    const sh = 640;
-    const c = ui.sheet(d, s.x, s.bottom - sh, s.w, sh, {
-      title: 'Pick one for us',
-    });
-    ui.poster(d, s.x + (s.w - 150) / 2, c, 150, {
-      title: false,
-      heart: 'filled',
-    });
-    pickDetails(d, x, c + 240, w, { only: true, phone: true });
-    ui.homeIndicator(d, s.x, s.bottom, s.w);
-    s.note(
-      'A sheet on the phone. With one title that fits, it says "There\'s only one, and it\'s this one." and Pick another is gone (MATCH-5).'
-    );
-    s.note('Privacy: as on desktop and web, only you see the pick.');
-  });
-
-  // It's a match -----------------------------------------------------------------------------------------
-  B.heading(
-    "It's a match!",
-    'The celebration over whatever screen you liked from. Closing it leaves you there.'
-  );
-  B.frame("It's a match · D W · MATCH-1", 'desktop', (s) => {
-    const a = desktopApp(s, { active: 'Home' });
-    const x = a.x + 32;
-    ui.button(d, x, a.y + 16, 'Back', { variant: 'ghost', icon: 'back' });
-    titleHeader(d, x, a.y + 64, a.w - 64, { liked: true });
-    celebration(s);
-    s.note(
-      'You just liked Dune: Part Two, which Sam already likes. It joins your shared list at once, and this appears over the title page (MATCH-1, decision 13).'
-    );
-    s.note(
-      'See your matches opens the shared list; Keep browsing, Esc or a few seconds close it. Focus goes to See your matches, and screen readers hear "It\'s a match with Sam".'
-    );
-    s.note(
-      "With reduced motion the same message appears without the burst (A11Y-8). Sam gets a notification (NOTIF-1); you don't, since you saw this."
-    );
-    s.note(
-      'Privacy: it never says when Sam liked it (P2). That Sam likes this title is what a match means, and accepted (Privacy rules).'
-    );
-  });
-  B.frame("It's a match · several people · M · MATCH-1", 'phone', (s) => {
-    const a = phoneApp(s, { active: 'Home' });
-    const y =
-      a.y + ui.phoneHeader(d, a.x, a.y, a.w, { back: 'Home', right: ['more'] });
-    titleHeader(d, a.x, y, a.w, { liked: true });
-    celebration(s, {
-      phone: true,
-      people: ['S', 'J', 'R'],
-      names: 'Sam, Jo and Robin',
-    });
-    s.note(
-      'One Like can match with several connections at once. The message names all of them, with their photos (MATCH-1).'
-    );
-    s.note(
-      'See your matches opens the Matches screen when there are several lists, and the shared list when there is one.'
-    );
-    s.note(
-      'Privacy: each of them learns only about this match, each on their own list (P1).'
-    );
-  });
 }

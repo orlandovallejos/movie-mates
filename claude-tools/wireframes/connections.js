@@ -430,7 +430,7 @@ function cameraView(s) {
  * @returns {import('./lib').Doc} The drawing.
  * @example
  * buildMatching().elements.filter((e) => e.type === 'frame').length;
- * // → 30 (15 here, 15 from matches.js)
+ * // → 29 (15 here, 14 from matches.js)
  */
 export default function buildMatching() {
   const d = new Doc('matching');

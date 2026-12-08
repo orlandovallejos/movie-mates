@@ -777,41 +777,35 @@ Stories: MATCH-8
 
 ![Shared match list · no matches yet · D W](png/matching--shared-match-list--no-matches-yet--dw.png)
 
+### Shared match list · no matches yet · M
+
+Stories: MATCH-8
+
+![Shared match list · no matches yet · M](png/matching--shared-match-list--no-matches-yet--m.png)
+
 ### Shared match list · Watched · D W
 
 Stories: MATCH-6, MATCH-7
 
 ![Shared match list · Watched · D W](png/matching--shared-match-list--watched--dw.png)
 
+### Poster menu · shared list · M
+
+Stories: MATCH-6
+
+![Poster menu · shared list · M](png/matching--poster-menu--shared-list--m.png)
+
+### Shared match list · Watched · M
+
+Stories: MATCH-7
+
+![Shared match list · Watched · M](png/matching--shared-match-list--watched--m.png)
+
 ### Shared match list · list ended · D W
 
 Stories: MATCH-3, CONN-3
 
 ![Shared match list · list ended · D W](png/matching--shared-match-list--list-ended--dw.png)
-
-### Pick one for us · D W
-
-Stories: MATCH-5, MATCH-6
-
-![Pick one for us · D W](png/matching--pick-one-for-us--dw.png)
-
-### Pick one for us · only one · M
-
-Stories: MATCH-5
-
-![Pick one for us · only one · M](png/matching--pick-one-for-us--only-one--m.png)
-
-### It's a match · D W
-
-Stories: MATCH-1
-
-![It's a match · D W](png/matching--it-s-a-match--dw.png)
-
-### It's a match · several people · M
-
-Stories: MATCH-1
-
-![It's a match · several people · M](png/matching--it-s-a-match--several-people--m.png)
 
 ## shell
 

@@ -34,7 +34,7 @@ function arc(cx, cy, r, a0, a1, n = 12) {
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {string} name - One of ICONS in kit.js, such as 'heart', 'search' or 'bell', or 'bell-off' and
- *   'camera', which only the matching frames use so far. An unknown name draws a dashed square, so a
+ *   'camera' and 'up', which only the matching frames use so far. An unknown name draws a dashed square, so a
  *   missing icon is easy to spot.
  * @param {number} cx - The center, across.
  * @param {number} cy - The center, down.
@@ -243,6 +243,16 @@ export function icon(d, name, cx, cy, s = 20, o = {}) {
             [cx - h * 0.6, cy - h * 0.25],
             [cx, cy + h * 0.35],
             [cx + h * 0.6, cy - h * 0.25],
+          ],
+          st
+        );
+        break;
+      case 'up':
+        d.line(
+          [
+            [cx - h * 0.6, cy + h * 0.25],
+            [cx, cy - h * 0.35],
+            [cx + h * 0.6, cy + h * 0.25],
           ],
           st
         );
@@ -709,7 +719,7 @@ export function field(d, x, y, w, o = {}) {
  * @param {number} w - The width; the image is 1.5 × as tall.
  * @param {object} [o] - `title` (false for none) and `year`, `heart` ('empty', 'filled', 'disabled' or
  *   false), `hoverable` and `hovered`, `menu` (shows the ⋯ button), `badgeAvatar` (the match badge's
- *   initial), `tag` (a word at the bottom left, such as 'New'), `plain` (no image: the title inside),
+ *   initial), `tag` (a word at the bottom left, such as 'New'), `plain` (no image: the title inside), `inside` (other words inside a plain tile),
  *   `skeleton`, `textSize` (13), `wrapTitle` (two lines), `heartTarget` (the heart's circle).
  * @returns {number} The height it takes.
  * @example
@@ -744,7 +754,7 @@ export function poster(d, x, y, w, o = {}) {
       sw: o.hovered ? 2 : 1,
     });
     if (o.plain) {
-      d.text(x + w / 2, y + ph / 2 - 10, o.title ?? 'Title', {
+      d.text(x + w / 2, y + ph / 2 - 10, o.inside ?? o.title ?? 'Title', {
         size: ts,
         align: 'center',
         color: C.muted,
@@ -1254,7 +1264,7 @@ export function homeIndicator(d, x, y, w) {
  * @param {number} w - The width.
  * @param {object} [o] - `title`, `large`, `titleSize` (30), `back` (true, or the previous screen's name),
  *   `right` (buttons from the right: 'bell', 'gear', 'more', 'close', 'search', 'people', or { text }),
- *   `bellBadge` (2).
+ *   `bellBadge` (2), `peopleBadge` (none; '' for a dot).
  * @returns {number} Its height.
  * @example
  * phoneHeader(d, 0, 0, 390, { title: 'Likes', large: true, right: ['bell'] });
@@ -1282,7 +1292,10 @@ export function phoneHeader(d, x, y, w, o = {}) {
         typeof r === 'string' &&
         ['gear', 'more', 'close', 'search', 'people'].includes(r)
       )
-        iconButton(d, rx, y + 22, r, { target: 44 });
+        iconButton(d, rx, y + 22, r, {
+          target: 44,
+          badge: r === 'people' ? o.peopleBadge : undefined,
+        });
       else d.textMid(rx + 10, y + 22, r.text, { size: 16, align: 'right' });
       rx -= 44;
     }
