@@ -10,7 +10,7 @@
   "devDependencies": {
     "@excalidraw/excalidraw": "0.18.1",
     "esbuild": "^0.28.2",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
