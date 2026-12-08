@@ -994,8 +994,8 @@ export function logo(d, x, y, o = {}) {
  * @param {number} x - The left edge.
  * @param {number} y - The top edge.
  * @param {number} h - The height.
- * @param {object} [o] - `active` (the current item, 'Home'; also 'Alex' or 'Settings' at the bottom), `collapsed` (icons only, for windows under
- *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
+ * @param {object} [o] - `active` (the current item, 'Home'; also 'Alex' or 'Settings' at the bottom),
+ *   `collapsed` (icons only, for windows under 1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
  *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field).
  * @returns {number} Its width: 240, or 64 when collapsed.
  * @example
