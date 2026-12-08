@@ -1,7 +1,7 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
-// Drafts the wireframes from code: shell, states, auth, browse and likes-and-lists (.excalidraw), and the kit
-// (kit.excalidrawlib and kit.excalidraw).
+// Drafts the wireframes from code: shell, states, auth, browse, likes-and-lists and matching (.excalidraw),
+// and the kit (kit.excalidrawlib and kit.excalidraw).
 // The drawing code runs in headless Chromium, so text is measured with the fonts Excalidraw uses, and the
 // files are written into docs/design/wireframes.
 //
@@ -37,6 +37,7 @@ const FILES = [
   'auth.excalidraw',
   'browse.excalidraw',
   'likes-and-lists.excalidraw',
+  'matching.excalidraw',
 ];
 // A made-up origin that only exists inside the headless browser; every other request is blocked
 const ORIGIN = 'http://drafts.localhost';

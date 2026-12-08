@@ -629,6 +629,100 @@ Stories: LIST-8, LIST-10
 
 ![Empty list · Watch later · M](png/likes-and-lists--empty-list--watch-later--m.png)
 
+## matching
+
+From [`matching.excalidraw`](matching.excalidraw).
+
+### Connections · D W
+
+Stories: CONN-1, CONN-2, INVITE-3, INVITE-6
+
+![Connections · D W](png/matching--connections--dw.png)
+
+### Connections · M
+
+Stories: CONN-1, INVITE-2, INVITE-3, INVITE-6
+
+![Connections · M](png/matching--connections--m.png)
+
+### Connections · no connections · D W
+
+Stories: CONN-1
+
+![Connections · no connections · D W](png/matching--connections--no-connections--dw.png)
+
+### Connections · at the limit · M
+
+Stories: CONN-1, INVITE-1
+
+![Connections · at the limit · M](png/matching--connections--at-the-limit--m.png)
+
+### Connections · offline · M
+
+Stories: CONN-1, INVITE-3, INVITE-6
+
+![Connections · offline · M](png/matching--connections--offline--m.png)
+
+### Connections · invite revoked · D W
+
+Stories: INVITE-3
+
+![Connections · invite revoked · D W](png/matching--connections--invite-revoked--dw.png)
+
+### Connection menu · D W
+
+Stories: CONN-2, CONN-3
+
+![Connection menu · D W](png/matching--connection-menu--dw.png)
+
+### Connection menu · M
+
+Stories: CONN-2, CONN-3
+
+![Connection menu · M](png/matching--connection-menu--m.png)
+
+### End a connection · D W
+
+Stories: CONN-3, CONN-4
+
+![End a connection · D W](png/matching--end-a-connection--dw.png)
+
+### End a connection · M
+
+Stories: CONN-3
+
+![End a connection · M](png/matching--end-a-connection--m.png)
+
+### Invite someone · D W
+
+Stories: INVITE-1
+
+![Invite someone · D W](png/matching--invite-someone--dw.png)
+
+### Invite someone · M
+
+Stories: INVITE-1, INVITE-2
+
+![Invite someone · M](png/matching--invite-someone--m.png)
+
+### Invite someone · five waiting · D W
+
+Stories: INVITE-1, INVITE-3
+
+![Invite someone · five waiting · D W](png/matching--invite-someone--five-waiting--dw.png)
+
+### Scan a code · M
+
+Stories: INVITE-2
+
+![Scan a code · M](png/matching--scan-a-code--m.png)
+
+### Scan a code · no camera access · M
+
+Stories: INVITE-2
+
+![Scan a code · no camera access · M](png/matching--scan-a-code--no-camera-access--m.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).

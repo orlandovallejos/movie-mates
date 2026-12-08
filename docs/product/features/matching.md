@@ -55,6 +55,8 @@ As someone who wants to match with a person, I want a link to send them, so that
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [dialog](../../design/wireframes/png/matching--invite-someone--dw.png), [phone](../../design/wireframes/png/matching--invite-someone--m.png), [five waiting](../../design/wireframes/png/matching--invite-someone--five-waiting--dw.png), [in onboarding](../../design/wireframes/png/auth--onboarding--invite-link-ready--dw.png).
+
 - [ ] **Invite someone** on the Connections screen, in onboarding (ONBOARD-5) and on the Home card (HOME-5)
 - [ ] Creates a link like `…/invite/7Kp2xQ9m` with a long random code that can't be guessed
 - [ ] Shows the link, when it expires ("Works once, until Nov 17") and **Copy link**
@@ -70,15 +72,20 @@ link.
 
 **Clients:** M · **Release:** first version · **Milestone:** M9
 
+Wireframes: [QR code](../../design/wireframes/png/auth--onboarding--qr-code--m.png), [scan a code](../../design/wireframes/png/matching--scan-a-code--m.png), [no camera access](../../design/wireframes/png/matching--scan-a-code--no-camera-access--m.png).
+
 - [ ] **Show QR code** next to **Copy link** on the phone; the screen stays at full brightness while it's shown
 - [ ] Scanning it with the phone's camera opens the same link (INVITE-4)
 - [ ] **Scan a code** on the phone's Connections screen opens the camera inside the app
+- [ ] Without camera access: "Movie Mates can't use the camera" with **Open Settings**; the link still works
 
 ### INVITE-3 · Manage the invites you sent
 
 As someone who sent an invite to the wrong chat, I want to cancel it, so that nobody else can use it.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [Pending invites](../../design/wireframes/png/matching--connections--dw.png), [revoked, with Undo](../../design/wireframes/png/matching--connections--invite-revoked--dw.png), [five waiting](../../design/wireframes/png/matching--invite-someone--five-waiting--dw.png).
 
 - [ ] A **Pending invites** section on the Connections screen: when each was created, when it expires, **Copy
       link** and **Revoke**
@@ -133,6 +140,8 @@ still answer.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--connections--dw.png), [phone](../../design/wireframes/png/matching--connections--m.png), [offline](../../design/wireframes/png/matching--connections--offline--m.png).
+
 - [ ] An **Invites for you** section at the top of the Connections screen, with the same Accept and Decline
       as INVITE-4, until the invite expires
 - [ ] A dot while one is waiting: on **Connections** in the sidebar (desktop and web), and on the **Matches**
@@ -146,6 +155,8 @@ As someone connected with a few people, I want them in one place, so that I can 
 a connection.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--connections--dw.png), [phone](../../design/wireframes/png/matching--connections--m.png), [no connections](../../design/wireframes/png/matching--connections--no-connections--dw.png), [at the limit](../../design/wireframes/png/matching--connections--at-the-limit--m.png), [offline](../../design/wireframes/png/matching--connections--offline--m.png).
 
 - [ ] Each connection shows their photo, name, "Connected since March" and the number of matches
 - [ ] Sections in this order: **Invites for you** (INVITE-6), **Connections**, **Pending invites** (INVITE-3)
@@ -162,6 +173,8 @@ so that I'm not interrupted all day.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [menu](../../design/wireframes/png/matching--connection-menu--dw.png), [phone](../../design/wireframes/png/matching--connection-menu--m.png), [muted row](../../design/wireframes/png/matching--connections--dw.png).
+
 - [ ] **Mute** in the connection's menu; muted connections show a muted bell icon
 - [ ] Muted: no system, push or in-app alerts for that connection, and its entries in the notification list
       don't count as unread. The shared list keeps updating.
@@ -174,6 +187,8 @@ As someone who doesn't want to match with a person anymore, I want to end the co
 sharing a list.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [menu](../../design/wireframes/png/matching--connection-menu--dw.png), [confirmation](../../design/wireframes/png/matching--end-a-connection--dw.png), [phone](../../design/wireframes/png/matching--end-a-connection--m.png).
 
 - [ ] **End connection** in the connection's menu, as a destructive action
 - [ ] Asks first: "End your connection with Sam? Your shared list (12 matches, 3 watched) is deleted for both
@@ -190,6 +205,8 @@ sharing a list.
 As someone who ended a connection by mistake, I want to connect again, so that we get our list back.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [the end of a connection says how to reconnect](../../design/wireframes/png/matching--end-a-connection--dw.png).
 
 - [ ] Works like any new connection: an invite, then an accept
 - [ ] The shared list is rebuilt from both people's current Likes; the old Watched section doesn't come back
