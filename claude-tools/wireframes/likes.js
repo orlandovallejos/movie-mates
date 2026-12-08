@@ -1,20 +1,22 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
-// likes-and-lists.excalidraw (#158): the heart, the Likes screen, and adding a title to your lists. The
-// containers (the poster menu, the list sheet, the New list dialog, the delete confirmation) and the shared
-// states (empty Likes, unlike with Undo, a failed save, offline, TMDB down) are already drawn once in
-// shell.excalidraw and states.excalidraw, so these frames show the screens themselves.
-import { C, Doc, measure } from './lib';
+// likes-and-lists.excalidraw (#158): the heart, the Likes screen, and adding a title to your lists; then
+// lists.js adds Your lists and one list. The containers (the poster menu, the list sheet, the New list
+// dialog, the delete confirmation) and the shared states (empty Likes, unlike with Undo, a failed save,
+// offline, TMDB down) are already drawn once in shell.excalidraw and states.excalidraw, so these frames show
+// the screens themselves.
+import { C, Doc } from './lib';
 import * as ui from './ui';
 import {
   Board,
   desktopApp,
-  dropdown,
   homeHeader,
+  listFilters,
   pageTitle,
   phoneApp,
 } from './frames';
 import { SHOW, cutRow, phoneGrid, titleHeader } from './browse';
+import drawLists from './lists';
 
 /**
  * Your lists in the add menu, with their checkboxes, the one you added to last first (LIST-2). A list
@@ -30,33 +32,6 @@ const LISTS = [
 
 /** The Sort menu's choices (LIKE-6). */
 const SORTS = ['Date liked', 'Title (A to Z)', 'TMDB rating', 'Release date'];
-
-/**
- * Draws the Likes filters: the Type dropdown from Home (Movies, TV shows or both) and Sort (LIKE-6).
- *
- * @param {import('./lib').Doc} d - The drawing.
- * @param {number} x - The left edge, or the right edge with `right: true`.
- * @param {number} y - The top edge.
- * @param {object} [o] - `type` ('Movies and TV shows'), `sort` ('Date liked'), `open` ('type' or 'sort'),
- *   `right` (the row ends at x instead of starting there).
- * @returns {{ typeX: number, sortX: number, end: number, y: number }} Where each dropdown starts, where
- *   the row ends, and the y under them, where a menu opens.
- * @example
- * likesFilters(d, 1264, 72, { right: true });
- * // → { typeX: 919, sortX: 1112, end: 1264, y: 112 }
- */
-function likesFilters(d, x, y, o = {}) {
-  const size = 14;
-  const type = o.type ?? 'Movies and TV shows';
-  const sort = `Sort: ${o.sort ?? 'Date liked'}`;
-  const typeW = measure(type, size).w + size * 3.4;
-  const sortW = measure(sort, size).w + size * 3.4;
-  const typeX = o.right ? x - sortW - 8 - typeW : x;
-  const sortX = typeX + typeW + 8;
-  dropdown(d, typeX, y, type, { open: o.open === 'type' });
-  dropdown(d, sortX, y, sort, { open: o.open === 'sort' });
-  return { typeX, sortX, end: sortX + sortW, y: y + 40 };
-}
 
 /**
  * Draws the row at the top of Likes on the phone that opens Your lists (navigation.md: the Likes tab).
@@ -90,7 +65,7 @@ function listsRow(d, x, y, w) {
  * where the filters are, to open a menu under them.
  *
  * @param {object} s - The screen, from `Board.frame`.
- * @param {object} [o] - `type`, `sort` and `open` as for `likesFilters`, `phone`, `empty` (draw no grid,
+ * @param {object} [o] - `type`, `sort` and `open` as for `listFilters`, `phone`, `empty` (draw no grid,
  *   for a filter that matches nothing).
  * @returns {{ a: object, filters: object, y: number }} The content area, the filters' positions, and the
  *   y under the filters, where the grid starts.
@@ -116,7 +91,7 @@ function likesScreen(s, o = {}) {
     d.text(x + w, y, '48 Likes', { size: 13, color: C.muted, align: 'right' });
     y += 30;
     y += listsRow(d, x, y, w) + 16;
-    const filters = likesFilters(d, x, y, o);
+    const filters = listFilters(d, x, y, o);
     y = filters.y + 12;
     if (!o.empty) phoneGrid(d, a, y, { n: 9, allLiked: true, badges });
     return { a, filters, y };
@@ -128,7 +103,7 @@ function likesScreen(s, o = {}) {
     cue: 'Only you can see your Likes',
     sub: '48 Likes',
   });
-  const filters = likesFilters(d, x + w, a.y + 28, { ...o, right: true });
+  const filters = listFilters(d, x + w, a.y + 28, { ...o, right: true });
   if (!o.empty) {
     const g = ui.grid(d, x, y, w, {
       n: 12,
@@ -283,7 +258,7 @@ function titlePage(s, lastList = 'Watch later') {
  * @returns {import('./lib').Doc} The drawing.
  * @example
  * buildLikes().elements.filter((e) => e.type === 'frame').length;
- * // → 10
+ * // → 22 (10 here, 12 from lists.js)
  */
 export default function buildLikes() {
   const d = new Doc('likes-and-lists');
@@ -574,5 +549,6 @@ export default function buildLikes() {
       "The heart isn't repeated here: it is on the poster. Desktop and web open the same menu from ⋯ (shell.excalidraw, Menu and message)."
     );
   });
+  drawLists(B, d);
   return d;
 }
