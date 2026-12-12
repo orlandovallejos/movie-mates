@@ -331,7 +331,7 @@ function welcomeM(s, o = {}) {
  * screenDW(s);
  * // → { x: 456, y: 148, w: 400, cx: 656 }
  */
-function screenDW(s, o = {}) {
+export function screenDW(s, o = {}) {
   const { d } = s;
   let y = s.top;
   if (o.offline) {
@@ -358,7 +358,7 @@ function screenDW(s, o = {}) {
  * screenM(s);
  * // → { x: 32, y: 130, w: 358, cx: 211 }
  */
-function screenM(s, o = {}) {
+export function screenM(s, o = {}) {
   const { d } = s;
   const a = phoneApp(s, { tabs: false });
   let { y } = a;
@@ -386,7 +386,7 @@ function screenM(s, o = {}) {
  * heading(d, { x: 456, y: 148, w: 400 }, 'Check your email', 'We sent a link and a code.');
  * // → 242
  */
-function heading(d, c, title, body, o = {}) {
+export function heading(d, c, title, body, o = {}) {
   const t = d.text(c.x, c.y, title, { size: o.size ?? 28, wrap: c.w });
   let y = c.y + t.height + 12;
   if (body) {
@@ -907,7 +907,7 @@ function genreChips(d, x, y, maxW, o = {}) {
  * qrCode(d, 101, 400, 220);
  * // adds a 21 × 21 module code; the dots are the same on every run
  */
-function qrCode(d, x, y, size) {
+export function qrCode(d, x, y, size) {
   const n = 21;
   const m = size / n;
   d.rect(x - 12, y - 12, size + 24, size + 24, {
@@ -954,14 +954,15 @@ function qrCode(d, x, y, size) {
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {{ x: number, y: number, w: number }} c - The column; the box starts at `c.y`.
+ * @param {object} [o] - `link` (INVITE_LINK) and `until` ('Nov 17'), for another invite.
  * @returns {number} The y under it.
  * @example
  * inviteLink(d, { x: 456, y: 300, w: 400 });
  * // → 388
  */
-function inviteLink(d, c) {
+export function inviteLink(d, c, o = {}) {
   d.rect(c.x, c.y, c.w, 52, { r: 8, fill: C.fill, stroke: C.line });
-  d.textMid(c.x + 14, c.y + 26, INVITE_LINK, { size: 15 });
+  d.textMid(c.x + 14, c.y + 26, o.link ?? INVITE_LINK, { size: 15 });
   ui.button(d, c.x + c.w - 112, c.y + 8, 'Copy link', {
     variant: 'primary',
     w: 104,
@@ -969,7 +970,7 @@ function inviteLink(d, c) {
   d.text(
     c.x,
     c.y + 62,
-    'Works once, until Nov 17. Only your name and photo show.',
+    `Works once, until ${o.until ?? 'Nov 17'}. Only your name and photo show.`,
     {
       size: 13,
       color: C.muted,

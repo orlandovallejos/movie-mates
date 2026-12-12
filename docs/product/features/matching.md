@@ -55,6 +55,8 @@ As someone who wants to match with a person, I want a link to send them, so that
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [dialog](../../design/wireframes/png/matching--invite-someone--dw.png), [phone](../../design/wireframes/png/matching--invite-someone--m.png), [five waiting](../../design/wireframes/png/matching--invite-someone--five-waiting--dw.png), [in onboarding](../../design/wireframes/png/auth--onboarding--invite-link-ready--dw.png).
+
 - [ ] **Invite someone** on the Connections screen, in onboarding (ONBOARD-5) and on the Home card (HOME-5)
 - [ ] Creates a link like `…/invite/7Kp2xQ9m` with a long random code that can't be guessed
 - [ ] Shows the link, when it expires ("Works once, until Nov 17") and **Copy link**
@@ -70,15 +72,20 @@ link.
 
 **Clients:** M · **Release:** first version · **Milestone:** M9
 
+Wireframes: [QR code](../../design/wireframes/png/auth--onboarding--qr-code--m.png), [scan a code](../../design/wireframes/png/matching--scan-a-code--m.png), [no camera access](../../design/wireframes/png/matching--scan-a-code--no-camera-access--m.png).
+
 - [ ] **Show QR code** next to **Copy link** on the phone; the screen stays at full brightness while it's shown
 - [ ] Scanning it with the phone's camera opens the same link (INVITE-4)
 - [ ] **Scan a code** on the phone's Connections screen opens the camera inside the app
+- [ ] Without camera access: "Movie Mates can't use the camera" with **Open Settings**; the link still works
 
 ### INVITE-3 · Manage the invites you sent
 
 As someone who sent an invite to the wrong chat, I want to cancel it, so that nobody else can use it.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [Pending invites](../../design/wireframes/png/matching--connections--dw.png), [revoked, with Undo](../../design/wireframes/png/matching--connections--invite-revoked--dw.png), [five waiting](../../design/wireframes/png/matching--invite-someone--five-waiting--dw.png).
 
 - [ ] A **Pending invites** section on the Connections screen: when each was created, when it expires, **Copy
       link** and **Revoke**
@@ -133,6 +140,8 @@ still answer.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--connections--dw.png), [phone](../../design/wireframes/png/matching--connections--m.png), [offline](../../design/wireframes/png/matching--connections--offline--m.png).
+
 - [ ] An **Invites for you** section at the top of the Connections screen, with the same Accept and Decline
       as INVITE-4, until the invite expires
 - [ ] A dot while one is waiting: on **Connections** in the sidebar (desktop and web), and on the **Matches**
@@ -146,6 +155,8 @@ As someone connected with a few people, I want them in one place, so that I can 
 a connection.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--connections--dw.png), [phone](../../design/wireframes/png/matching--connections--m.png), [no connections](../../design/wireframes/png/matching--connections--no-connections--dw.png), [at the limit](../../design/wireframes/png/matching--connections--at-the-limit--m.png), [offline](../../design/wireframes/png/matching--connections--offline--m.png).
 
 - [ ] Each connection shows their photo, name, "Connected since March" and the number of matches
 - [ ] Sections in this order: **Invites for you** (INVITE-6), **Connections**, **Pending invites** (INVITE-3)
@@ -162,9 +173,12 @@ so that I'm not interrupted all day.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [menu](../../design/wireframes/png/matching--connection-menu--dw.png), [phone](../../design/wireframes/png/matching--connection-menu--m.png), [muted row](../../design/wireframes/png/matching--connections--dw.png).
+
 - [ ] **Mute** in the connection's menu; muted connections show a muted bell icon
 - [ ] Muted: no system, push or in-app alerts for that connection, and its entries in the notification list
       don't count as unread. The shared list keeps updating.
+- [ ] Mute doesn't hide a match you make yourself: the celebration (MATCH-1) still names a muted connection
 - [ ] **Unmute** in the same place; Settings also lists muted connections (SET)
 - [ ] **Privacy:** only you know you muted someone
 
@@ -174,6 +188,8 @@ As someone who doesn't want to match with a person anymore, I want to end the co
 sharing a list.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [menu](../../design/wireframes/png/matching--connection-menu--dw.png), [confirmation](../../design/wireframes/png/matching--end-a-connection--dw.png), [phone](../../design/wireframes/png/matching--end-a-connection--m.png).
 
 - [ ] **End connection** in the connection's menu, as a destructive action
 - [ ] Asks first: "End your connection with Sam? Your shared list (12 matches, 3 watched) is deleted for both
@@ -191,6 +207,8 @@ As someone who ended a connection by mistake, I want to connect again, so that w
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [the end of a connection says how to reconnect](../../design/wireframes/png/matching--end-a-connection--dw.png).
+
 - [ ] Works like any new connection: an invite, then an accept
 - [ ] The shared list is rebuilt from both people's current Likes; the old Watched section doesn't come back
 - [ ] The rebuilt matches arrive as one grouped notification (NOTIF-3), not one per title
@@ -204,11 +222,13 @@ like something.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--it-s-a-match--dw.png), [several people, phone](../../design/wireframes/png/matching--it-s-a-match--several-people--m.png).
+
 - [ ] When you like a title your connection already likes, it goes onto your shared list at once
 - [ ] A short celebration appears over the screen, with an animation (a burst of hearts or stars around the
       poster): "It's a match with Sam!" ([decision 13](../requirements.md#6-decisions))
 - [ ] A Like can match with several connections at once. The message lists every one of them, with their
-      photos: "It's a match with Sam, Jo and Alex!"
+      photos: "It's a match with Sam, Jo and Robin!"
 - [ ] **See your matches** opens the shared list (with several people, the Matches screen), and **Keep
       browsing** closes it. It also closes by itself after a few seconds, or with Esc.
 - [ ] With reduced motion on, the message appears without the animation
@@ -223,6 +243,8 @@ one.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--matches--dw.png), [phone](../../design/wireframes/png/matching--matches--m.png), [no connections](../../design/wireframes/png/matching--connections--no-connections--dw.png).
+
 - [ ] A **Matches** screen with one row per connection: their photo, name, the number of matches and the
       number of new ones
 - [ ] With exactly one connection, Matches opens that shared list directly
@@ -234,6 +256,8 @@ As two people deciding what to watch, we want the titles we both like, newest fi
 things we already want.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--shared-match-list--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--m.png), [loading](../../design/wireframes/png/matching--shared-match-list--loading--m.png), [list ended](../../design/wireframes/png/matching--shared-match-list--list-ended--dw.png).
 
 - [ ] The header shows both photos, "You and Sam" and the number of matches, so it never looks like a private
       list ([principle 2](../../design/principles.md#2-private-looks-private-shared-looks-shared))
@@ -254,6 +278,8 @@ tonight.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [filters open](../../design/wireframes/png/matching--shared-match-list--filtered--dw.png), [phone sheet](../../design/wireframes/png/matching--match-filters--m.png), [nothing fits](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
+
 - [ ] **Type:** All, Movies, TV shows
 - [ ] **Genre:** pick one or more (matches any of them)
 - [ ] **Runtime** for movies: Under 90 min, 90 to 120 min, Over 2 hours. TV shows aren't filtered by runtime.
@@ -267,6 +293,8 @@ As two people who can't choose even from our matches, we want the app to pick on
 watching.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--pick-one-for-us--dw.png), [only one, phone](../../design/wireframes/png/matching--pick-one-for-us--only-one--m.png), [disabled](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
 
 - [ ] Picks at random from the matches that fit the current filters, never from Watched
 - [ ] Shows the pick large: poster, title, runtime, where to watch, **Trailer**, **Open** and **Pick
@@ -284,6 +312,8 @@ something to watch.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [poster menu](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--poster-menu--shared-list--m.png), [on the pick](../../design/wireframes/png/matching--pick-one-for-us--dw.png).
+
 - [ ] **Mark as watched** from the poster's menu on the shared list, from "pick one for us" and from the title
       page's match chip
 - [ ] Either person can mark it, and it moves to the Watched section for both, with the date
@@ -297,6 +327,8 @@ As two people who've watched a few things together, we want to see what we've wa
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [Watched together](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--watched--m.png).
+
 - [ ] At the bottom of the shared list, collapsed, with its count: "Watched together (3)"
 - [ ] Most recently watched first, with the date watched
 - [ ] Titles stay here even if someone removes the Like later (decision 7)
@@ -308,6 +340,8 @@ As two people who just connected, we want the empty list to say what happens nex
 it's broken.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--shared-match-list--no-matches-yet--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--no-matches-yet--m.png).
 
 - [ ] "No matches yet. Keep liking titles: when you both like the same one, it shows up here." with **Browse
       titles**
@@ -338,6 +372,8 @@ grew.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop](../../design/wireframes/png/matching--system-notification--d.png), [web](../../design/wireframes/png/matching--in-app-message--w.png), [phone](../../design/wireframes/png/matching--push--lock-screen--m.png), [opened](../../design/wireframes/png/matching--shared-match-list--from-a-notification--dw.png).
+
 - [ ] "New match with Sam: Dune" with the poster where the system allows it
 - [ ] Opening it goes to that shared list with the title highlighted
 - [ ] The person whose Like made the match isn't notified; they saw it on screen (MATCH-1)
@@ -348,6 +384,8 @@ grew.
 As someone who sent an invite, I want to know when it's accepted, so that I can open our list.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [in the list](../../design/wireframes/png/matching--notifications--dw.png), [push](../../design/wireframes/png/matching--push--lock-screen--m.png).
 
 - [ ] "Sam accepted your invite. You have 5 matches already." (or "Start liking titles to find matches.")
 - [ ] Opening it goes to the new shared list
@@ -360,6 +398,8 @@ phone doesn't keep buzzing.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [in the list](../../design/wireframes/png/matching--notifications--dw.png), [phone](../../design/wireframes/png/matching--notifications--m.png), [push](../../design/wireframes/png/matching--push--lock-screen--m.png).
+
 - [ ] Matches with the same connection within 10 minutes of each other are grouped: "3 new matches with Sam:
       Dune, Past Lives and 1 more"
 - [ ] A rebuilt list (CONN-4) or a new connection is always one notification
@@ -370,6 +410,8 @@ phone doesn't keep buzzing.
 As someone using the app on several devices, I want notifications where I am, so that I don't miss a match.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop](../../design/wireframes/png/matching--system-notification--d.png), [web](../../design/wireframes/png/matching--in-app-message--w.png), [phone](../../design/wireframes/png/matching--push--lock-screen--m.png), [permission](../../design/wireframes/png/matching--notification-permission--m.png).
 
 - [ ] **Desktop:** system notifications while the app is running, including minimized. Clicking one brings
       the app to the front on the right screen.
@@ -386,6 +428,8 @@ As someone using the app on several devices, I want notifications where I am, so
 As someone who missed a notification, I want to see recent ones in the app, so that I can catch up.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--notifications--dw.png), [phone](../../design/wireframes/png/matching--notifications--m.png), [empty](../../design/wireframes/png/matching--notifications--empty--dw.png), [empty, phone](../../design/wireframes/png/matching--notifications--empty--m.png).
 
 - [ ] A bell in the navigation with the number of unread notifications (none shown for muted connections)
 - [ ] The last 30 days, newest first, grouped as in NOTIF-3; unread ones are marked

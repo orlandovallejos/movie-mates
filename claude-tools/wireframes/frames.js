@@ -195,7 +195,7 @@ export class Board {
  *
  * @param {object} s - The screen, from `Board.frame`.
  * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only; by default below
- *   1024 px), `labels` (translated words, by English word), `search` and `account` (as for
+ *   1024 px), `labels` (translated words, by English word), `search`, `account` and `badges` (as for
  *   `ui.sidebar`).
  * @returns {{ x: number, y: number, w: number, h: number, bottom: number }} The content area.
  * @example
@@ -210,6 +210,7 @@ export function desktopApp(s, o = {}) {
     labels: o.labels,
     search: o.search,
     account: o.account,
+    badges: o.badges,
   });
   return {
     x: s.x + sw,
