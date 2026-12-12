@@ -79,7 +79,7 @@ function notice(d, x, y, w, text, o = {}) {
  * codeField(d, 440, 300, 400, { value: '482931', selected: true, error: "That code doesn't match." });
  * // → 90
  */
-function codeField(d, x, y, w, o = {}) {
+export function codeField(d, x, y, w, o = {}) {
   d.text(x, y, '6-digit code', { size: 13, color: C.text });
   const top = y + 22;
   const h = 52;

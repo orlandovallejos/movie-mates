@@ -991,6 +991,42 @@ Stories: SET-1
 
 ![Settings · before accounts · D W](png/profile-and-settings--settings--before-accounts--dw.png)
 
+### Delete account · D W
+
+Stories: AUTH-14, AUTH-15
+
+![Delete account · D W](png/profile-and-settings--delete-account--dw.png)
+
+### Delete account · code · D W
+
+Stories: AUTH-14
+
+![Delete account · code · D W](png/profile-and-settings--delete-account--code--dw.png)
+
+### Delete account · M
+
+Stories: AUTH-14, AUTH-15
+
+![Delete account · M](png/profile-and-settings--delete-account--m.png)
+
+### Download my data · D W
+
+Stories: AUTH-15
+
+![Download my data · D W](png/profile-and-settings--download-my-data--dw.png)
+
+### Download my data · M
+
+Stories: AUTH-15
+
+![Download my data · M](png/profile-and-settings--download-my-data--m.png)
+
+### Confirmations · D W M
+
+Stories: LIST-7, CONN-3, AUTH-14, AUTH-13
+
+![Confirmations · D W M](png/profile-and-settings--confirmations--dwm.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).

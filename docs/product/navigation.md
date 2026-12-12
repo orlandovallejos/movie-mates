@@ -324,7 +324,9 @@ from an email has a stable address, and the phone and desktop apps can open the 
   available" screen, so an address can't be used to check whether something exists (P5).
 - **What stays out of the address:** scroll position and Show more (kept in the browser's history, so Back
   and reload restore them), and sort and filters (remembered on the device, LIKE-6, MATCH-4).
-- An unknown address shows "This page doesn't exist" with **Go to Home**.
+- An unknown address shows "This page doesn't exist" with **Go to Home**: the
+  layout of the "not found" state ([desktop and web](../design/wireframes/png/states--not-found--dw.png),
+  [phone](../design/wireframes/png/states--not-found--m.png)), with these words.
 - The sign-in token is the only secret in an address. It works once, for 15 minutes, and the page removes it
   from the address bar as soon as it loads.
 
