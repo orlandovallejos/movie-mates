@@ -1,0 +1,18 @@
+/*
+ * Tailwind for the renderer, with the design tokens as its theme (ADR 5).
+ *
+ * Preflight, Tailwind's reset, is left out on purpose: it would restyle every screen that still uses
+ * styled-components. #129 turns it on once nothing does. So only the theme and the utilities are
+ * imported, not the whole of 'tailwindcss'.
+ *
+ * Utilities sit in a cascade layer, and styles outside a layer always win over styles inside one. So
+ * while styled-components (unlayered) is still here, an element is styled by one system or the other,
+ * never by both.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '@movie-mates/tokens/theme.css';
+
+/* Look for class names only in the renderer's source. */
+@source './';
