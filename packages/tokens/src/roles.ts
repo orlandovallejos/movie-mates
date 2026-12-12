@@ -138,7 +138,10 @@ const light = {
 } as const satisfies Theme;
 
 /** Both themes, by the name the `data-theme` attribute uses. */
-export const themes: Record<ThemeName, Theme> = { dark, light };
+export const themes = { dark, light } as const satisfies Record<
+  ThemeName,
+  Theme
+>;
 
 /** The theme used when the root element has no `data-theme` attribute. */
 export const defaultTheme: ThemeName = 'dark';

@@ -19,6 +19,14 @@ export const parseHex = (hex: string): Rgba => {
     throw new Error(`"${hex}" is not a 6- or 8-digit hex color`);
   }
   const [rgb, alpha = 'ff'] = [match[1], match[2]];
+  /**
+   * Reads one channel from the 6 color digits.
+   *
+   * @param start - Where its two digits start: 0 red, 2 green, 4 blue.
+   * @returns The channel, from 0 to 255.
+   * @example
+   * channel(0); // 255 for '#ff0000'
+   */
   const channel = (start: number) => parseInt(rgb.slice(start, start + 2), 16);
   return {
     r: channel(0),
@@ -38,6 +46,15 @@ export const parseHex = (hex: string): Rgba => {
  * composite(parseHex('#00000080'), parseHex('#ffffff')); // { r: 127, g: 127, b: 127, a: 1 }
  */
 export const composite = (top: Rgba, backdrop: Rgba): Rgba => {
+  /**
+   * Mixes one channel by the top color's alpha.
+   *
+   * @param front - The top color's channel.
+   * @param back - The backdrop's channel.
+   * @returns The channel that shows.
+   * @example
+   * mix(0, 255); // 127 when the top color is black at 50 %
+   */
   const mix = (front: number, back: number) =>
     Math.round(front * top.a + back * (1 - top.a));
   return {
@@ -57,6 +74,14 @@ export const composite = (top: Rgba, backdrop: Rgba): Rgba => {
  * relativeLuminance(parseHex('#ffffff')); // 1
  */
 export const relativeLuminance = ({ r, g, b }: Rgba): number => {
+  /**
+   * Undoes the sRGB gamma, so channels can be added up as light.
+   *
+   * @param channel - A channel from 0 to 255.
+   * @returns Its linear value, from 0 to 1.
+   * @example
+   * linear(255); // 1
+   */
   const linear = (channel: number) => {
     const c = channel / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
