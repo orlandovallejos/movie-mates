@@ -151,7 +151,7 @@ export default function buildStates() {
   );
 
   // Loading ------------------------------------------------------------------------------------------
-  B.frame('Loading · D W', 'desktop', (s) => {
+  B.frame('Loading · D W · PERF-1', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
     const top = homeHeader(d, a, { skeleton: true });
     ui.grid(d, top.x, top.y, top.w, {
@@ -170,7 +170,7 @@ export default function buildStates() {
     );
   });
 
-  B.frame('Loading · M', 'phone', (s) => {
+  B.frame('Loading · M · PERF-1', 'phone', (s) => {
     const a = phoneApp(s, { active: 'Home' });
     const top = homeHeader(d, a, { skeleton: true });
     ui.grid(d, top.x, top.y, top.w, {
@@ -419,7 +419,7 @@ export default function buildStates() {
   });
 
   // TMDB down ----------------------------------------------------------------------------------------
-  B.frame('TMDB down · D W', 'desktop', (s) => {
+  B.frame('TMDB down · D W · OFFLINE-3 OFFLINE-5', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
     centered(d, a.x + a.w / 2, a.y + 220, {
       icon: 'alert',
@@ -440,7 +440,7 @@ export default function buildStates() {
     );
   });
 
-  B.frame('TMDB down · M', 'phone', (s) => {
+  B.frame('TMDB down · M · OFFLINE-3 OFFLINE-5', 'phone', (s) => {
     const a = mArea(s, 'Likes', 'Likes');
     ui.privateCue(d, a.cx, a.y - 4, 'Only you can see your Likes');
     let y = a.y + 30;
@@ -673,7 +673,7 @@ export default function buildStates() {
   });
 
   // Not found ----------------------------------------------------------------------------------------
-  B.frame('Not found · D W', 'desktop', (s) => {
+  B.frame('Not found · D W · TITLE-1 PERSON-1', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
     ui.button(d, a.cx, a.y + 16, 'Back', { variant: 'ghost', icon: 'back' });
     centered(d, a.x + a.w / 2, a.y + 220, {
@@ -693,7 +693,7 @@ export default function buildStates() {
     );
   });
 
-  B.frame('Not found · M', 'phone', (s) => {
+  B.frame('Not found · M · TITLE-1 PERSON-1', 'phone', (s) => {
     const a = mArea(s, 'Home', '', { large: false, back: 'Home', right: [] });
     centered(d, a.x + a.w / 2, a.y + 160, {
       icon: 'alert',

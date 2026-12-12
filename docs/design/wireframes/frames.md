@@ -1039,6 +1039,8 @@ Stories: SEARCH-1, NOTIF-5, INVITE-6
 
 ### App shell · icons only · D W
 
+Stories: A11Y-5, A11Y-6
+
 ![App shell · icons only · D W](png/shell--app-shell--icons-only--dw.png)
 
 ### App shell · full screen · D W
@@ -1125,9 +1127,13 @@ From [`states.excalidraw`](states.excalidraw).
 
 ### Loading · D W
 
+Stories: PERF-1
+
 ![Loading · D W](png/states--loading--dw.png)
 
 ### Loading · M
+
+Stories: PERF-1
 
 ![Loading · M](png/states--loading--m.png)
 
@@ -1169,9 +1175,13 @@ Stories: TITLE-3
 
 ### TMDB down · D W
 
+Stories: OFFLINE-3, OFFLINE-5
+
 ![TMDB down · D W](png/states--tmdb-down--dw.png)
 
 ### TMDB down · M
+
+Stories: OFFLINE-3, OFFLINE-5
 
 ![TMDB down · M](png/states--tmdb-down--m.png)
 
@@ -1213,8 +1223,12 @@ Stories: LIKE-2, LIKE-3
 
 ### Not found · D W
 
+Stories: TITLE-1, PERSON-1
+
 ![Not found · D W](png/states--not-found--dw.png)
 
 ### Not found · M
+
+Stories: TITLE-1, PERSON-1
 
 ![Not found · M](png/states--not-found--m.png)
