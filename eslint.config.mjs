@@ -46,6 +46,19 @@ export default [
     },
   },
 
+  // The tokens run in Node as they are, by stripping the types (packages/tokens/README.md), and Node
+  // only finds a file by its full name. So relative imports there must say `.ts`: the opposite of the
+  // rest of the repo, where webpack and ts-jest add the extension.
+  {
+    files: ['packages/tokens/**/*.ts'],
+    rules: {
+      'import/extensions': ['error', 'always', { ignorePackages: true }],
+      // Node strips `import type` but keeps a plain import, and a type has no value to import: a type
+      // imported without `type` passes the type check and then crashes in Node.
+      '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+
   // Must stay last: turns off the rules that Prettier handles and runs Prettier as a rule.
   prettier,
 ];
