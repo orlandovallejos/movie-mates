@@ -55,6 +55,24 @@ Two things are deliberately left out:
 - **Poster tints** are computed at runtime, so the app checks them itself (A11Y-3). The `overlay` scrim is
   tested against the worst case, a white image showing through it.
 
+### The focus ring
+
+shadcn's components draw focus as a 3 px ring at half opacity (`ring-[3px] ring-ring/50`). At 50 % our `ring`
+falls under 3:1 in both themes, so when we copy a component we change that to the opaque ring, 2 px, with
+a gap (`ring-2 ring-ring ring-offset-2`, A11Y-4). The gap is also why the light theme's `ring` can be the
+same blue as `primary`: the page color shows between a primary button and its ring.
+
+## TypeScript that Node runs
+
+The files here run in Node as they are: Node 24 strips the TypeScript types itself, so #125's generator
+needs no build step and no extra tool. Three settings keep that safe:
+
+- **Imports say `.ts`** (`./base.ts`), because Node finds a file by its full name. `allowImportingTsExtensions`
+  lets TypeScript accept it, and an ESLint rule for this folder requires it (the rest of the repo forbids it).
+- **Types are imported with `import type`.** Node drops those lines, but keeps a plain import, and a type has
+  nothing to import at runtime. ESLint's `consistent-type-imports` catches it.
+- **`erasableSyntaxOnly`** makes the type check reject what Node can't strip, such as `enum`.
+
 ## How to add a token
 
 1. **Check for a role that already fits.** A new screen rarely needs a new color; it needs an existing role.
@@ -97,7 +115,9 @@ move to the nearest step: **2 → 4, 5 → 4, 10 → 8 or 12, 14 → 16, 26 → 
 50 → 48**.
 
 **Type:** 12, 14, 16 and 60 px are `xs`, `sm`, `base` and `4xl`. Headings get sizes from the scale instead of
-the browser's defaults. **`bold` (700) → `semibold` (600)**, because 700 isn't loaded and the browser fakes it.
+the browser's defaults. The overview's **28 px line height** becomes `lg`'s (28 px) or `base`'s (24 px), as
+#128 picks. The 22 and 40 px **icon sizes** aren't type: Lucide icons (#127) take a size class, `size-6`
+(24 px) and `size-10` (40 px). **`bold` (700) → `semibold` (600)**, because 700 isn't loaded and the browser fakes it.
 Line heights come with each size.
 
 **Radii:** 4 → `sm`; **5 → `sm` (4)**; **7 → `md` (8)**; 16 → `lg`; **30 → `xl` (24)**; 50 % → `full`.

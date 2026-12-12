@@ -53,6 +53,9 @@ export default [
     files: ['packages/tokens/**/*.ts'],
     rules: {
       'import/extensions': ['error', 'always', { ignorePackages: true }],
+      // Node strips `import type` but keeps a plain import, and a type has no value to import: a type
+      // imported without `type` passes the type check and then crashes in Node.
+      '@typescript-eslint/consistent-type-imports': 'error',
     },
   },
 

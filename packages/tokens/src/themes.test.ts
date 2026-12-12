@@ -27,6 +27,17 @@ describe('themes', () => {
   });
 });
 
+describe('palette', () => {
+  it('has only colors that a role uses, so it stays small', () => {
+    const used = new Set<string>(
+      Object.values(themes).flatMap((theme) => Object.values(theme))
+    );
+    expect(Object.keys(palette).filter((color) => !used.has(color))).toEqual(
+      []
+    );
+  });
+});
+
 describe('color roles', () => {
   it('are listed once each', () => {
     expect(new Set(colorRoles).size).toBe(colorRoles.length);

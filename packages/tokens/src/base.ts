@@ -11,8 +11,6 @@ export const palette = {
   'gray-50': '#f5f5f5', // today's main text color in the dark theme
   'gray-100': '#ededed',
   'gray-150': '#e4e4e4',
-  'gray-200': '#d6d6d6',
-  'gray-300': '#b5b5b5',
   'gray-400': '#a3a3a3',
   'gray-500': '#8a8a8a',
   'gray-600': '#707070',
@@ -23,13 +21,11 @@ export const palette = {
   'gray-925': '#181818',
   'gray-950': '#101010', // today's page background
   'gray-990': '#0a0a0a',
-  black: '#000000',
   'black-60': '#00000099', // the scrim behind text on images and dialogs
 
   'blue-300': '#6cb4ff',
   'blue-400': '#4da3ff',
   'blue-700': '#0060cc',
-  'blue-800': '#004fa8',
   'rose-400': '#ff5c7a',
   'rose-700': '#d1103a',
   'red-400': '#ff6b61',
