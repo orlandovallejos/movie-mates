@@ -658,6 +658,7 @@ export default function buildShell() {
       s.note(
         'The same screen as in matching.excalidraw, which shows its empty state.'
       );
+      s.note('Robin is muted (CONN-2), as on desktop and web.');
     }
   );
 
