@@ -67,7 +67,7 @@ function facts(phone) {
  * pair(d, 288, 120, 48);
  * // → 84
  */
-function pair(d, x, cy, size, inits = ['A', 'S']) {
+export function pair(d, x, cy, size, inits = ['A', 'S']) {
   const step = size * 0.75;
   inits.forEach((init, i) => {
     d.circle(x + size / 2 + i * step, cy, size + 4, {
@@ -172,7 +172,7 @@ function matchFilters(d, x, y, w, o = {}) {
  * sharedListDW(s).y;
  * // → 268 in a desktop frame at (16, 16)
  */
-function sharedListDW(s, o = {}) {
+export function sharedListDW(s, o = {}) {
   const { d } = s;
   const a = desktopApp(s, { active: 'Matches' });
   const x = a.x + 32;
@@ -223,7 +223,7 @@ function sharedListDW(s, o = {}) {
  * sharedListM(s).y;
  * // → 278 in a phone frame
  */
-function sharedListM(s, o = {}) {
+export function sharedListM(s, o = {}) {
   const { d } = s;
   const a = phoneApp(s, { active: 'Matches' });
   const x = a.x + 16;

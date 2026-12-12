@@ -61,6 +61,7 @@ node claude-tools/wireframes/run.mjs
 | `lists.js`              | The rest of `likes-and-lists.excalidraw`: Your lists, one list, an empty list     |
 | `connections.js`        | The frames of `matching.excalidraw`: Connections, muting and ending, invites      |
 | `matches.js`            | More of `matching.excalidraw`: Matches and a shared list, with its states         |
+| `pick.js`               | More of `matching.excalidraw`: Pick one for us, and the match celebration         |
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |

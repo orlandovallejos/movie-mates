@@ -807,6 +807,30 @@ Stories: MATCH-3, CONN-3
 
 ![Shared match list · list ended · D W](png/matching--shared-match-list--list-ended--dw.png)
 
+### Pick one for us · D W
+
+Stories: MATCH-5, MATCH-6
+
+![Pick one for us · D W](png/matching--pick-one-for-us--dw.png)
+
+### Pick one for us · only one · M
+
+Stories: MATCH-5
+
+![Pick one for us · only one · M](png/matching--pick-one-for-us--only-one--m.png)
+
+### It's a match · D W
+
+Stories: MATCH-1
+
+![It's a match · D W](png/matching--it-s-a-match--dw.png)
+
+### It's a match · several people · M
+
+Stories: MATCH-1
+
+![It's a match · several people · M](png/matching--it-s-a-match--several-people--m.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).
