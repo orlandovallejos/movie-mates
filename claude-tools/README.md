@@ -19,11 +19,12 @@ session.
 
 ## Tools
 
-| Tool                             | What it does                                                       | Its output                                      |
-| -------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)    | `docs/design/wireframes/*.excalidraw`, the kit  |
-| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)           | A note to Claude, nothing written to disk       |
-| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161) | A report on the screen, nothing written to disk |
+| Tool                             | What it does                                                        | Its output                                          |
+| -------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
+| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)     | `docs/design/wireframes/*.excalidraw`, the kit      |
+| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)            | A note to Claude, nothing written to disk           |
+| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)  | A report on the screen, nothing written to disk     |
+| [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215) | JPGs, a PNG and a console log, in a folder you name |
 
 ### wireframes
 
@@ -120,3 +121,29 @@ node claude-tools/traceability/check.mjs
 | ---------------- | -------------------------------------------------------------------------------------------- |
 | `check.mjs`      | Reads the docs, compares them, and prints what doesn't line up                               |
 | `check.test.mjs` | Tests for it, with Node's own runner: `node --test claude-tools/traceability/check.test.mjs` |
+
+### screenshots
+
+ADR 5 moves the desktop app to Tailwind one PR at a time (#126 to #129), and each PR compares the app with
+the [audit's "before" screenshots](../docs/design/audit.md#screenshots-before). This tool takes the same
+screens every time. It runs a built app in Electron, in a 1280 × 800 window like the audit, through
+Playwright.
+
+```bash
+npm run build
+node claude-tools/screenshots/run.mjs --out <folder>
+node claude-tools/screenshots/run.mjs --out <folder> --main <another build's main.js>
+```
+
+- It writes `home.jpg`, `movieview.jpg` (the first title on Home), `focus.png` (the back button reached
+  with Tab, so its focus ring shows) and `console.txt` (the page's console warnings and errors).
+- **Compare with a fresh "before".** The trending titles change every day, so the audit's screenshots never
+  show today's posters. Build `main` in another worktree and pass its `release/app/dist/main/main.js` to
+  `--main`: both runs then show the same titles (Home's hero still picks one at random).
+- It needs `apps/desktop/.env` (the TMDB token), because it starts the app from `apps/desktop`, and
+  Playwright from the wireframe export: `npm --prefix scripts/wireframes ci`.
+- The screenshots are for the PR, not the repo: attach them to the PR instead of committing them.
+
+| File      | What it holds                                                  |
+| --------- | -------------------------------------------------------------- |
+| `run.mjs` | Starts the app, walks Home → MovieView → Tab, writes the files |
