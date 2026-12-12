@@ -37,6 +37,10 @@ updates:
       # TypeScript 7 needs ts-loader, ts-jest and typescript-eslint to support it first: #115.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # The Node types must describe the Node we run (.nvmrc), or code can use an API that Node doesn't
+      # have and still pass the type check. Move both together, by hand: #213.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   # Dependencies of the packaged app (release/app).
   - package-ecosystem: npm
