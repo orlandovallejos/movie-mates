@@ -673,7 +673,7 @@ export default function buildStates() {
   });
 
   // Not found ----------------------------------------------------------------------------------------
-  B.frame('Not found · D W · TITLE-1 PERSON-1 OFFLINE-3', 'desktop', (s) => {
+  B.frame('Not found · D W · TITLE-1 PERSON-1', 'desktop', (s) => {
     const a = dwArea(s, 'Home');
     ui.button(d, a.cx, a.y + 16, 'Back', { variant: 'ghost', icon: 'back' });
     centered(d, a.x + a.w / 2, a.y + 220, {
@@ -693,7 +693,7 @@ export default function buildStates() {
     );
   });
 
-  B.frame('Not found · M · TITLE-1 PERSON-1 OFFLINE-3', 'phone', (s) => {
+  B.frame('Not found · M · TITLE-1 PERSON-1', 'phone', (s) => {
     const a = mArea(s, 'Home', '', { large: false, back: 'Home', right: [] });
     centered(d, a.x + a.w / 2, a.y + 160, {
       icon: 'alert',
