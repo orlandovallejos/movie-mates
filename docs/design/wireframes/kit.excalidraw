@@ -19442,11 +19442,11 @@
     },
     {
       "id": "kitsheet-fv",
-      "type": "line",
+      "type": "rectangle",
       "x": 48,
-      "y": 2443.5,
+      "y": 2443,
       "width": 18,
-      "height": 15,
+      "height": 14,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -19459,7 +19459,10 @@
         "kitsheet-fw"
       ],
       "frameId": "kitsheet-1",
-      "roundness": null,
+      "roundness": {
+        "type": 3,
+        "value": 3
+      },
       "seed": 756245092,
       "version": 1,
       "versionNonce": 756245092,
@@ -19468,55 +19471,15 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          5,
-          0
-        ],
-        [
-          6.5,
-          -3
-        ],
-        [
-          11.5,
-          -3
-        ],
-        [
-          13,
-          0
-        ],
-        [
-          18,
-          0
-        ],
-        [
-          18,
-          12
-        ],
-        [
-          0,
-          12
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": null,
-      "endBinding": null,
-      "startArrowhead": null,
-      "endArrowhead": null,
-      "polygon": true,
       "containerId": null
     },
     {
       "id": "kitsheet-fx",
-      "type": "ellipse",
-      "x": 53.4,
-      "y": 2445.4,
-      "width": 7.199999999999999,
-      "height": 7.199999999999999,
+      "type": "line",
+      "x": 53.5,
+      "y": 2443,
+      "width": 7,
+      "height": 2.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -19538,13 +19501,66 @@
       "updated": 1,
       "link": null,
       "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1.5,
+          -2.5
+        ],
+        [
+          5.5,
+          -2.5
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null,
       "containerId": null
     },
     {
       "id": "kitsheet-fy",
+      "type": "ellipse",
+      "x": 53.8,
+      "y": 2446.8,
+      "width": 6.4,
+      "height": 6.4,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "kitsheet-fw"
+      ],
+      "frameId": "kitsheet-1",
+      "roundness": null,
+      "seed": 1494230426,
+      "version": 1,
+      "versionNonce": 1494230426,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "containerId": null
+    },
+    {
+      "id": "kitsheet-fz",
       "type": "text",
       "x": 48,
-      "y": 2463.5,
+      "y": 2465,
       "width": 71,
       "height": 15,
       "angle": 0,
@@ -19558,9 +19574,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1545359910,
+      "seed": 1196780552,
       "version": 1,
-      "versionNonce": 1545359910,
+      "versionNonce": 1196780552,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19577,7 +19593,7 @@
       "lineHeight": 1.25
     },
     {
-      "id": "kitsheet-fz",
+      "id": "kitsheet-g0",
       "type": "line",
       "x": 235.5,
       "y": 2442,
@@ -19592,13 +19608,13 @@
       "roughness": 0,
       "opacity": 100,
       "groupIds": [
-        "kitsheet-g0"
+        "kitsheet-g1"
       ],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1494230426,
+      "seed": 857001764,
       "version": 1,
-      "versionNonce": 1494230426,
+      "versionNonce": 857001764,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19634,7 +19650,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-g1",
+      "id": "kitsheet-g2",
       "type": "line",
       "x": 235,
       "y": 2450,
@@ -19649,13 +19665,13 @@
       "roughness": 0,
       "opacity": 100,
       "groupIds": [
-        "kitsheet-g0"
+        "kitsheet-g1"
       ],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 857001764,
+      "seed": 455827119,
       "version": 1,
-      "versionNonce": 857001764,
+      "versionNonce": 455827119,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19679,7 +19695,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-g2",
+      "id": "kitsheet-g3",
       "type": "line",
       "x": 239,
       "y": 2440.5,
@@ -19694,13 +19710,13 @@
       "roughness": 0,
       "opacity": 100,
       "groupIds": [
-        "kitsheet-g0"
+        "kitsheet-g1"
       ],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 455827119,
+      "seed": 1012220184,
       "version": 1,
-      "versionNonce": 455827119,
+      "versionNonce": 1012220184,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19728,7 +19744,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-g3",
+      "id": "kitsheet-g4",
       "type": "text",
       "x": 228,
       "y": 2465,
@@ -19745,9 +19761,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1268539458,
+      "seed": 125023190,
       "version": 1,
-      "versionNonce": 1268539458,
+      "versionNonce": 125023190,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19768,7 +19784,7 @@
       "version": 148,
       "versionNonce": 1016908236,
       "isDeleted": false,
-      "id": "kitsheet-g4",
+      "id": "kitsheet-g5",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -19783,7 +19799,7 @@
       "height": 13.31857546642027,
       "seed": 138224294,
       "groupIds": [
-        "kitsheet-g5"
+        "kitsheet-g6"
       ],
       "strokeSharpness": "round",
       "boundElements": [],
@@ -19798,7 +19814,7 @@
       "version": 229,
       "versionNonce": 2143717620,
       "isDeleted": false,
-      "id": "kitsheet-g6",
+      "id": "kitsheet-g7",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -19813,7 +19829,7 @@
       "height": 17.28271208781007,
       "seed": 2140684986,
       "groupIds": [
-        "kitsheet-g5"
+        "kitsheet-g6"
       ],
       "strokeSharpness": "round",
       "boundElements": [],
@@ -19824,7 +19840,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-g7",
+      "id": "kitsheet-g8",
       "type": "text",
       "x": 408,
       "y": 2465.78,
@@ -19841,9 +19857,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1888073679,
+      "seed": 1635954881,
       "version": 1,
-      "versionNonce": 1888073679,
+      "versionNonce": 1635954881,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19864,7 +19880,7 @@
       "version": 118,
       "versionNonce": 861621108,
       "isDeleted": false,
-      "id": "kitsheet-g8",
+      "id": "kitsheet-g9",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -19879,7 +19895,7 @@
       "height": 13.31857546642027,
       "seed": 990867642,
       "groupIds": [
-        "kitsheet-g9"
+        "kitsheet-ga"
       ],
       "strokeSharpness": "round",
       "boundElements": [],
@@ -19894,7 +19910,7 @@
       "version": 122,
       "versionNonce": 996693452,
       "isDeleted": false,
-      "id": "kitsheet-ga",
+      "id": "kitsheet-gb",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -19909,7 +19925,7 @@
       "height": 17.28271208781007,
       "seed": 102819962,
       "groupIds": [
-        "kitsheet-g9"
+        "kitsheet-ga"
       ],
       "strokeSharpness": "round",
       "boundElements": [],
@@ -19920,7 +19936,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-gb",
+      "id": "kitsheet-gc",
       "type": "text",
       "x": 588,
       "y": 2465.78,
@@ -19937,9 +19953,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1178446127,
+      "seed": 2049863855,
       "version": 1,
-      "versionNonce": 1178446127,
+      "versionNonce": 2049863855,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -19960,7 +19976,7 @@
       "version": 131,
       "versionNonce": 591169140,
       "isDeleted": false,
-      "id": "kitsheet-gc",
+      "id": "kitsheet-gd",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -19975,7 +19991,7 @@
       "height": 11.07566424678464,
       "seed": 1459252282,
       "groupIds": [
-        "kitsheet-gd"
+        "kitsheet-ge"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -19990,7 +20006,7 @@
       "version": 370,
       "versionNonce": 562842316,
       "isDeleted": false,
-      "id": "kitsheet-ge",
+      "id": "kitsheet-gf",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20005,7 +20021,7 @@
       "height": 14,
       "seed": 962341350,
       "groupIds": [
-        "kitsheet-gd"
+        "kitsheet-ge"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20023,7 +20039,7 @@
       "frameId": "kitsheet-1"
     },
     {
-      "id": "kitsheet-gf",
+      "id": "kitsheet-gg",
       "type": "text",
       "x": 768,
       "y": 2462.5,
@@ -20040,9 +20056,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1033635516,
+      "seed": 1316896829,
       "version": 1,
-      "versionNonce": 1033635516,
+      "versionNonce": 1316896829,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -20063,7 +20079,7 @@
       "version": 322,
       "versionNonce": 194050164,
       "isDeleted": false,
-      "id": "kitsheet-gg",
+      "id": "kitsheet-gh",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20078,7 +20094,7 @@
       "height": 11.07566424678464,
       "seed": 486124474,
       "groupIds": [
-        "kitsheet-gh"
+        "kitsheet-gi"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20093,7 +20109,7 @@
       "version": 449,
       "versionNonce": 1819277516,
       "isDeleted": false,
-      "id": "kitsheet-gi",
+      "id": "kitsheet-gj",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20108,7 +20124,7 @@
       "height": 14,
       "seed": 160662758,
       "groupIds": [
-        "kitsheet-gh"
+        "kitsheet-gi"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20130,7 +20146,7 @@
       "version": 229,
       "versionNonce": 1296157172,
       "isDeleted": false,
-      "id": "kitsheet-gj",
+      "id": "kitsheet-gk",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20145,7 +20161,7 @@
       "height": 6.5411285869162725,
       "seed": 289405158,
       "groupIds": [
-        "kitsheet-gh"
+        "kitsheet-gi"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20175,7 +20191,7 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-gk",
+      "id": "kitsheet-gl",
       "type": "text",
       "x": 948,
       "y": 2462.5,
@@ -20192,9 +20208,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 1662501473,
+      "seed": 752525594,
       "version": 1,
-      "versionNonce": 1662501473,
+      "versionNonce": 752525594,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -20215,7 +20231,7 @@
       "version": 199,
       "versionNonce": 653815412,
       "isDeleted": false,
-      "id": "kitsheet-gl",
+      "id": "kitsheet-gm",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20230,7 +20246,7 @@
       "height": 12.44722803472689,
       "seed": 1055615930,
       "groupIds": [
-        "kitsheet-gm"
+        "kitsheet-gn"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20245,7 +20261,7 @@
       "version": 160,
       "versionNonce": 904061644,
       "isDeleted": false,
-      "id": "kitsheet-gn",
+      "id": "kitsheet-go",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20260,7 +20276,7 @@
       "height": 13.364892914677055,
       "seed": 1734779258,
       "groupIds": [
-        "kitsheet-gm"
+        "kitsheet-gn"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20278,7 +20294,7 @@
       "frameId": "kitsheet-1"
     },
     {
-      "id": "kitsheet-go",
+      "id": "kitsheet-gp",
       "type": "text",
       "x": 1128,
       "y": 2461.86,
@@ -20295,9 +20311,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 334754762,
+      "seed": 1963613441,
       "version": 1,
-      "versionNonce": 334754762,
+      "versionNonce": 1963613441,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -20318,7 +20334,7 @@
       "version": 252,
       "versionNonce": 2082287732,
       "isDeleted": false,
-      "id": "kitsheet-gp",
+      "id": "kitsheet-gq",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20333,7 +20349,7 @@
       "height": 12.44722803472689,
       "seed": 1226402598,
       "groupIds": [
-        "kitsheet-gq"
+        "kitsheet-gr"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20348,7 +20364,7 @@
       "version": 224,
       "versionNonce": 1138966732,
       "isDeleted": false,
-      "id": "kitsheet-gr",
+      "id": "kitsheet-gs",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20363,7 +20379,7 @@
       "height": 14,
       "seed": 2145567290,
       "groupIds": [
-        "kitsheet-gq"
+        "kitsheet-gr"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20385,7 +20401,7 @@
       "version": 432,
       "versionNonce": 1334247924,
       "isDeleted": false,
-      "id": "kitsheet-gs",
+      "id": "kitsheet-gt",
       "fillStyle": "solid",
       "strokeWidth": 1,
       "strokeStyle": "solid",
@@ -20400,7 +20416,7 @@
       "height": 5.944736388909688,
       "seed": 857065830,
       "groupIds": [
-        "kitsheet-gq"
+        "kitsheet-gr"
       ],
       "strokeSharpness": "sharp",
       "boundElements": [],
@@ -20411,48 +20427,12 @@
       "containerId": null
     },
     {
-      "id": "kitsheet-gt",
+      "id": "kitsheet-gu",
       "type": "text",
       "x": 1308,
       "y": 2462.5,
       "width": 117,
       "height": 30,
-      "angle": 0,
-      "strokeColor": "#868e96",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": "kitsheet-1",
-      "roundness": null,
-      "seed": 1617705591,
-      "version": 1,
-      "versionNonce": 1617705591,
-      "isDeleted": false,
-      "boundElements": null,
-      "updated": 1,
-      "link": null,
-      "locked": false,
-      "text": "Selected radio button\n(text+icon) *",
-      "originalText": "Selected radio button\n(text+icon) *",
-      "fontSize": 12,
-      "fontFamily": 6,
-      "textAlign": "left",
-      "verticalAlign": "top",
-      "containerId": null,
-      "autoResize": true,
-      "lineHeight": 1.25
-    },
-    {
-      "id": "kitsheet-gu",
-      "type": "text",
-      "x": 48,
-      "y": 2527.78,
-      "width": 951,
-      "height": 17.5,
       "angle": 0,
       "strokeColor": "#868e96",
       "backgroundColor": "transparent",
@@ -20472,6 +20452,42 @@
       "updated": 1,
       "link": null,
       "locked": false,
+      "text": "Selected radio button\n(text+icon) *",
+      "originalText": "Selected radio button\n(text+icon) *",
+      "fontSize": 12,
+      "fontFamily": 6,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "kitsheet-gv",
+      "type": "text",
+      "x": 48,
+      "y": 2527.78,
+      "width": 951,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#868e96",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "kitsheet-1",
+      "roundness": null,
+      "seed": 659220654,
+      "version": 1,
+      "versionNonce": 659220654,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
       "text": "Also in the library, too big to show here: Sidebar, Sidebar · icons only, Desktop window (1280 × 800), Phone screen (390 × 844), Dimmed page (scrim).",
       "originalText": "Also in the library, too big to show here: Sidebar, Sidebar · icons only, Desktop window (1280 × 800), Phone screen (390 × 844), Dimmed page (scrim).",
       "fontSize": 14,
@@ -20483,7 +20499,7 @@
       "lineHeight": 1.25
     },
     {
-      "id": "kitsheet-gv",
+      "id": "kitsheet-gw",
       "type": "text",
       "x": 48,
       "y": 2559.78,
@@ -20500,9 +20516,9 @@
       "groupIds": [],
       "frameId": "kitsheet-1",
       "roundness": null,
-      "seed": 659220654,
+      "seed": 653396905,
       "version": 1,
-      "versionNonce": 659220654,
+      "versionNonce": 653396905,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,
@@ -20536,9 +20552,9 @@
       "groupIds": [],
       "frameId": null,
       "roundness": null,
-      "seed": 653396905,
+      "seed": 1557895224,
       "version": 1,
-      "versionNonce": 653396905,
+      "versionNonce": 1557895224,
       "isDeleted": false,
       "boundElements": null,
       "updated": 1,

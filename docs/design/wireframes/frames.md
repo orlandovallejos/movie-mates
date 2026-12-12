@@ -629,6 +629,262 @@ Stories: LIST-8, LIST-10
 
 ![Empty list · Watch later · M](png/likes-and-lists--empty-list--watch-later--m.png)
 
+## matching
+
+From [`matching.excalidraw`](matching.excalidraw).
+
+### Connections · D W
+
+Stories: CONN-1, CONN-2, INVITE-3, INVITE-6
+
+![Connections · D W](png/matching--connections--dw.png)
+
+### Connections · M
+
+Stories: CONN-1, INVITE-2, INVITE-3, INVITE-6
+
+![Connections · M](png/matching--connections--m.png)
+
+### Connections · no connections · D W
+
+Stories: CONN-1
+
+![Connections · no connections · D W](png/matching--connections--no-connections--dw.png)
+
+### Connections · at the limit · M
+
+Stories: CONN-1, INVITE-1
+
+![Connections · at the limit · M](png/matching--connections--at-the-limit--m.png)
+
+### Connections · offline · M
+
+Stories: CONN-1, INVITE-3, INVITE-6
+
+![Connections · offline · M](png/matching--connections--offline--m.png)
+
+### Connections · invite revoked · D W
+
+Stories: INVITE-3
+
+![Connections · invite revoked · D W](png/matching--connections--invite-revoked--dw.png)
+
+### Connection menu · D W
+
+Stories: CONN-2, CONN-3
+
+![Connection menu · D W](png/matching--connection-menu--dw.png)
+
+### Connection menu · M
+
+Stories: CONN-2, CONN-3
+
+![Connection menu · M](png/matching--connection-menu--m.png)
+
+### End a connection · D W
+
+Stories: CONN-3, CONN-4
+
+![End a connection · D W](png/matching--end-a-connection--dw.png)
+
+### End a connection · M
+
+Stories: CONN-3
+
+![End a connection · M](png/matching--end-a-connection--m.png)
+
+### Invite someone · D W
+
+Stories: INVITE-1
+
+![Invite someone · D W](png/matching--invite-someone--dw.png)
+
+### Invite someone · M
+
+Stories: INVITE-1, INVITE-2
+
+![Invite someone · M](png/matching--invite-someone--m.png)
+
+### Invite someone · five waiting · D W
+
+Stories: INVITE-1, INVITE-3
+
+![Invite someone · five waiting · D W](png/matching--invite-someone--five-waiting--dw.png)
+
+### Scan a code · M
+
+Stories: INVITE-2
+
+![Scan a code · M](png/matching--scan-a-code--m.png)
+
+### Scan a code · no camera access · M
+
+Stories: INVITE-2
+
+![Scan a code · no camera access · M](png/matching--scan-a-code--no-camera-access--m.png)
+
+### Matches · D W
+
+Stories: MATCH-2
+
+![Matches · D W](png/matching--matches--dw.png)
+
+### Matches · M
+
+Stories: MATCH-2
+
+![Matches · M](png/matching--matches--m.png)
+
+### Shared match list · D W
+
+Stories: MATCH-3, MATCH-4, MATCH-5
+
+![Shared match list · D W](png/matching--shared-match-list--dw.png)
+
+### Shared match list · M
+
+Stories: MATCH-3, MATCH-4, MATCH-5
+
+![Shared match list · M](png/matching--shared-match-list--m.png)
+
+### Shared match list · loading · M
+
+Stories: MATCH-3
+
+![Shared match list · loading · M](png/matching--shared-match-list--loading--m.png)
+
+### Shared match list · filtered · D W
+
+Stories: MATCH-4
+
+![Shared match list · filtered · D W](png/matching--shared-match-list--filtered--dw.png)
+
+### Match filters · M
+
+Stories: MATCH-4
+
+![Match filters · M](png/matching--match-filters--m.png)
+
+### Shared match list · nothing fits · M
+
+Stories: MATCH-4, MATCH-5
+
+![Shared match list · nothing fits · M](png/matching--shared-match-list--nothing-fits--m.png)
+
+### Shared match list · no matches yet · D W
+
+Stories: MATCH-8
+
+![Shared match list · no matches yet · D W](png/matching--shared-match-list--no-matches-yet--dw.png)
+
+### Shared match list · no matches yet · M
+
+Stories: MATCH-8
+
+![Shared match list · no matches yet · M](png/matching--shared-match-list--no-matches-yet--m.png)
+
+### Shared match list · Watched · D W
+
+Stories: MATCH-6, MATCH-7
+
+![Shared match list · Watched · D W](png/matching--shared-match-list--watched--dw.png)
+
+### Poster menu · shared list · M
+
+Stories: MATCH-6
+
+![Poster menu · shared list · M](png/matching--poster-menu--shared-list--m.png)
+
+### Shared match list · Watched · M
+
+Stories: MATCH-7
+
+![Shared match list · Watched · M](png/matching--shared-match-list--watched--m.png)
+
+### Shared match list · list ended · D W
+
+Stories: MATCH-3, CONN-3
+
+![Shared match list · list ended · D W](png/matching--shared-match-list--list-ended--dw.png)
+
+### Pick one for us · D W
+
+Stories: MATCH-5, MATCH-6
+
+![Pick one for us · D W](png/matching--pick-one-for-us--dw.png)
+
+### Pick one for us · only one · M
+
+Stories: MATCH-5
+
+![Pick one for us · only one · M](png/matching--pick-one-for-us--only-one--m.png)
+
+### It's a match · D W
+
+Stories: MATCH-1
+
+![It's a match · D W](png/matching--it-s-a-match--dw.png)
+
+### It's a match · several people · M
+
+Stories: MATCH-1
+
+![It's a match · several people · M](png/matching--it-s-a-match--several-people--m.png)
+
+### Notifications · D W
+
+Stories: NOTIF-2, NOTIF-3, NOTIF-5
+
+![Notifications · D W](png/matching--notifications--dw.png)
+
+### Notifications · empty · D W
+
+Stories: NOTIF-5
+
+![Notifications · empty · D W](png/matching--notifications--empty--dw.png)
+
+### Notifications · M
+
+Stories: NOTIF-3, NOTIF-5
+
+![Notifications · M](png/matching--notifications--m.png)
+
+### Notifications · empty · M
+
+Stories: NOTIF-5
+
+![Notifications · empty · M](png/matching--notifications--empty--m.png)
+
+### System notification · D
+
+Stories: NOTIF-1, NOTIF-4
+
+![System notification · D](png/matching--system-notification--d.png)
+
+### In-app message · W
+
+Stories: NOTIF-1, NOTIF-4
+
+![In-app message · W](png/matching--in-app-message--w.png)
+
+### Push · lock screen · M
+
+Stories: NOTIF-1, NOTIF-2, NOTIF-3, NOTIF-4
+
+![Push · lock screen · M](png/matching--push--lock-screen--m.png)
+
+### Notification permission · M
+
+Stories: NOTIF-4
+
+![Notification permission · M](png/matching--notification-permission--m.png)
+
+### Shared match list · from a notification · D W
+
+Stories: NOTIF-1
+
+![Shared match list · from a notification · D W](png/matching--shared-match-list--from-a-notification--dw.png)
+
 ## profile-and-settings
 
 From [`profile-and-settings.excalidraw`](profile-and-settings.excalidraw).

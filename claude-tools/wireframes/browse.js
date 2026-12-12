@@ -241,8 +241,8 @@ function phoneSearch(s, o = {}) {
  * @param {number} w - The width to fill.
  * @param {number} cols - How many posters.
  * @param {number} bottom - Where the window ends.
- * @param {object} [o] - `hearts` (draw the heart, with the second one filled), `size` (the heart, 32),
- *   `gap` (16).
+ * @param {object} [o] - `hearts` (draw the heart, with the second one filled), `allLiked` (fill every
+ *   heart), `skeleton` (gray shapes, no outline), `size` (the heart, 32), `gap` (16).
  * @returns {void}
  * @example
  * cutRow(d, 288, 760, 976, 6, 816);
@@ -253,12 +253,15 @@ export function cutRow(d, x, y, w, cols, bottom, o = {}) {
   const hs = o.size ?? 32;
   for (let i = 0; i < cols; i += 1) {
     const px = x + i * (pw + gap);
-    d.rect(px, y, pw, bottom - y - 2, {
-      r: 6,
-      rough: 1,
-      fill: C.fill,
-      stroke: C.line,
-    });
+    d.rect(
+      px,
+      y,
+      pw,
+      bottom - y - 2,
+      o.skeleton
+        ? { r: 6, fill: C.faint, stroke: C.faint }
+        : { r: 6, rough: 1, fill: C.fill, stroke: C.line }
+    );
     if (o.hearts) {
       d.circle(px + pw - hs / 2 - 12, y + hs / 2 + 12, hs, {
         fill: C.white,
@@ -266,7 +269,7 @@ export function cutRow(d, x, y, w, cols, bottom, o = {}) {
       });
       ui.icon(
         d,
-        i === 1 ? 'heart-filled' : 'heart',
+        i === 1 || o.allLiked ? 'heart-filled' : 'heart',
         px + pw - hs / 2 - 12,
         y + hs / 2 + 12,
         hs / 2
@@ -282,7 +285,7 @@ export function cutRow(d, x, y, w, cols, bottom, o = {}) {
  * @param {import('./lib').Doc} d - The drawing.
  * @param {{ x: number, w: number, bottom: number }} a - The area above the tab bar, from `phoneApp`.
  * @param {number} y - The top edge.
- * @param {object} [o] - As for `ui.grid`: `n`, `offset`, `liked`.
+ * @param {object} [o] - As for `ui.grid`: `n`, `offset`, `liked`, `allLiked` (the cut-off row too).
  * @returns {void}
  * @example
  * phoneGrid(d, phoneApp(s, { active: 'Home' }), 500, { n: 9 });
@@ -298,7 +301,12 @@ export function phoneGrid(d, a, y, o = {}) {
   });
   const next = y + (g.h ? g.h + 12 : 0);
   if (next < a.bottom - 24) {
-    cutRow(d, x, next, w, 3, a.bottom + 12, { hearts: true, gap: 12 });
+    cutRow(d, x, next, w, 3, a.bottom + 12, {
+      hearts: !o.skeleton,
+      skeleton: o.skeleton,
+      gap: 12,
+      allLiked: o.allLiked,
+    });
   }
 }
 
