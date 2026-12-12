@@ -240,6 +240,8 @@ one.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/matching--matches--dw.png), [phone](../../design/wireframes/png/matching--matches--m.png), [no connections](../../design/wireframes/png/matching--connections--no-connections--dw.png).
+
 - [ ] A **Matches** screen with one row per connection: their photo, name, the number of matches and the
       number of new ones
 - [ ] With exactly one connection, Matches opens that shared list directly
@@ -251,6 +253,8 @@ As two people deciding what to watch, we want the titles we both like, newest fi
 things we already want.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--shared-match-list--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--m.png), [loading](../../design/wireframes/png/matching--shared-match-list--loading--m.png), [list ended](../../design/wireframes/png/matching--shared-match-list--list-ended--dw.png).
 
 - [ ] The header shows both photos, "You and Sam" and the number of matches, so it never looks like a private
       list ([principle 2](../../design/principles.md#2-private-looks-private-shared-looks-shared))
@@ -271,6 +275,8 @@ tonight.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [filters open](../../design/wireframes/png/matching--shared-match-list--filtered--dw.png), [phone sheet](../../design/wireframes/png/matching--match-filters--m.png), [nothing fits](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
+
 - [ ] **Type:** All, Movies, TV shows
 - [ ] **Genre:** pick one or more (matches any of them)
 - [ ] **Runtime** for movies: Under 90 min, 90 to 120 min, Over 2 hours. TV shows aren't filtered by runtime.
@@ -284,6 +290,8 @@ As two people who can't choose even from our matches, we want the app to pick on
 watching.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [disabled, nothing fits](../../design/wireframes/png/matching--shared-match-list--nothing-fits--m.png).
 
 - [ ] Picks at random from the matches that fit the current filters, never from Watched
 - [ ] Shows the pick large: poster, title, runtime, where to watch, **Trailer**, **Open** and **Pick
@@ -301,6 +309,8 @@ something to watch.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [poster menu](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--poster-menu--shared-list--m.png).
+
 - [ ] **Mark as watched** from the poster's menu on the shared list, from "pick one for us" and from the title
       page's match chip
 - [ ] Either person can mark it, and it moves to the Watched section for both, with the date
@@ -314,6 +324,8 @@ As two people who've watched a few things together, we want to see what we've wa
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [Watched together](../../design/wireframes/png/matching--shared-match-list--watched--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--watched--m.png).
+
 - [ ] At the bottom of the shared list, collapsed, with its count: "Watched together (3)"
 - [ ] Most recently watched first, with the date watched
 - [ ] Titles stay here even if someone removes the Like later (decision 7)
@@ -325,6 +337,8 @@ As two people who just connected, we want the empty list to say what happens nex
 it's broken.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--shared-match-list--no-matches-yet--dw.png), [phone](../../design/wireframes/png/matching--shared-match-list--no-matches-yet--m.png).
 
 - [ ] "No matches yet. Keep liking titles: when you both like the same one, it shows up here." with **Browse
       titles**

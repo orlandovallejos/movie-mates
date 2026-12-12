@@ -1,13 +1,14 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
 // matching.excalidraw (#159), part 1: the Connections screen with its three sections, muting and ending a
-// connection, and making, sharing and scanning an invite. Accepting an invite from a link, and the links
+// connection, and making, sharing and scanning an invite; then matches.js adds the shared lists. Accepting an invite from a link, and the links
 // that can't be used, are drawn in auth.excalidraw; confirmations, messages and offline in shell and
 // states. Every frame has a "Privacy:" note: what it shows was checked against P1 to P6 in matching.md.
 import { C, Doc, measure } from './lib';
 import * as ui from './ui';
 import { Board, desktopApp, pageTitle, phoneApp } from './frames';
 import { heading, inviteLink, screenM } from './auth';
+import drawMatches from './matches';
 
 /** Alex's connections (CONN-1): initial, name, since when, matches. Robin is muted (CONN-2). */
 const PEOPLE = [
@@ -429,7 +430,7 @@ function cameraView(s) {
  * @returns {import('./lib').Doc} The drawing.
  * @example
  * buildMatching().elements.filter((e) => e.type === 'frame').length;
- * // → 15
+ * // → 29 (15 here, 14 from matches.js)
  */
 export default function buildMatching() {
   const d = new Doc('matching');
@@ -813,5 +814,6 @@ export default function buildMatching() {
     );
     s.note('Privacy: nothing to check; no one else is involved yet.');
   });
+  drawMatches(B, d);
   return d;
 }

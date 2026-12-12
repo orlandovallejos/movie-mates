@@ -34,7 +34,7 @@ function arc(cx, cy, r, a0, a1, n = 12) {
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {string} name - One of ICONS in kit.js, such as 'heart', 'search' or 'bell', or 'bell-off' and
- *   'camera', which only the matching frames use so far. An unknown name draws a dashed square, so a
+ *   'camera' and 'up', which only the matching frames use so far. An unknown name draws a dashed square, so a
  *   missing icon is easy to spot.
  * @param {number} cx - The center, across.
  * @param {number} cy - The center, down.
@@ -243,6 +243,16 @@ export function icon(d, name, cx, cy, s = 20, o = {}) {
             [cx - h * 0.6, cy - h * 0.25],
             [cx, cy + h * 0.35],
             [cx + h * 0.6, cy - h * 0.25],
+          ],
+          st
+        );
+        break;
+      case 'up':
+        d.line(
+          [
+            [cx - h * 0.6, cy + h * 0.25],
+            [cx, cy - h * 0.35],
+            [cx + h * 0.6, cy + h * 0.25],
           ],
           st
         );
@@ -709,8 +719,8 @@ export function field(d, x, y, w, o = {}) {
  * @param {number} w - The width; the image is 1.5 × as tall.
  * @param {object} [o] - `title` (false for none) and `year`, `heart` ('empty', 'filled', 'disabled' or
  *   false), `hoverable` and `hovered`, `menu` (shows the ⋯ button), `badgeAvatar` (the match badge's
- *   initial), `plain` (no image: the title inside), `skeleton`, `textSize` (13), `wrapTitle` (two lines),
- *   `heartTarget` (the heart's circle).
+ *   initial), `tag` (a word at the bottom left, such as 'New'), `plain` (no image: the title inside), `inside` (other words inside a plain tile),
+ *   `skeleton`, `textSize` (13), `wrapTitle` (two lines), `heartTarget` (the heart's circle).
  * @returns {number} The height it takes.
  * @example
  * poster(d, 0, 0, 140, { title: 'Arrival', year: '2016', heart: 'empty' });
@@ -744,7 +754,7 @@ export function poster(d, x, y, w, o = {}) {
       sw: o.hovered ? 2 : 1,
     });
     if (o.plain) {
-      d.text(x + w / 2, y + ph / 2 - 10, o.title ?? 'Title', {
+      d.text(x + w / 2, y + ph / 2 - 10, o.inside ?? o.title ?? 'Title', {
         size: ts,
         align: 'center',
         color: C.muted,
@@ -803,6 +813,12 @@ export function poster(d, x, y, w, o = {}) {
         align: 'center',
       });
     }
+    if (o.tag) {
+      // a word on the poster, such as New on a shared list, so color isn't the cue (A11Y-9)
+      const tw = measure(o.tag, 11).w + 12;
+      d.rect(x + 6, y + ph - 26, tw, 20, { r: 4, fill: C.ink, stroke: C.ink });
+      d.textMid(x + 12, y + ph - 16, o.tag, { size: 11, color: C.white });
+    }
     if (o.title !== false) {
       const t = d.text(x, y + ph + 6, o.title ?? 'Title', {
         size: ts,
@@ -852,11 +868,13 @@ const SAMPLE = [
  * @param {number} y - The top edge.
  * @param {number} w - The width to fill.
  * @param {object} [o] - `cols` (by default as many 140 px posters as fit, at least 2; or `minW`), `gap`
- *   (16), `n` (how many; two rows by default), `maxY`, `offset` (where in SAMPLE to start), `liked` (the
+ *   (16), `n` (how many; two rows by default), `maxY`, `offset` (where in SAMPLE to start), `picks` (the
+ *   SAMPLE indexes to show, in order, in place of `offset`), `liked` (the
  *   indexes with a filled heart, [1, 4]) or `allLiked`, `heart` (false or 'disabled' for all), `hover`
  *   (desktop and web: the index under the pointer, -1 for none), `menuOn` (the index with its menu open),
- *   `badges` (the match badge's initial, by index, such as { 2: 'S' }), and `skeleton`, `plain`,
- *   `textSize`, `wrapTitle`, `rowExtra` (the room for the text, 48).
+ *   `badges` (the match badge's initial, by index, such as { 2: 'S' }), `tags` (a word on the poster, by
+ *   index, such as { 0: 'New' }), `sub` (the line under the title: `(sample, i) => text`, the year by
+ *   default), and `skeleton`, `plain`, `textSize`, `wrapTitle`, `rowExtra` (the room for the text, 48).
  * @returns {{ h: number, cols: number, pw: number }} The height it takes, the columns, the poster width.
  * @example
  * grid(d, 0, 0, 976, { n: 12 });
@@ -874,14 +892,16 @@ export function grid(d, x, y, w, o = {}) {
   for (let i = 0; i < n; i += 1) {
     const col = i % cols;
     const row = Math.floor(i / cols);
-    const sample = SAMPLE[(i + (o.offset ?? 0)) % SAMPLE.length];
+    const sample = o.picks
+      ? SAMPLE[o.picks[i]]
+      : SAMPLE[(i + (o.offset ?? 0)) % SAMPLE.length];
     const rowH = Math.round(pw * 1.5) + (o.rowExtra ?? 48);
     const py = y + row * (rowH + gap);
     if (o.maxY && py + Math.round(pw * 1.5) > o.maxY) break;
     const liked = (o.liked ?? [1, 4]).includes(i);
     const h = poster(d, x + col * (pw + gap), py, pw, {
       title: sample[0],
-      year: sample[1],
+      year: o.sub ? o.sub(sample, i) : sample[1],
       heart: pick(
         [
           [o.heart === false, false],
@@ -895,6 +915,7 @@ export function grid(d, x, y, w, o = {}) {
       wrapTitle: o.wrapTitle,
       menu: o.menuOn === i,
       badgeAvatar: o.badges?.[i],
+      tag: o.tags?.[i],
       plain: o.plain,
       hoverable: o.hover !== undefined,
       hovered: o.hover === i || o.menuOn === i,
@@ -1243,7 +1264,7 @@ export function homeIndicator(d, x, y, w) {
  * @param {number} w - The width.
  * @param {object} [o] - `title`, `large`, `titleSize` (30), `back` (true, or the previous screen's name),
  *   `right` (buttons from the right: 'bell', 'gear', 'more', 'close', 'search', 'people', or { text }),
- *   `bellBadge` (2).
+ *   `bellBadge` (2), `peopleBadge` (none; '' for a dot).
  * @returns {number} Its height.
  * @example
  * phoneHeader(d, 0, 0, 390, { title: 'Likes', large: true, right: ['bell'] });
@@ -1271,7 +1292,10 @@ export function phoneHeader(d, x, y, w, o = {}) {
         typeof r === 'string' &&
         ['gear', 'more', 'close', 'search', 'people'].includes(r)
       )
-        iconButton(d, rx, y + 22, r, { target: 44 });
+        iconButton(d, rx, y + 22, r, {
+          target: 44,
+          badge: r === 'people' ? o.peopleBadge : undefined,
+        });
       else d.textMid(rx + 10, y + 22, r.text, { size: 16, align: 'right' });
       rx -= 44;
     }
