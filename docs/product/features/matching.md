@@ -372,6 +372,8 @@ grew.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop](../../design/wireframes/png/matching--system-notification--d.png), [web](../../design/wireframes/png/matching--in-app-message--w.png), [phone](../../design/wireframes/png/matching--push--lock-screen--m.png), [opened](../../design/wireframes/png/matching--shared-match-list--from-a-notification--dw.png).
+
 - [ ] "New match with Sam: Dune" with the poster where the system allows it
 - [ ] Opening it goes to that shared list with the title highlighted
 - [ ] The person whose Like made the match isn't notified; they saw it on screen (MATCH-1)
@@ -382,6 +384,8 @@ grew.
 As someone who sent an invite, I want to know when it's accepted, so that I can open our list.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [in the list](../../design/wireframes/png/matching--notifications--dw.png), [push](../../design/wireframes/png/matching--push--lock-screen--m.png).
 
 - [ ] "Sam accepted your invite. You have 5 matches already." (or "Start liking titles to find matches.")
 - [ ] Opening it goes to the new shared list
@@ -394,6 +398,8 @@ phone doesn't keep buzzing.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [in the list](../../design/wireframes/png/matching--notifications--dw.png), [phone](../../design/wireframes/png/matching--notifications--m.png), [push](../../design/wireframes/png/matching--push--lock-screen--m.png).
+
 - [ ] Matches with the same connection within 10 minutes of each other are grouped: "3 new matches with Sam:
       Dune, Past Lives and 1 more"
 - [ ] A rebuilt list (CONN-4) or a new connection is always one notification
@@ -404,6 +410,8 @@ phone doesn't keep buzzing.
 As someone using the app on several devices, I want notifications where I am, so that I don't miss a match.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop](../../design/wireframes/png/matching--system-notification--d.png), [web](../../design/wireframes/png/matching--in-app-message--w.png), [phone](../../design/wireframes/png/matching--push--lock-screen--m.png), [permission](../../design/wireframes/png/matching--notification-permission--m.png).
 
 - [ ] **Desktop:** system notifications while the app is running, including minimized. Clicking one brings
       the app to the front on the right screen.
@@ -420,6 +428,8 @@ As someone using the app on several devices, I want notifications where I am, so
 As someone who missed a notification, I want to see recent ones in the app, so that I can catch up.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/matching--notifications--dw.png), [phone](../../design/wireframes/png/matching--notifications--m.png), [empty](../../design/wireframes/png/matching--notifications--empty--dw.png), [empty, phone](../../design/wireframes/png/matching--notifications--empty--m.png).
 
 - [ ] A bell in the navigation with the number of unread notifications (none shown for muted connections)
 - [ ] The last 30 days, newest first, grouped as in NOTIF-3; unread ones are marked

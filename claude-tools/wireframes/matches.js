@@ -165,7 +165,8 @@ function matchFilters(d, x, y, w, o = {}) {
  * @param {object} s - The screen, from `Board.frame`.
  * @param {object} [o] - `n` (titles in the grid, 12; 0 draws none), `picks` (exactly these titles, as
  *   for `ui.grid`; the grid then ends), `tags` (as for `ui.grid`; the three newest by default), `sub`,
- *   `filters` (as for `matchFilters`), `noPick` (no Pick one for us), `pickDisabled`.
+ *   `filters` (as for `matchFilters`), `noPick` (no Pick one for us), `pickDisabled`, `highlight` (the
+ *   index with a ring around it, as when opened from a notification).
  * @returns {{ a: object, x: number, w: number, y: number, filters: object }} The content area, the
  *   column, the y under the filters, and where the filters are.
  * @example
@@ -206,6 +207,16 @@ export function sharedListDW(s, o = {}) {
     const next = y + g.h + 16;
     if (!o.picks && next < a.bottom - 24) {
       cutRow(d, x, next, w, g.cols, a.bottom);
+    }
+    if (o.highlight !== undefined) {
+      const ph = Math.round(g.pw * 1.5);
+      const px = x + (o.highlight % g.cols) * (g.pw + 16);
+      const py = y + Math.floor(o.highlight / g.cols) * (ph + 48 + 16);
+      d.rect(px - 6, py - 6, g.pw + 12, ph + 12, {
+        r: 10,
+        stroke: C.ink,
+        sw: 3,
+      });
     }
   }
   return { a, x, w, y, filters };

@@ -831,6 +831,60 @@ Stories: MATCH-1
 
 ![It's a match · several people · M](png/matching--it-s-a-match--several-people--m.png)
 
+### Notifications · D W
+
+Stories: NOTIF-2, NOTIF-3, NOTIF-5
+
+![Notifications · D W](png/matching--notifications--dw.png)
+
+### Notifications · empty · D W
+
+Stories: NOTIF-5
+
+![Notifications · empty · D W](png/matching--notifications--empty--dw.png)
+
+### Notifications · M
+
+Stories: NOTIF-3, NOTIF-5
+
+![Notifications · M](png/matching--notifications--m.png)
+
+### Notifications · empty · M
+
+Stories: NOTIF-5
+
+![Notifications · empty · M](png/matching--notifications--empty--m.png)
+
+### System notification · D
+
+Stories: NOTIF-1, NOTIF-4
+
+![System notification · D](png/matching--system-notification--d.png)
+
+### In-app message · W
+
+Stories: NOTIF-1, NOTIF-4
+
+![In-app message · W](png/matching--in-app-message--w.png)
+
+### Push · lock screen · M
+
+Stories: NOTIF-1, NOTIF-2, NOTIF-3, NOTIF-4
+
+![Push · lock screen · M](png/matching--push--lock-screen--m.png)
+
+### Notification permission · M
+
+Stories: NOTIF-4
+
+![Notification permission · M](png/matching--notification-permission--m.png)
+
+### Shared match list · from a notification · D W
+
+Stories: NOTIF-1
+
+![Shared match list · from a notification · D W](png/matching--shared-match-list--from-a-notification--dw.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).
