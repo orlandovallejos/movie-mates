@@ -201,6 +201,8 @@ are there.
 - [ ] The first sign-in with a new method adds it to the account. The account settings list the methods used.
 - [ ] **Privacy:** linking happens only for an address the provider has verified
 
+Wireframes: [the sign-in flow](../../design/wireframes/png/auth--sign-in-flow--dwm.png), where every method meets the same account.
+
 ## After sign-in
 
 ### AUTH-11 · Go to the right place after signing in
@@ -215,6 +217,8 @@ As someone who just signed in, I want to land where I meant to go, so that I don
 - [ ] A returning account goes to the screen it tried to open before sign-in, or Home
 - [ ] Arriving from an invite link goes to the accept or decline screen first (ONBOARD-8)
 - [ ] Signing in on a new device never repeats onboarding
+
+Wireframes: [the sign-in flow](../../design/wireframes/png/auth--sign-in-flow--dwm.png), which ends in each of these places.
 
 ### AUTH-12 · Stay signed in
 
@@ -374,6 +378,8 @@ As a new member, I want to land on Home with my Likes in place, so that I see th
 - [ ] Home shows rows from the picked genres, with your new Likes marked
 - [ ] Onboarding never appears again for this account, on any device
 
+Wireframes: none of its own. Onboarding ends on Home ([desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png)), with the picked genres first (HOME-3) and the new Likes' hearts filled.
+
 ### ONBOARD-7 · Leave in the middle
 
 As a new member who got interrupted, I want to pick up where I left off, so that I don't start over.
@@ -383,6 +389,8 @@ As a new member who got interrupted, I want to pick up where I left off, so that
 - [ ] Closing the app keeps the genres and Likes chosen so far
 - [ ] The next sign-in, on any device, opens the first unfinished step
 - [ ] **Back** goes to the previous step and keeps what was picked
+
+Wireframes: [onboarding on the phone, without tabs](../../design/wireframes/png/shell--app-shell--no-tabs--m.png), and the steps from [genres](../../design/wireframes/png/auth--onboarding--genres--dw.png) on, each with **Back**.
 
 ### ONBOARD-8 · Arrive from an invite link
 

@@ -226,7 +226,7 @@ export default function buildShell() {
     }
   );
 
-  B.frame('App shell · icons only · D W', 'narrow', (s) => {
+  B.frame('App shell · icons only · D W · A11Y-5 A11Y-6', 'narrow', (s) => {
     const a = desktopApp(s, { active: 'Likes', collapsed: true });
     // tooltip next to Likes
     d.group(() => {
