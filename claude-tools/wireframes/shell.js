@@ -417,18 +417,25 @@ export default function buildShell() {
     );
   });
 
-  B.frame('Panel · notifications · D W · NOTIF-5', 'desktop', (s) => {
-    notificationsDW(s);
-    s.note(
-      "The notification list opens from the bell as a panel beside the sidebar, over the page, without leaving it. Esc closes it. On the phone it's a full screen."
-    );
-    s.note(
-      'Unread entries say New and have a dot, besides the shading. Opening one goes where its notification goes (navigation.md, deep links).'
-    );
-    s.note(
-      'The same panel as in matching.excalidraw, drawn by the same code. Its empty state and the rules for grouping matches (NOTIF-3) are there.'
-    );
-  });
+  B.frame(
+    'Panel · notifications · D W · NOTIF-5 NOTIF-3 CONN-2',
+    'desktop',
+    (s) => {
+      notificationsDW(s);
+      s.note(
+        "The notification list opens from the bell as a panel beside the sidebar, over the page, without leaving it. Esc closes it. On the phone it's a full screen."
+      );
+      s.note(
+        'Unread entries say New and have a dot, besides the shading. Opening one goes where its notification goes (navigation.md, deep links).'
+      );
+      s.note(
+        'The same panel as in matching.excalidraw, drawn by the same code. Its empty state and the rules for grouping matches (NOTIF-3) are there.'
+      );
+      s.note(
+        'Robin is muted (CONN-2): the struck-through bell marks the entry, which never counts as unread.'
+      );
+    }
+  );
 
   B.heading(
     'Phone',
@@ -640,15 +647,19 @@ export default function buildShell() {
     );
   });
 
-  B.frame('Notifications · full screen · M · NOTIF-5', 'phone', (s) => {
-    notificationsM(s);
-    s.note(
-      'The bell opens the notification list as a full screen on the phone (a panel on desktop and web). The web below 768 px does the same, at /notifications.'
-    );
-    s.note(
-      'The same screen as in matching.excalidraw, which shows its empty state.'
-    );
-  });
+  B.frame(
+    'Notifications · full screen · M · NOTIF-5 NOTIF-3 CONN-2',
+    'phone',
+    (s) => {
+      notificationsM(s);
+      s.note(
+        'The bell opens the notification list as a full screen on the phone (a panel on desktop and web). The web below 768 px does the same, at /notifications.'
+      );
+      s.note(
+        'The same screen as in matching.excalidraw, which shows its empty state.'
+      );
+    }
+  );
 
   B.heading(
     'Checks',
