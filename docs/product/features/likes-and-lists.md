@@ -89,6 +89,8 @@ slowed by the server's limit of 20 requests a second per client
 ([decision 16](../requirements.md#6-decisions)), which no person reaches. If a save is slowed, the heart
 behaves as in LIKE-3: it stays filled and the app retries by itself.
 
+Wireframes: none, the story was removed.
+
 ## Likes screen
 
 ### LIKE-5 · See your Likes

@@ -196,6 +196,8 @@ are there.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7
 
+Wireframes: [the sign-in flow](../../design/wireframes/png/auth--sign-in-flow--dwm.png), where every method meets the same account.
+
 - [ ] Signing in with Google, Apple or the email link with the same verified email address opens the same
       account
 - [ ] The first sign-in with a new method adds it to the account. The account settings list the methods used.
@@ -208,6 +210,8 @@ are there.
 As someone who just signed in, I want to land where I meant to go, so that I don't have to find it again.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [the sign-in flow](../../design/wireframes/png/auth--sign-in-flow--dwm.png), which ends in each of these places.
 
 - [ ] A new account goes to onboarding (ONBOARD-1)
 - [ ] An account that started onboarding but didn't finish it goes back to the step where it stopped
@@ -370,6 +374,8 @@ As a new member, I want to land on Home with my Likes in place, so that I see th
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: none of its own. Onboarding ends on Home ([desktop and web](../../design/wireframes/png/browse--home--dw.png), [phone](../../design/wireframes/png/browse--home--m.png)), with the picked genres first (HOME-3) and the new Likes' hearts filled.
+
 - [ ] Onboarding counts as finished once ONBOARD-3 is done; the invite step can be skipped
 - [ ] Home shows rows from the picked genres, with your new Likes marked
 - [ ] Onboarding never appears again for this account, on any device
@@ -379,6 +385,8 @@ As a new member, I want to land on Home with my Likes in place, so that I see th
 As a new member who got interrupted, I want to pick up where I left off, so that I don't start over.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [onboarding on the phone, without tabs](../../design/wireframes/png/shell--app-shell--no-tabs--m.png), and the steps from [genres](../../design/wireframes/png/auth--onboarding--genres--dw.png) on, each with **Back**.
 
 - [ ] Closing the app keeps the genres and Likes chosen so far
 - [ ] The next sign-in, on any device, opens the first unfinished step
