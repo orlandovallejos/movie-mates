@@ -1,0 +1,223 @@
+/* Generated from packages/tokens/src by `npm run tokens`. Do not edit: change the tokens and run it again. */
+
+/* Base colors: plain variables, not classes. Components use the roles below. */
+@layer theme {
+  :root {
+    --palette-white: #ffffff;
+    --palette-gray-50: #f5f5f5;
+    --palette-gray-100: #ededed;
+    --palette-gray-150: #e4e4e4;
+    --palette-gray-200: #d6d6d6;
+    --palette-gray-300: #b5b5b5;
+    --palette-gray-400: #a3a3a3;
+    --palette-gray-500: #8a8a8a;
+    --palette-gray-600: #707070;
+    --palette-gray-700: #5c5c5c;
+    --palette-gray-800: #2e2e2e;
+    --palette-gray-850: #262626;
+    --palette-gray-900: #1f1f1f;
+    --palette-gray-925: #181818;
+    --palette-gray-950: #101010;
+    --palette-gray-990: #0a0a0a;
+    --palette-black: #000000;
+    --palette-black-60: #00000099;
+    --palette-blue-300: #6cb4ff;
+    --palette-blue-400: #4da3ff;
+    --palette-blue-700: #0060cc;
+    --palette-blue-800: #004fa8;
+    --palette-rose-400: #ff5c7a;
+    --palette-rose-700: #d1103a;
+    --palette-red-400: #ff6b61;
+    --palette-red-700: #c42b1c;
+    --palette-amber-400: #f5b82e;
+    --palette-amber-700: #9a6700;
+    --palette-green-400: #3fcf6e;
+    --palette-green-700: #13803b;
+    --duration-fast: 100ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+  }
+}
+
+/* Tailwind's theme: each variable here becomes classes (bg-card, text-sm, rounded-md, p-page). */
+@theme {
+  /* Clear Tailwind's defaults, so a class that isn't a token doesn't exist. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+
+  --font-sans: 'League Spartan', Spartan, ui-sans-serif, system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.75rem;
+  --text-4xl--line-height: 1.1;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  --spacing: 0.25rem;
+  --spacing-page: calc(var(--spacing) * 8);
+  --spacing-section: calc(var(--spacing) * 12);
+  --spacing-gutter: calc(var(--spacing) * 5);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.5);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --default-transition-duration: var(--duration-normal);
+  --default-transition-timing-function: var(--ease-standard);
+
+  /* Color roles, with the default theme (dark) */
+  --color-background: var(--palette-gray-950);
+  --color-foreground: var(--palette-gray-50);
+  --color-card: var(--palette-gray-925);
+  --color-card-foreground: var(--palette-gray-50);
+  --color-popover: var(--palette-gray-900);
+  --color-popover-foreground: var(--palette-gray-50);
+  --color-primary: var(--palette-blue-400);
+  --color-primary-foreground: var(--palette-gray-990);
+  --color-secondary: var(--palette-gray-850);
+  --color-secondary-foreground: var(--palette-gray-50);
+  --color-accent: var(--palette-gray-850);
+  --color-accent-foreground: var(--palette-gray-50);
+  --color-muted: var(--palette-gray-900);
+  --color-muted-foreground: var(--palette-gray-400);
+  --color-destructive: var(--palette-red-400);
+  --color-destructive-foreground: var(--palette-gray-990);
+  --color-border: var(--palette-gray-800);
+  --color-input: var(--palette-gray-600);
+  --color-ring: var(--palette-blue-300);
+  --color-sidebar: var(--palette-gray-990);
+  --color-sidebar-foreground: var(--palette-gray-50);
+  --color-sidebar-primary: var(--palette-blue-400);
+  --color-sidebar-primary-foreground: var(--palette-gray-990);
+  --color-sidebar-accent: var(--palette-gray-900);
+  --color-sidebar-accent-foreground: var(--palette-gray-50);
+  --color-sidebar-border: var(--palette-gray-800);
+  --color-sidebar-ring: var(--palette-blue-300);
+  --color-liked: var(--palette-rose-400);
+  --color-success: var(--palette-green-400);
+  --color-rating-low: var(--palette-red-400);
+  --color-rating-medium: var(--palette-amber-400);
+  --color-rating-high: var(--palette-green-400);
+  --color-overlay: var(--palette-black-60);
+  --color-overlay-foreground: var(--palette-white);
+  --color-poster-fallback: var(--palette-gray-600);
+}
+
+/* Each theme, picked by <html data-theme="…">. A page without the attribute gets dark. */
+@layer theme {
+  [data-theme='dark'] {
+    --color-background: var(--palette-gray-950);
+    --color-foreground: var(--palette-gray-50);
+    --color-card: var(--palette-gray-925);
+    --color-card-foreground: var(--palette-gray-50);
+    --color-popover: var(--palette-gray-900);
+    --color-popover-foreground: var(--palette-gray-50);
+    --color-primary: var(--palette-blue-400);
+    --color-primary-foreground: var(--palette-gray-990);
+    --color-secondary: var(--palette-gray-850);
+    --color-secondary-foreground: var(--palette-gray-50);
+    --color-accent: var(--palette-gray-850);
+    --color-accent-foreground: var(--palette-gray-50);
+    --color-muted: var(--palette-gray-900);
+    --color-muted-foreground: var(--palette-gray-400);
+    --color-destructive: var(--palette-red-400);
+    --color-destructive-foreground: var(--palette-gray-990);
+    --color-border: var(--palette-gray-800);
+    --color-input: var(--palette-gray-600);
+    --color-ring: var(--palette-blue-300);
+    --color-sidebar: var(--palette-gray-990);
+    --color-sidebar-foreground: var(--palette-gray-50);
+    --color-sidebar-primary: var(--palette-blue-400);
+    --color-sidebar-primary-foreground: var(--palette-gray-990);
+    --color-sidebar-accent: var(--palette-gray-900);
+    --color-sidebar-accent-foreground: var(--palette-gray-50);
+    --color-sidebar-border: var(--palette-gray-800);
+    --color-sidebar-ring: var(--palette-blue-300);
+    --color-liked: var(--palette-rose-400);
+    --color-success: var(--palette-green-400);
+    --color-rating-low: var(--palette-red-400);
+    --color-rating-medium: var(--palette-amber-400);
+    --color-rating-high: var(--palette-green-400);
+    --color-overlay: var(--palette-black-60);
+    --color-overlay-foreground: var(--palette-white);
+    --color-poster-fallback: var(--palette-gray-600);
+  }
+
+  [data-theme='light'] {
+    --color-background: var(--palette-white);
+    --color-foreground: var(--palette-gray-990);
+    --color-card: var(--palette-gray-50);
+    --color-card-foreground: var(--palette-gray-990);
+    --color-popover: var(--palette-white);
+    --color-popover-foreground: var(--palette-gray-990);
+    --color-primary: var(--palette-blue-700);
+    --color-primary-foreground: var(--palette-white);
+    --color-secondary: var(--palette-gray-100);
+    --color-secondary-foreground: var(--palette-gray-990);
+    --color-accent: var(--palette-gray-100);
+    --color-accent-foreground: var(--palette-gray-990);
+    --color-muted: var(--palette-gray-100);
+    --color-muted-foreground: var(--palette-gray-700);
+    --color-destructive: var(--palette-red-700);
+    --color-destructive-foreground: var(--palette-white);
+    --color-border: var(--palette-gray-150);
+    --color-input: var(--palette-gray-600);
+    --color-ring: var(--palette-blue-700);
+    --color-sidebar: var(--palette-gray-50);
+    --color-sidebar-foreground: var(--palette-gray-990);
+    --color-sidebar-primary: var(--palette-blue-700);
+    --color-sidebar-primary-foreground: var(--palette-white);
+    --color-sidebar-accent: var(--palette-gray-150);
+    --color-sidebar-accent-foreground: var(--palette-gray-990);
+    --color-sidebar-border: var(--palette-gray-150);
+    --color-sidebar-ring: var(--palette-blue-700);
+    --color-liked: var(--palette-rose-700);
+    --color-success: var(--palette-green-700);
+    --color-rating-low: var(--palette-red-700);
+    --color-rating-medium: var(--palette-amber-700);
+    --color-rating-high: var(--palette-green-700);
+    --color-overlay: var(--palette-black-60);
+    --color-overlay-foreground: var(--palette-white);
+    --color-poster-fallback: var(--palette-gray-500);
+  }
+}
+
+/* Durations have no Tailwind namespace, so each one gets its own class (duration-fast), set the way
+   Tailwind's own duration classes are, so it works together with the transition class. */
+@utility duration-fast {
+  --tw-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+}
+
+@utility duration-normal {
+  --tw-duration: var(--duration-normal);
+  transition-duration: var(--duration-normal);
+}
+
+@utility duration-slow {
+  --tw-duration: var(--duration-slow);
+  transition-duration: var(--duration-slow);
+}

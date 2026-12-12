@@ -7,9 +7,10 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "scripts": {
+    "tokens": "node scripts/writeTheme.ts",
     "lint": "eslint . --cache",
     "test": "jest --verbose=false --watchAll=false --coverage",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.scripts.json"
   },
   "devDependencies": {
     "@movie-mates/config": "*",
@@ -46,5 +47,9 @@
       "lcov",
       "text-summary"
     ]
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./theme.css"
   }
 }
