@@ -72,8 +72,11 @@ export default merge(baseConfig, {
             loader: 'css-loader',
             options: {
               sourceMap: true,
+              importLoaders: 1,
             },
           },
+          // Tailwind (postcss.config.mjs): turns tailwind.global.css into the classes the code uses.
+          'postcss-loader',
         ],
       },
       {
