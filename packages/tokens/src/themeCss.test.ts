@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { colorRoles, themes } from './roles.ts';
+import { colorRoles, defaultTheme, themes } from './roles.ts';
 import { palette } from './base.ts';
 import {
   buildThemeCss,
@@ -46,6 +46,8 @@ describe('buildThemeCss', () => {
     [
       '--color-*: initial;',
       '--font-*: initial;',
+      '--font-weight-*: initial;',
+      '--transition-duration-*: initial;',
       '--text-*: initial;',
       '--radius-*: initial;',
       '--shadow-*: initial;',
@@ -77,7 +79,9 @@ describe('buildThemeCss', () => {
   );
 
   it('gives @theme the default theme’s roles, so a page without data-theme is dark', () => {
-    expect(block(css, '@theme {')).toContain(roleDeclarations(themes.dark));
+    expect(block(css, '@theme {')).toContain(
+      roleDeclarations(themes[defaultTheme])
+    );
   });
 
   it('writes the type scale with line heights, and spacing roles as steps', () => {
@@ -91,10 +95,13 @@ describe('buildThemeCss', () => {
     );
   });
 
-  it('makes a class for each duration', () => {
-    expect(block(css, '@utility duration-fast {')).toBe(
-      '@utility duration-fast {\n  --tw-duration: var(--duration-fast);\n  transition-duration: var(--duration-fast);\n}'
+  it('puts durations in Tailwind’s namespace, so duration-fast is a class', () => {
+    const theme = block(css, '@theme {');
+    expect(theme).toContain('--transition-duration-fast: 100ms;');
+    expect(theme).toContain(
+      '--default-transition-duration: var(--transition-duration-normal);'
     );
+    expect(css).not.toContain('@utility');
   });
 
   it('follows a changed token everywhere it is used', () => {

@@ -58,20 +58,21 @@ It has three parts:
 - **The palette** as plain CSS variables (`--palette-gray-950`). They make no classes, so a component can't
   use a base color by mistake: `bg-palette-gray-950` doesn't exist.
 - **Tailwind's `@theme`**: Tailwind turns each variable in it into classes. It first **clears Tailwind's own
-  colors, fonts, text sizes, radii, shadows and easings**, so `bg-red-500` or `text-white` don't exist
-  either, and only token classes work: `bg-card`, `text-muted-foreground`, `text-sm`, `rounded-md`,
-  `shadow-md`, `ease-enter`, `p-page`, and `p-4` from the 4 px step. The roles in it are the default theme's.
+  colors, fonts, font weights, text sizes, radii, shadows, easings and durations**, so `bg-red-500`,
+  `text-white` and `font-bold` don't exist either. In their place are the token classes: `bg-card`,
+  `text-muted-foreground`, `text-sm`, `font-semibold`, `rounded-md`, `shadow-md`, `ease-enter`,
+  `duration-fast`, `p-page`, and `p-4` from the 4 px step. The roles in it are the default theme's.
 - **One block per theme**, `[data-theme='dark']` and `[data-theme='light']`, which set the same role variables
   to other palette colors. Classes read the variables, so they follow the theme with no change.
 
-Durations have no Tailwind namespace, so the file adds a class for each: `duration-fast`, `duration-normal`,
-`duration-slow`. Tailwind's own `duration-200` still exists; the lint rule in #130 catches it. Breakpoints,
-line-height and letter-spacing classes are still Tailwind's: we haven't needed tokens for them yet.
+Some Tailwind defaults are still there, because we haven't needed tokens for them yet: breakpoints,
+line heights, letter spacing, blur, inset and drop shadows, text shadows and animations. Numeric classes
+also still work outside the tokens (`duration-200`, `z-50`); the lint rule in #130 catches the ones we
+don't want.
 
 **The file is committed**, so apps need no build step. A test builds the file again and compares it with the
 committed one, so CI fails if someone changes a token and forgets `npm run tokens`. The generator runs with
-plain `node`: Node 24 strips the TypeScript types itself. That's why imports here say `./base.ts`, and why
-`tsconfig.json` sets `erasableSyntaxOnly` (no `enum`, which Node can't strip).
+plain `node` ([below](#typescript-that-node-runs)).
 
 ## Contrast is tested (THEME-2)
 
