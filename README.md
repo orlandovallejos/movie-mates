@@ -59,6 +59,7 @@ apps/
     .erb/           webpack configs and build scripts
 packages/
   core/           types and pure logic shared by every client: date, math and image helpers, TMDB transforms
+  tokens/         design tokens: the colors, type, spacing and motion every client uses, in two themes
   config/         shared Prettier, TypeScript and ESLint settings
 docs/             roadmap, product requirements (docs/product), ADRs, design (docs/design), security notes
 scripts/          tools people run, such as the wireframe PNG export

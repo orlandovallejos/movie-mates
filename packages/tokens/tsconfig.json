@@ -1,0 +1,15 @@
+{
+  "extends": "@movie-mates/config/tsconfig.base.json",
+  "compilerOptions": {
+    // Tokens are plain data and pure functions, used by every client: no browser or Node APIs.
+    "lib": ["esnext"],
+    "types": [],
+    "noEmit": true,
+    // Node runs these files as they are, by stripping the types (no build step, no tsx). That needs
+    // imports with their real extension (./base.ts), and only syntax Node can strip (no enums).
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

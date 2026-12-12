@@ -30,6 +30,8 @@ The repo is an npm workspaces monorepo (see the [layout in the README](README.md
   Electron APIs, or React; its type check fails if it does. Its tests run in Node, next to the code.
 - **The app (`apps/desktop`):** anything that touches Electron, `window.electron`, the DOM or React
   components.
+- **`packages/tokens`:** the design tokens (colors, type, spacing, motion) and the `theme.css` generated
+  from them. Change a value here, never in an app ([its README](packages/tokens/README.md)).
 - **`packages/config`:** settings shared by every workspace (Prettier, TypeScript, ESLint). Change a rule
   there, not in an app.
 
