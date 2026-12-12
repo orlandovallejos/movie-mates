@@ -1,14 +1,12 @@
 /* Generated from packages/tokens/src by `npm run tokens`. Do not edit: change the tokens and run it again. */
 
-/* Base colors: plain variables, not classes. Components use the roles below. */
+/* The palette: plain variables, not classes. Components use the roles below. */
 @layer theme {
   :root {
     --palette-white: #ffffff;
     --palette-gray-50: #f5f5f5;
     --palette-gray-100: #ededed;
     --palette-gray-150: #e4e4e4;
-    --palette-gray-200: #d6d6d6;
-    --palette-gray-300: #b5b5b5;
     --palette-gray-400: #a3a3a3;
     --palette-gray-500: #8a8a8a;
     --palette-gray-600: #707070;
@@ -19,12 +17,10 @@
     --palette-gray-925: #181818;
     --palette-gray-950: #101010;
     --palette-gray-990: #0a0a0a;
-    --palette-black: #000000;
     --palette-black-60: #00000099;
     --palette-blue-300: #6cb4ff;
     --palette-blue-400: #4da3ff;
     --palette-blue-700: #0060cc;
-    --palette-blue-800: #004fa8;
     --palette-rose-400: #ff5c7a;
     --palette-rose-700: #d1103a;
     --palette-red-400: #ff6b61;
@@ -33,9 +29,6 @@
     --palette-amber-700: #9a6700;
     --palette-green-400: #3fcf6e;
     --palette-green-700: #13803b;
-    --duration-fast: 100ms;
-    --duration-normal: 200ms;
-    --duration-slow: 300ms;
   }
 }
 
@@ -44,10 +37,12 @@
   /* Clear Tailwind's defaults, so a class that isn't a token doesn't exist. */
   --color-*: initial;
   --font-*: initial;
+  --font-weight-*: initial;
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
   --ease-*: initial;
+  --transition-duration-*: initial;
 
   --font-sans: 'League Spartan', Spartan, ui-sans-serif, system-ui, sans-serif;
   --text-xs: 0.75rem;
@@ -85,7 +80,10 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0, 1);
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
-  --default-transition-duration: var(--duration-normal);
+  --transition-duration-fast: 100ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 300ms;
+  --default-transition-duration: var(--transition-duration-normal);
   --default-transition-timing-function: var(--ease-standard);
 
   /* Color roles, with the default theme (dark) */
@@ -203,21 +201,4 @@
     --color-overlay-foreground: var(--palette-white);
     --color-poster-fallback: var(--palette-gray-500);
   }
-}
-
-/* Durations have no Tailwind namespace, so each one gets its own class (duration-fast), set the way
-   Tailwind's own duration classes are, so it works together with the transition class. */
-@utility duration-fast {
-  --tw-duration: var(--duration-fast);
-  transition-duration: var(--duration-fast);
-}
-
-@utility duration-normal {
-  --tw-duration: var(--duration-normal);
-  transition-duration: var(--duration-normal);
-}
-
-@utility duration-slow {
-  --tw-duration: var(--duration-slow);
-  transition-duration: var(--duration-slow);
 }

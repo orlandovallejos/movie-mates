@@ -104,8 +104,8 @@ export const roleDeclarations = (theme: Theme, depth = 1): string =>
  *
  * Three parts:
  * - the palette as plain CSS variables, which make no classes, so components can only use roles;
- * - Tailwind's `@theme`, which clears Tailwind's own colors, fonts, sizes, radii, shadows and easings
- *   and puts ours in their place, with the default theme's roles;
+ * - Tailwind's `@theme`, which clears Tailwind's own colors, fonts, weights, text sizes, radii,
+ *   shadows, easings and durations and puts ours in their place, with the default theme's roles;
  * - one block per theme, picked by the root element's `data-theme` attribute.
  *
  * @param source - The tokens; the real ones unless a test passes others.
@@ -122,18 +122,11 @@ export const buildThemeCss = (source: Tokens = tokens): string => {
 
   return `${GENERATED_HEADER}
 
-/* Base colors: plain variables, not classes. Components use the roles below. */
+/* The palette: plain variables, not classes. Components use the roles below. */
 @layer theme {
   :root {
 ${declarations(
   Object.entries(source.palette).map(([name, hex]) => [`palette-${name}`, hex]),
-  2
-)}
-${declarations(
-  Object.entries(source.duration).map(([name, value]) => [
-    `duration-${name}`,
-    value,
-  ]),
   2
 )}
   }
@@ -144,10 +137,12 @@ ${declarations(
   /* Clear Tailwind's defaults, so a class that isn't a token doesn't exist. */
   --color-*: initial;
   --font-*: initial;
+  --font-weight-*: initial;
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
   --ease-*: initial;
+  --transition-duration-*: initial;
 
 ${declarations(Object.entries(source.fontFamily).map(([name, families]) => [`font-${name}`, families.map(fontName).join(', ')]))}
 ${declarations(
@@ -164,7 +159,8 @@ ${declarations(Object.entries(source.spaceRoles).map(([name, steps]) => [`spacin
 ${declarations(Object.entries(source.radius).map(([name, value]) => [`radius-${name}`, value]))}
 ${declarations(Object.entries(source.shadow).map(([name, value]) => [`shadow-${name}`, value]))}
 ${declarations(Object.entries(source.easing).map(([name, value]) => [`ease-${name}`, value]))}
-  --default-transition-duration: var(--duration-normal);
+${declarations(Object.entries(source.duration).map(([name, value]) => [`transition-duration-${name}`, value]))}
+  --default-transition-duration: var(--transition-duration-normal);
   --default-transition-timing-function: var(--ease-standard);
 
   /* Color roles, with the default theme (${source.defaultTheme}) */
@@ -175,14 +171,5 @@ ${roleDeclarations(source.themes[source.defaultTheme])}
 @layer theme {
 ${themeBlocks.join('\n\n')}
 }
-
-/* Durations have no Tailwind namespace, so each one gets its own class (duration-fast), set the way
-   Tailwind's own duration classes are, so it works together with the transition class. */
-${Object.keys(source.duration)
-  .map(
-    (name) =>
-      `@utility duration-${name} {\n  --tw-duration: var(--duration-${name});\n  transition-duration: var(--duration-${name});\n}`
-  )
-  .join('\n\n')}
 `;
 };
