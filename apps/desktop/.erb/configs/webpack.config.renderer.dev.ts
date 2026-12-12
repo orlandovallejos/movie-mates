@@ -95,6 +95,8 @@ export default merge(baseConfig, {
               importLoaders: 1,
             },
           },
+          // Same as the production build: every .css file goes through Tailwind.
+          'postcss-loader',
         ],
       },
       // SASS support - compile all .global.scss files and pipe it to style.css
