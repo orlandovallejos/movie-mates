@@ -2,10 +2,11 @@
   "$comment": "Fingerprints of the wireframe files as Claude last drafted them. Written by run.mjs; don't edit. See claude-tools/README.md.",
   "auth.excalidraw": "15b1786cb108446d2b7d363b1efa12135ebf2d688fc83a1256db3913ddfdd387",
   "browse.excalidraw": "0b9e80b26686f83b7735dfaec8220af3a62a2b38eab81402d41c72c3e5025e73",
-  "kit.excalidraw": "fbf9fad20509067ad4d68ec1649eefdeb8a02c7d8ccba7e6e981a08f4f0f83e9",
-  "kit.excalidrawlib": "2055c36c29decd4456f758adfa2ff3cf58391a1a07bc72c4bc716928d431b732",
+  "kit.excalidraw": "eef8f9b817e3d56ee0820cd587bc062d49e60a5cc7c3e1285c6ec5afcc04f1d5",
+  "kit.excalidrawlib": "88aaf475a9a612e069d6e1bc7b7b577862473860330ec617aef727dc9d5a330e",
   "likes-and-lists.excalidraw": "1c0562b1abe086fc6f09d1f5440497fe624fdfe3753042c0f2c55acd11d3d35f",
   "matching.excalidraw": "f22f191a51ece0926e88c0a5762d02d1f0ee62f221f45df6c691f6de7a277fcc",
+  "profile-and-settings.excalidraw": "767773673155c796dd282d3ba5cee59b9659b176f1dc5c8cc35137fdf01dcd74",
   "shell.excalidraw": "b5c63fa5b38c4cd231d529a009ff34897d0435fd15cbb6211c669983cd661441",
   "states.excalidraw": "1f52d30cb831e03f5d6f301633ce9da23917066ad82824931ab7fb62ff4fe4a2"
 }

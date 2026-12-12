@@ -885,6 +885,112 @@ Stories: NOTIF-1
 
 ![Shared match list · from a notification · D W](png/matching--shared-match-list--from-a-notification--dw.png)
 
+## profile-and-settings
+
+From [`profile-and-settings.excalidraw`](profile-and-settings.excalidraw).
+
+### Profile · D W
+
+Stories: PROFILE-1
+
+![Profile · D W](png/profile-and-settings--profile--dw.png)
+
+### Profile · M
+
+Stories: PROFILE-1
+
+![Profile · M](png/profile-and-settings--profile--m.png)
+
+### Edit profile · D W
+
+Stories: PROFILE-2, PROFILE-3, PROFILE-4
+
+![Edit profile · D W](png/profile-and-settings--edit-profile--dw.png)
+
+### Edit profile · M
+
+Stories: PROFILE-2, PROFILE-3, PROFILE-4
+
+![Edit profile · M](png/profile-and-settings--edit-profile--m.png)
+
+### Edit profile · upload failed · D W
+
+Stories: PROFILE-3
+
+![Edit profile · upload failed · D W](png/profile-and-settings--edit-profile--upload-failed--dw.png)
+
+### Settings · Account · D W
+
+Stories: SET-1, SET-2, AUTH-13
+
+![Settings · Account · D W](png/profile-and-settings--settings--account--dw.png)
+
+### Settings · M
+
+Stories: SET-1
+
+![Settings · M](png/profile-and-settings--settings--m.png)
+
+### Settings · Account · M
+
+Stories: SET-2, AUTH-13
+
+![Settings · Account · M](png/profile-and-settings--settings--account--m.png)
+
+### Settings · Notifications · D W
+
+Stories: SET-3
+
+![Settings · Notifications · D W](png/profile-and-settings--settings--notifications--dw.png)
+
+### Settings · Notifications · M
+
+Stories: SET-3
+
+![Settings · Notifications · M](png/profile-and-settings--settings--notifications--m.png)
+
+### Settings · Content · D W
+
+Stories: SET-4, SET-5, SET-6
+
+![Settings · Content · D W](png/profile-and-settings--settings--content--dw.png)
+
+### Settings · Content · M
+
+Stories: SET-4, SET-5, SET-6
+
+![Settings · Content · M](png/profile-and-settings--settings--content--m.png)
+
+### Settings · Appearance · D W
+
+Stories: SET-7, SET-8
+
+![Settings · Appearance · D W](png/profile-and-settings--settings--appearance--dw.png)
+
+### Settings · Appearance · M
+
+Stories: SET-7, SET-8
+
+![Settings · Appearance · M](png/profile-and-settings--settings--appearance--m.png)
+
+### Settings · About · D W
+
+Stories: SET-9, SET-10
+
+![Settings · About · D W](png/profile-and-settings--settings--about--dw.png)
+
+### Settings · About · M
+
+Stories: SET-9, SET-10
+
+![Settings · About · M](png/profile-and-settings--settings--about--m.png)
+
+### Settings · before accounts · D W
+
+Stories: SET-1
+
+![Settings · before accounts · D W](png/profile-and-settings--settings--before-accounts--dw.png)
+
 ## shell
 
 From [`shell.excalidraw`](shell.excalidraw).

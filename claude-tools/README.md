@@ -36,7 +36,7 @@ node claude-tools/wireframes/run.mjs
 ```
 
 - It drafts `shell.excalidraw`, `states.excalidraw`, `auth.excalidraw`, `browse.excalidraw`,
-  `likes-and-lists.excalidraw`, `matching.excalidraw`, `kit.excalidrawlib` and `kit.excalidraw`. Name files to draft only those: `node claude-tools/wireframes/run.mjs states.excalidraw`.
+  `likes-and-lists.excalidraw`, `matching.excalidraw`, `profile-and-settings.excalidraw`, `kit.excalidrawlib` and `kit.excalidraw`. Name files to draft only those: `node claude-tools/wireframes/run.mjs states.excalidraw`.
 - `--out <folder>` writes the drafts somewhere else instead, to compare them with the files in the repo.
 - It uses the packages installed for the export script (`npm --prefix scripts/wireframes ci`), so both use
   the same Excalidraw version.
@@ -63,6 +63,7 @@ node claude-tools/wireframes/run.mjs
 | `matches.js`            | More of `matching.excalidraw`: Matches and a shared list, with its states         |
 | `pick.js`               | More of `matching.excalidraw`: Pick one for us, and the match celebration         |
 | `notifications.js`      | The rest of `matching.excalidraw`: the notification list, and where they arrive   |
+| `profile.js`            | The frames of `profile-and-settings.excalidraw`: your profile and every setting   |
 | `flow.js`               | Flowcharts in the same style: boxes, diamonds for questions, labeled arrows       |
 | `kit.js`, `sheet.js`    | The kit library, and the sheet that shows it as one frame                         |
 | `drafted.json`          | The fingerprints, written by `run.mjs`                                            |

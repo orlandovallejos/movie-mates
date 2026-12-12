@@ -34,7 +34,7 @@ function arc(cx, cy, r, a0, a1, n = 12) {
  *
  * @param {import('./lib').Doc} d - The drawing.
  * @param {string} name - One of ICONS in kit.js, such as 'heart', 'search' or 'bell', or 'bell-off' and
- *   'camera' and 'up', which only the matching frames use so far. An unknown name draws a dashed square, so a
+ *   'up', which only the matching frames use so far. An unknown name draws a dashed square, so a
  *   missing icon is easy to spot.
  * @param {number} cx - The center, across.
  * @param {number} cy - The center, down.
@@ -403,6 +403,34 @@ export function icon(d, name, cx, cy, s = 20, o = {}) {
             [cx + h * 0.75, cy - h * 0.85],
             [cx + h * 0.6, cy - h * 0.35],
             [cx + h * 0.1, cy - h * 0.5],
+          ],
+          st
+        );
+        break;
+      case 'external':
+        // an arrow out of a box: the link opens in the browser
+        d.line(
+          [
+            [cx - h * 0.05, cy - h * 0.7],
+            [cx - h * 0.8, cy - h * 0.7],
+            [cx - h * 0.8, cy + h * 0.8],
+            [cx + h * 0.7, cy + h * 0.8],
+            [cx + h * 0.7, cy + h * 0.05],
+          ],
+          st
+        );
+        d.line(
+          [
+            [cx - h * 0.1, cy + h * 0.1],
+            [cx + h * 0.85, cy - h * 0.85],
+          ],
+          st
+        );
+        d.line(
+          [
+            [cx + h * 0.3, cy - h * 0.85],
+            [cx + h * 0.85, cy - h * 0.85],
+            [cx + h * 0.85, cy - h * 0.3],
           ],
           st
         );
@@ -1042,11 +1070,12 @@ export function logo(d, x, y, o = {}) {
  * @param {number} x - The left edge.
  * @param {number} y - The top edge.
  * @param {number} h - The height.
- * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only, for windows under
- *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
- *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field), `badges`
- *   (a main item's badge by its name, or Notifications' number, null for none, such as
- *   { Connections: null }).
+ * @param {object} [o] - `active` (the current item, 'Home'; also 'Alex' or 'Settings' at the bottom),
+ *   `collapsed` (icons only, for windows under 1024 px), `labels` (translated words, by English word),
+ *   `search` (the field in use on the Search screen: `{ value }` what was typed, or `{ placeholder }`
+ *   with the focus in an empty field), `account: false` (before accounts exist, M5 and M6: no Matches,
+ *   Connections, bell or Alex), `badges` (a main item's badge by its name, or Notifications' number, null
+ *   for none, such as { Connections: null }).
  * @returns {number} Its width: 240, or 64 when collapsed.
  * @example
  * sidebar(d, 0, 0, 772, { active: 'Home' });
@@ -1088,33 +1117,48 @@ export function sidebar(d, x, y, h, o = {}) {
         });
       }
     }
-    SIDEBAR_ITEMS.forEach(([ic, label, b0], i) => {
-      // a frame can hide or change a badge, such as the Connections dot when no invite waits
-      const b = o.badges && label in o.badges ? o.badges[label] : b0;
-      const iy = y + 112 + i * 44;
-      const text = L[label] ?? label;
-      const isActive = active === label;
-      d.group(() => {
-        if (isActive) {
-          d.rect(x + 8, iy, w - 16, 40, { r: 8, fill: C.mid, stroke: C.mid });
-          d.rect(x + 8, iy + 8, 4, 24, { r: 2, fill: C.ink, stroke: C.ink });
-        }
-        icon(
-          d,
-          isActive && ic === 'heart' ? 'heart-filled' : ic,
-          x + 32,
-          iy + 20,
-          20
-        );
-        if (!o.collapsed) {
-          d.textMid(x + 54, iy + 20, text, { size: 15 });
-          if (b === '') badge(d, x + w - 30, iy + 20, '');
-          else if (b != null) badge(d, x + w - 32, iy + 20, b);
-        } else if (b != null) badge(d, x + 44, iy + 10, b === '' ? '' : b);
-      });
-    });
+    // Matches, Connections, the bell and you need an account, which comes in M7
+    const needsAccount = ['Matches', 'Connections', 'Notifications', 'Alex'];
+    const shown = (label) =>
+      o.account !== false || !needsAccount.includes(label);
+    SIDEBAR_ITEMS.filter(([, label]) => shown(label)).forEach(
+      ([ic, label, b0], i) => {
+        // a frame can hide or change a badge, such as the Connections dot when no invite waits
+        const b = o.badges && label in o.badges ? o.badges[label] : b0;
+        const iy = y + 112 + i * 44;
+        const text = L[label] ?? label;
+        const isActive = active === label;
+        d.group(() => {
+          if (isActive) {
+            d.rect(x + 8, iy, w - 16, 40, { r: 8, fill: C.mid, stroke: C.mid });
+            d.rect(x + 8, iy + 8, 4, 24, { r: 2, fill: C.ink, stroke: C.ink });
+          }
+          icon(
+            d,
+            isActive && ic === 'heart' ? 'heart-filled' : ic,
+            x + 32,
+            iy + 20,
+            20
+          );
+          if (!o.collapsed) {
+            d.textMid(x + 54, iy + 20, text, { size: 15 });
+            if (b === '') badge(d, x + w - 30, iy + 20, '');
+            else if (b != null) badge(d, x + w - 32, iy + 20, b);
+          } else if (b != null) badge(d, x + 44, iy + 10, b === '' ? '' : b);
+        });
+      }
+    );
     // bottom: bell, you, settings
-    const by = y + h - 148;
+    const bottom = [
+      [
+        'bell',
+        'Notifications',
+        o.badges && 'Notifications' in o.badges ? o.badges.Notifications : 2,
+      ],
+      ['avatar', 'Alex'],
+      ['gear', 'Settings'],
+    ].filter(([, label]) => shown(label));
+    const by = y + h - 60 - 44 * (bottom.length - 1);
     d.line(
       [
         [x + 16, by - 8],
@@ -1122,23 +1166,24 @@ export function sidebar(d, x, y, h, o = {}) {
       ],
       { stroke: C.line }
     );
-    const bottom = [
-      [
-        'bell',
-        L.Notifications ?? 'Notifications',
-        o.badges && 'Notifications' in o.badges ? o.badges.Notifications : 2,
-      ],
-      ['avatar', 'Alex'],
-      ['gear', L.Settings ?? 'Settings'],
-    ];
     bottom.forEach(([ic, label, b], i) => {
       const cy = by + 20 + i * 44;
       d.group(() => {
+        // Profile (your name) and Settings can be the current page too
+        if (active === label) {
+          d.rect(x + 8, cy - 20, w - 16, 40, {
+            r: 8,
+            fill: C.mid,
+            stroke: C.mid,
+          });
+          d.rect(x + 8, cy - 12, 4, 24, { r: 2, fill: C.ink, stroke: C.ink });
+        }
         if (ic === 'avatar') {
           d.circle(x + 32, cy, 26, { fill: C.mid, stroke: C.dim });
           d.textMid(x + 32, cy, 'A', { size: 12, align: 'center' });
         } else icon(d, ic, x + 32, cy, 20);
-        if (!o.collapsed) d.textMid(x + 54, cy, label, { size: 15 });
+        if (!o.collapsed)
+          d.textMid(x + 54, cy, L[label] ?? label, { size: 15 });
         if (b != null) badge(d, x + 44, cy - 10, b);
       });
     });

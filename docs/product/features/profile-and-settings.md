@@ -34,6 +34,8 @@ name or photo.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--profile--dw.png), [phone](../../design/wireframes/png/profile-and-settings--profile--m.png).
+
 - [ ] Photo, name and email address at the top, with **Edit profile**
 - [ ] **Country**, United States by default, with **Change** (the same setting as Region in SET-4)
 - [ ] Counts that open their screens: Likes, your lists, connections, matches (all shared lists together)
@@ -50,6 +52,8 @@ As someone whose name came out wrong from Google, I want to change it, so that m
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--edit-profile--dw.png), [phone](../../design/wireframes/png/profile-and-settings--edit-profile--m.png).
+
 - [ ] First set during onboarding (ONBOARD-1), from Google or Apple when they give one
 - [ ] 1 to 40 characters, trimmed; any script or emoji is allowed
 - [ ] The new name reaches your connections as a real-time event (see "Real-time updates" in
@@ -62,6 +66,8 @@ As someone whose name came out wrong from Google, I want to change it, so that m
 As someone with a common name, I want a photo, so that my person knows the invite is really from me.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--edit-profile--dw.png), [phone](../../design/wireframes/png/profile-and-settings--edit-profile--m.png), [a failed upload](../../design/wireframes/png/profile-and-settings--edit-profile--upload-failed--dw.png).
 
 - [ ] Starts as the Google photo when there is one, otherwise your initials on a color picked from your name
 - [ ] **Change photo:** choose a file (desktop and web) or the photo library or camera (phone), then crop to a
@@ -77,6 +83,8 @@ app.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--edit-profile--dw.png), [phone](../../design/wireframes/png/profile-and-settings--edit-profile--m.png).
+
 - [ ] On **Edit profile**: "Your connections see only your name and photo, and the matches you share."
       with a preview of how you appear on their screen
 - [ ] **Privacy:** the preview shows exactly what a connection gets from the server, and nothing else
@@ -89,6 +97,8 @@ As someone who wants to change one thing, I want settings grouped by topic, so t
 scrolling through everything.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--m.png), [before accounts](../../design/wireframes/png/profile-and-settings--settings--before-accounts--dw.png).
 
 - [ ] Groups in this order: **Account**, **Notifications**, **Content**, **Appearance**, **Desktop app**
       (desktop only, later), **About**
@@ -106,6 +116,8 @@ find them when I need them.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--account--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--account--m.png).
+
 - [ ] **Email:** shown, read only (changing it is AUTH-16, later)
 - [ ] **Sign-in methods:** the ones used so far (email link, Google, Apple), read only (AUTH-10)
 - [ ] **Sign out** (AUTH-13)
@@ -120,6 +132,8 @@ As someone who wants to hear about matches but not be interrupted, I want to cho
 how, so that the app fits my day.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--notifications--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--notifications--m.png).
 
 - [ ] **What:** New matches (on), Accepted invites (on). Stored on the account.
 - [ ] **How**, for this device: **Desktop notifications** (desktop, on), **Push notifications** (phone, on
@@ -137,6 +151,8 @@ As someone who reads in Spanish and lives in Spain, I want titles, descriptions 
 language and country, so that the information fits me.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--content--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--content--m.png).
 
 - [ ] **Language for titles and descriptions:** the languages TMDB supports. Default: the system language if
       TMDB has it, otherwise English.
@@ -156,6 +172,8 @@ across them.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--content--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--content--m.png).
+
 - [ ] **Hide adult titles**, on by default, using TMDB's adult flag
 - [ ] Applies to Home, search, related titles, person pages and onboarding picks
 - [ ] Stored on the account (on the device before M7)
@@ -165,6 +183,8 @@ across them.
 As someone whose taste changed since onboarding, I want to change my genres, so that Home shows other rows.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M7 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--content--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--content--m.png).
 
 - [ ] The same chips as ONBOARD-2, with the current picks selected
 - [ ] Home uses the new picks the next time it opens (HOME-3)
@@ -178,6 +198,8 @@ As someone who watches in the dark and works in the daylight, I want to choose t
 comfortable in both.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--appearance--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--appearance--m.png).
 
 - [ ] **Dark** (the default), **Light**, **System** (follows the device's light or dark mode, and changes
       when it does)
@@ -193,6 +215,8 @@ settings, so that I don't have to set them twice.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
 
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--appearance--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--appearance--m.png).
+
 - [ ] When the system asks for reduced motion, animations (the heart, page transitions, the hero) are replaced
       with simple fades or nothing
 - [ ] Text follows the system or browser text size, up to 200%, without cutting anything off
@@ -206,6 +230,8 @@ As someone curious about the app, or who found a problem, I want to see its vers
 rules, so that I know what I'm using and where to report problems.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--about--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--about--m.png).
 
 - [ ] **Version** and build number, with **Copy** for bug reports
 - [ ] **TMDB attribution** (TITLE-4 and SET-10)
@@ -222,6 +248,8 @@ As the people who build Movie Mates, we want to credit TMDB as its terms require
 data and people know where it comes from.
 
 **Clients:** D W M · **Release:** first version · **Milestone:** M5 (D), M8 (W), M9 (M)
+
+Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--settings--about--dw.png), [phone](../../design/wireframes/png/profile-and-settings--settings--about--m.png).
 
 TMDB's [API terms of use](https://www.themoviedb.org/api-terms-of-use) (section 3) and its
 [logos and attribution](https://www.themoviedb.org/about/logos-attribution) page ask for this; the watch
