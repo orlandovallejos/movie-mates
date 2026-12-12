@@ -19,10 +19,11 @@ session.
 
 ## Tools
 
-| Tool                         | What it does                                                    | Its output                                     |
-| ---------------------------- | --------------------------------------------------------------- | ---------------------------------------------- |
-| [`wireframes/`](wireframes/) | Draws the first drafts of the wireframes from code (#155, #175) | `docs/design/wireframes/*.excalidraw`, the kit |
-| [`pr-review/`](pr-review/)   | Tells Claude to review each pull request it opens (#187)        | A note to Claude, nothing written to disk      |
+| Tool                             | What it does                                                       | Its output                                      |
+| -------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------- |
+| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)    | `docs/design/wireframes/*.excalidraw`, the kit  |
+| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)           | A note to Claude, nothing written to disk       |
+| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161) | A report on the screen, nothing written to disk |
 
 ### wireframes
 
@@ -89,3 +90,31 @@ it reliable; the CLAUDE.md line covers a PR opened some other way.
 | File                  | What it holds                                                            |
 | --------------------- | ------------------------------------------------------------------------ |
 | `after-pr-create.mjs` | The hook: finds the PR's URL in the command's output and writes the note |
+
+### traceability
+
+Traceability means following one requirement through every step: the story says what a person needs, a
+frame shows the screen for it, the components build that screen, and an issue builds the components. When a
+link in that chain is missing, a story is forgotten, or a screen is designed that nobody asked for. This
+tool checks the first links of the chain, from the docs alone.
+
+```bash
+node claude-tools/traceability/check.mjs
+```
+
+- It reads the stories in `docs/product/features/`, the requirement IDs in `docs/product/non-functional.md`,
+  the frames in `docs/design/wireframes/frames.md` and the rows of `docs/design/components.md`.
+- It lists first-version stories with no frame, stories with a frame but no "Wireframes:" line, stories
+  marked `Wireframes: none` that a frame cites anyway, links to PNGs that don't exist, frames with no story,
+  and IDs that are neither a story nor a requirement.
+- A story with no screen of its own (one about what happens in the background, say) says so with a line
+  `Wireframes: none`, followed by why, and counts as covered.
+- A frame counts when it cites a story or a requirement (a loading state can cite PERF-1, say). The kit's
+  frames show components, not screens, so they need neither.
+- It exits with 1 when anything is listed, so it can run in CI once everything lines up. `--json` prints the
+  same findings for another tool.
+
+| File             | What it holds                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| `check.mjs`      | Reads the docs, compares them, and prints what doesn't line up                               |
+| `check.test.mjs` | Tests for it, with Node's own runner: `node --test claude-tools/traceability/check.test.mjs` |
