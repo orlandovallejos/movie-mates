@@ -2,7 +2,7 @@
   // The tests also need Jest's globals. The source itself is checked by tsconfig.json.
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["jest"]
+    "types": ["jest", "node"]
   },
   "include": ["src"],
   "exclude": []
