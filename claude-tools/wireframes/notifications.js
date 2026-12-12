@@ -3,8 +3,8 @@
 // matching.excalidraw (#159), part 4: notifications. The list (NOTIF-5) and where notifications arrive on
 // each client (NOTIF-4): a system notification on desktop, a message in the page on the web, push on the
 // phone and the permission it asks for first. connections.js calls drawNotifications after drawPick.
-// The bell and the first look at the panel are in shell.excalidraw. Every frame has a "Privacy:" note,
-// checked against P1 to P6 in matching.md.
+// The bell is in shell.excalidraw, which draws the same panel and list with notificationsDW and
+// notificationsM. Every frame has a "Privacy:" note, checked against P1 to P6 in matching.md.
 import { C, measure, wrap } from './lib';
 import * as ui from './ui';
 import { desktopApp, homeHeader, phoneApp } from './frames';
@@ -95,16 +95,16 @@ function emptyList(d, cx, y, w) {
 
 /**
  * Draws the notification panel beside the sidebar, over Home: the title, Mark all as read, Close and the
- * entries, or the empty list.
+ * entries, or the empty list. shell.excalidraw draws it too, so both files show the same panel.
  *
  * @param {object} s - The screen, from `Board.frame`.
  * @param {object} [o] - `empty`.
  * @returns {{ x: number, y: number, w: number }} The panel.
  * @example
- * panel(s).w;
+ * notificationsDW(s).w;
  * // → 400
  */
-function panel(s, o = {}) {
+export function notificationsDW(s, o = {}) {
   const { d } = s;
   const a = desktopApp(s, {
     active: 'Home',
@@ -133,15 +133,16 @@ function panel(s, o = {}) {
 }
 
 /**
- * Draws the notification list as a full screen on the phone, or the empty list.
+ * Draws the notification list as a full screen on the phone, or the empty list. shell.excalidraw draws it too.
  *
  * @param {object} s - The phone screen, from `Board.frame`.
  * @param {object} [o] - `empty`.
  * @returns {void}
  * @example
- * phoneList(s, { empty: true });
+ * notificationsM(s, { empty: true });
+ * // draws the large title and the bell with the empty list's words
  */
-function phoneList(s, o = {}) {
+export function notificationsM(s, o = {}) {
   const { d } = s;
   const a = phoneApp(s, { active: 'Home' });
   const hh = ui.phoneHeader(d, a.x, a.y, a.w, {
@@ -219,7 +220,7 @@ export default function drawNotifications(B, d) {
     'The list, and where notifications arrive on each client. The bell and the panel first appear in shell.excalidraw.'
   );
   B.frame('Notifications · D W · NOTIF-2 NOTIF-3 NOTIF-5', 'desktop', (s) => {
-    panel(s);
+    notificationsDW(s);
     s.note(
       'The last 30 days, newest first. Matches with the same person within 10 minutes are one entry: "3 new matches with Sam: Dune: Part Two, Past Lives and 1 more" (NOTIF-3). Each person is grouped on their own.'
     );
@@ -234,7 +235,7 @@ export default function drawNotifications(B, d) {
     );
   });
   B.frame('Notifications · empty · D W · NOTIF-5', 'desktop', (s) => {
-    panel(s, { empty: true });
+    notificationsDW(s, { empty: true });
     s.note(
       'The bell has no number, and Mark all as read is hidden until there is something to read.'
     );
@@ -244,7 +245,7 @@ export default function drawNotifications(B, d) {
     s.note('Privacy: nothing to show, so nothing to check.');
   });
   B.frame('Notifications · M · NOTIF-3 NOTIF-5', 'phone', (s) => {
-    phoneList(s);
+    notificationsM(s);
     s.note(
       'A full screen from the bell on Home and Matches. Mark all as read sits in the header; the entries are larger, for a finger.'
     );
@@ -254,7 +255,7 @@ export default function drawNotifications(B, d) {
     s.note('Privacy: as on desktop and web (P2, P3).');
   });
   B.frame('Notifications · empty · M · NOTIF-5', 'phone', (s) => {
-    phoneList(s, { empty: true });
+    notificationsM(s, { empty: true });
     s.note('The same words as on desktop and web.');
     s.note('Privacy: nothing to show, so nothing to check.');
   });

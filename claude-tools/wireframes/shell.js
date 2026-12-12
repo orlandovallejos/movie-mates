@@ -12,6 +12,7 @@ import {
   phoneApp,
   pageTitle,
 } from './frames';
+import { notificationsDW, notificationsM } from './notifications';
 
 /**
  * Draws the lock at 24 px, for the large-text frame, where the privacy cue is drawn by hand.
@@ -416,45 +417,25 @@ export default function buildShell() {
     );
   });
 
-  B.frame('Panel · notifications · D W · NOTIF-5', 'desktop', (s) => {
-    const a = desktopApp(s, { active: 'Home' });
-    homeContent(d, a);
-    const px = a.x;
-    const pw = 380;
-    d.rect(px, a.y, pw, a.h, { fill: C.white, stroke: C.ink, sw: 1.5 });
-    d.text(px + 20, a.y + 20, 'Notifications', { size: 20 });
-    ui.iconButton(d, px + pw - 28, a.y + 32, 'close', { size: 16, target: 32 });
-    const items = [
-      ['S', 'New match with Sam: Dune: Part Two', '2 h', true],
-      ['S', '3 new matches with Sam', 'Yesterday', true],
-      ['J', 'Jo accepted your invite', 'Mon', false],
-    ];
-    items.forEach(([init, text, when, unread], i) => {
-      const iy = a.y + 70 + i * 72;
-      d.group(() => {
-        if (unread)
-          d.rect(px + 8, iy, pw - 16, 64, {
-            r: 8,
-            fill: C.faint,
-            stroke: C.faint,
-          });
-        ui.avatar(d, px + 40, iy + 32, 40, init);
-        d.text(px + 72, iy + 12, text, { size: 14, wrap: pw - 130 });
-        d.text(px + 72, iy + 36, unread ? `New · ${when}` : when, {
-          size: 12,
-          color: C.muted,
-        });
-        if (unread)
-          d.circle(px + pw - 28, iy + 32, 10, { fill: C.ink, stroke: C.ink });
-      });
-    });
-    s.note(
-      "The notification list opens from the bell as a panel beside the sidebar, over the page, without leaving it. Esc closes it. On the phone it's a full screen."
-    );
-    s.note(
-      'Unread entries say New and have a dot, besides the shading. Opening one goes where its notification goes (navigation.md, deep links).'
-    );
-  });
+  B.frame(
+    'Panel · notifications · D W · NOTIF-5 NOTIF-3 CONN-2',
+    'desktop',
+    (s) => {
+      notificationsDW(s);
+      s.note(
+        "The notification list opens from the bell as a panel beside the sidebar, over the page, without leaving it. Esc closes it. On the phone it's a full screen."
+      );
+      s.note(
+        'Unread entries say New and have a dot, besides the shading. Opening one goes where its notification goes (navigation.md, deep links).'
+      );
+      s.note(
+        'The same panel as in matching.excalidraw, drawn by the same code. Its empty state and the rules for grouping matches (NOTIF-3) are there.'
+      );
+      s.note(
+        'Robin is muted (CONN-2): the struck-through bell marks the entry, which never counts as unread.'
+      );
+    }
+  );
 
   B.heading(
     'Phone',
@@ -666,38 +647,20 @@ export default function buildShell() {
     );
   });
 
-  B.frame('Notifications · full screen · M · NOTIF-5', 'phone', (s) => {
-    const a = phoneApp(s, { active: 'Home' });
-    const hh = ui.phoneHeader(d, a.x, a.y, a.w, {
-      back: 'Home',
-      title: 'Notifications',
-    });
-    const items = [
-      ['S', 'New match with Sam: Dune: Part Two', '2 h', true],
-      ['S', '3 new matches with Sam', 'Yesterday', true],
-      ['J', 'Jo accepted your invite', 'Mon', false],
-    ];
-    items.forEach(([init, text, when, unread], i) => {
-      const iy = a.y + hh + 8 + i * 76;
-      if (unread)
-        d.rect(a.x + 8, iy, a.w - 16, 68, {
-          r: 8,
-          fill: C.faint,
-          stroke: C.faint,
-        });
-      ui.avatar(d, a.x + 40, iy + 34, 44, init);
-      d.text(a.x + 74, iy + 12, text, { size: 15, wrap: a.w - 130 });
-      d.text(a.x + 74, iy + 40, unread ? `New · ${when}` : when, {
-        size: 13,
-        color: C.muted,
-      });
-      if (unread)
-        d.circle(a.x + a.w - 28, iy + 34, 10, { fill: C.ink, stroke: C.ink });
-    });
-    s.note(
-      'The bell opens the notification list as a full screen on the phone (a panel on desktop and web). The web below 768 px does the same, at /notifications.'
-    );
-  });
+  B.frame(
+    'Notifications · full screen · M · NOTIF-5 NOTIF-3 CONN-2',
+    'phone',
+    (s) => {
+      notificationsM(s);
+      s.note(
+        'The bell opens the notification list as a full screen on the phone (a panel on desktop and web). The web below 768 px does the same, at /notifications.'
+      );
+      s.note(
+        'The same screen as in matching.excalidraw, which shows its empty state.'
+      );
+      s.note('Robin is muted (CONN-2), as on desktop and web.');
+    }
+  );
 
   B.heading(
     'Checks',

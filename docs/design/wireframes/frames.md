@@ -1069,7 +1069,7 @@ Stories: LIST-7
 
 ### Panel · notifications · D W
 
-Stories: NOTIF-5
+Stories: NOTIF-5, NOTIF-3, CONN-2
 
 ![Panel · notifications · D W](png/shell--panel--notifications--dw.png)
 
@@ -1105,7 +1105,7 @@ Stories: LIST-7
 
 ### Notifications · full screen · M
 
-Stories: NOTIF-5
+Stories: NOTIF-5, NOTIF-3, CONN-2
 
 ![Notifications · full screen · M](png/shell--notifications--full-screen--m.png)
 
