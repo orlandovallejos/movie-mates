@@ -36,6 +36,11 @@ The app is moving from styled-components and Joy UI to Tailwind and design token
 change its styles where they are now. Don't add new uses of Joy UI, Emotion, `polished` or Sass: they are being
 removed. Follow the [design principles](../../docs/design/principles.md) for any visible change.
 
+- A moved component uses token classes only ([the tokens' README](../../packages/tokens/README.md)), and
+  moves completely: Tailwind's classes sit in a cascade layer, so any styled-components or `App.global.css`
+  rule on the same element wins over them.
+- Preflight is off until #129, so reset what the browser adds (a button's padding, border and background).
+
 ## Where code goes
 
 Logic that needs no Electron, DOM or React goes to [`packages/core`](../../packages/core/CLAUDE.md). Everything
