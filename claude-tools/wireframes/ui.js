@@ -33,8 +33,9 @@ function arc(cx, cy, r, a0, a1, n = 12) {
  * Draws one icon, centered on (cx, cy), as one group.
  *
  * @param {import('./lib').Doc} d - The drawing.
- * @param {string} name - One of ICONS in kit.js, such as 'heart', 'search' or 'bell'. An unknown name draws
- *   a dashed square, so a missing icon is easy to spot.
+ * @param {string} name - One of ICONS in kit.js, such as 'heart', 'search' or 'bell', or 'bell-off' and
+ *   'camera', which only the matching frames use so far. An unknown name draws a dashed square, so a
+ *   missing icon is easy to spot.
  * @param {number} cx - The center, across.
  * @param {number} cy - The center, down.
  * @param {number} [s] - The size in pixels (20).
@@ -142,6 +143,7 @@ export function icon(d, name, cx, cy, s = 20, o = {}) {
         d.line(arc(cx, cy + h * 0.9, h * 0.75, Math.PI, Math.PI * 2), st);
         break;
       case 'bell':
+      case 'bell-off':
         d.line(
           [
             [cx - h * 0.75, cy + h * 0.45],
@@ -159,6 +161,31 @@ export function icon(d, name, cx, cy, s = 20, o = {}) {
           st
         );
         d.line(arc(cx, cy + h * 0.5, h * 0.25, 0, Math.PI, 6), st);
+        // muted (CONN-2): the bell struck through
+        if (name === 'bell-off')
+          d.line(
+            [
+              [cx - h * 0.85, cy - h * 0.85],
+              [cx + h * 0.85, cy + h * 0.85],
+            ],
+            { ...st, sw: st.sw + 0.5 }
+          );
+        break;
+      case 'camera':
+        d.rect(cx - h * 0.9, cy - h * 0.5, s * 0.9, s * 0.7, {
+          ...st,
+          r: 3,
+        });
+        d.line(
+          [
+            [cx - h * 0.35, cy - h * 0.5],
+            [cx - h * 0.2, cy - h * 0.75],
+            [cx + h * 0.2, cy - h * 0.75],
+            [cx + h * 0.35, cy - h * 0.5],
+          ],
+          st
+        );
+        d.circle(cx, cy + h * 0.2, s * 0.32, st);
         break;
       case 'gear':
         d.circle(cx, cy, s * 0.6, st);
@@ -996,7 +1023,8 @@ export function logo(d, x, y, o = {}) {
  * @param {number} h - The height.
  * @param {object} [o] - `active` (the current item, 'Home'), `collapsed` (icons only, for windows under
  *   1024 px), `labels` (translated words, by English word), `search` (the field in use on the Search
- *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field).
+ *   screen: `{ value }` what was typed, or `{ placeholder }` with the focus in an empty field), `badges`
+ *   (a main item's badge by its name, null for none, such as { Connections: null }).
  * @returns {number} Its width: 240, or 64 when collapsed.
  * @example
  * sidebar(d, 0, 0, 772, { active: 'Home' });
@@ -1038,7 +1066,9 @@ export function sidebar(d, x, y, h, o = {}) {
         });
       }
     }
-    SIDEBAR_ITEMS.forEach(([ic, label, b], i) => {
+    SIDEBAR_ITEMS.forEach(([ic, label, b0], i) => {
+      // a frame can hide or change a badge, such as the Connections dot when no invite waits
+      const b = o.badges && label in o.badges ? o.badges[label] : b0;
       const iy = y + 112 + i * 44;
       const text = L[label] ?? label;
       const isActive = active === label;
@@ -1659,4 +1689,89 @@ export function note(d, x, y, w, text, o = {}) {
     d.text(x + 12, y + 10, content, { size, color: C.note });
   });
   return h;
+}
+
+/**
+ * Draws a confirmation over a dimmed screen: on desktop and web a dialog with Cancel (focused first) and
+ * the destructive button; on the phone the system's own alert, Cancel first. Only for what can't be
+ * undone (shell.excalidraw, Confirmation).
+ *
+ * @param {object} s - The screen, from `Board.frame`.
+ * @param {object} o - `title`, `body`, `action` (the destructive button's word), `icon` (its icon on
+ *   desktop and web, 'trash'), `w` (the dialog's width, 440), `phone`.
+ * @returns {{ x: number, y: number, w: number, h: number }} The dialog or alert's box.
+ * @example
+ * confirm(s, {
+ *   title: 'End your connection with Sam?',
+ *   body: 'Your shared list (12 matches, 3 watched) is deleted for both of you. Your Likes and your lists stay.',
+ *   action: 'End connection',
+ *   w: 460,
+ * });
+ * // → { x: 426, y: 322.5, w: 460, h: 187 } in a desktop frame at (16, 16): the body takes two lines
+ */
+export function confirm(s, o) {
+  const { d } = s;
+  s.flush();
+  scrim(d, s.x, s.y, s.w, s.h, { r: o.phone ? 48 : 10 });
+  if (o.phone) {
+    const w = 280;
+    const tw = w - 32;
+    const title = wrap(o.title, 17, tw);
+    const body = wrap(o.body, 13, tw);
+    const th = measure(title, 17).h;
+    const bh = measure(body, 13).h;
+    const h = 20 + th + 10 + bh + 20 + 48;
+    const x = s.x + (s.w - w) / 2;
+    const y = s.y + (s.h - h) / 2;
+    d.rect(x, y, w, h, {
+      r: 14,
+      rough: 1,
+      fill: C.white,
+      stroke: C.ink,
+      sw: 1.5,
+    });
+    d.text(x + w / 2, y + 20, title, { size: 17, align: 'center' });
+    d.text(x + w / 2, y + 30 + th, body, {
+      size: 13,
+      align: 'center',
+      color: C.text,
+    });
+    d.line(
+      [
+        [x, y + h - 48],
+        [x + w, y + h - 48],
+      ],
+      { stroke: C.line }
+    );
+    d.line(
+      [
+        [x + w / 2, y + h - 48],
+        [x + w / 2, y + h],
+      ],
+      { stroke: C.line }
+    );
+    d.textMid(x + w / 4, y + h - 24, 'Cancel', { size: 17, align: 'center' });
+    d.textMid(x + (w * 3) / 4, y + h - 24, o.action, {
+      size: 17,
+      align: 'center',
+    });
+    return { x, y, w, h };
+  }
+  const w = o.w ?? 440;
+  const top = 22 + measure(wrap(o.title, 20, w - 80), 20).h + 17;
+  const bh = measure(wrap(o.body, 14, w - 48), 14).h;
+  const h = top + bh + 28 + 36 + 24;
+  const x = s.x + (s.w - w) / 2;
+  const y = s.y + (s.h - h) / 2;
+  dialog(d, x, y, w, h, { title: o.title, close: false });
+  d.text(x + 24, y + top, o.body, { size: 14, wrap: w - 48, color: C.text });
+  const by = y + h - 60;
+  const bw = measure(o.action, 14).w + 52;
+  button(d, x + w - 24 - bw, by, o.action, {
+    variant: 'destructive',
+    icon: o.icon ?? 'trash',
+    w: bw,
+  });
+  button(d, x + w - 24 - bw - 10 - 90, by, 'Cancel', { w: 90, focused: true });
+  return { x, y, w, h };
 }
