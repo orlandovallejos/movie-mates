@@ -140,10 +140,14 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 - **Compare with a fresh "before".** The trending titles change every day, so the audit's screenshots never
   show today's posters. Build `main` in another worktree and pass its `release/app/dist/main/main.js` to
   `--main`: both runs then show the same titles (Home's hero still picks one at random).
-- It needs `apps/desktop/.env` (the TMDB token), because it starts the app from `apps/desktop`, and
-  Playwright from the wireframe export: `npm --prefix scripts/wireframes ci`.
+- It needs `apps/desktop/.env` (the TMDB token), because it starts the app from `apps/desktop`;
+  Playwright from the wireframe export (`npm --prefix scripts/wireframes ci`); and Electron's binary, which
+  an install with `ELECTRON_SKIP_BINARY_DOWNLOAD=1` leaves out (`node node_modules/electron/install.js`
+  gets it). It says which one is missing.
+- It stops if the window can't be 1280 × 800 (macOS keeps a window inside a smaller screen).
 - The screenshots are for the PR, not the repo: attach them to the PR instead of committing them.
 
-| File      | What it holds                                                  |
-| --------- | -------------------------------------------------------------- |
-| `run.mjs` | Starts the app, walks Home → MovieView → Tab, writes the files |
+| File           | What it holds                                                              |
+| -------------- | -------------------------------------------------------------------------- |
+| `run.mjs`      | Starts the app, walks Home → MovieView → Tab, writes the files             |
+| `run.test.mjs` | Tests for its options: `node --test claude-tools/screenshots/run.test.mjs` |
