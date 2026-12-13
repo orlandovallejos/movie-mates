@@ -96,10 +96,10 @@ const Header = (props: Props) => {
           className="h-98 rounded-lg"
         />
         <div className="flex-1 px-8 pt-8">
-          {/* The browser's heading margins are reset until Preflight is on (#129); #231 fixes the levels. */}
-          <h1 className="mt-0 mb-2 text-2xl font-semibold">{movie.title}</h1>
-          <h4 className="m-0 text-base font-semibold">{movie.tagline}</h4>
-          <h5 className="mt-6 mb-0 text-sm font-semibold">
+          {/* #231 fixes the heading levels. */}
+          <h1 className="mb-2 text-2xl font-semibold">{movie.title}</h1>
+          <h4 className="text-base font-semibold">{movie.tagline}</h4>
+          <h5 className="mt-6 text-sm font-semibold">
             {dateHelper.getFormattedDate(movie.release_date)}
           </h5>
           <div className="my-6 flex items-center gap-3">
@@ -126,14 +126,14 @@ const Header = (props: Props) => {
                     // first isn't valid syntax and Electron's Chromium doesn't know the second: both logged warnings.
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="aspect-video w-full rounded-md border-0"
+                    className="aspect-video w-full rounded-md"
                   />
                 </DialogContent>
               </Dialog>
             )}
           </div>
-          <h2 className="m-0 text-xl font-semibold">Overview</h2>
-          <p className="mt-2 mb-0 text-base">{movie.overview}</p>
+          <h2 className="text-xl font-semibold">Overview</h2>
+          <p className="mt-2 text-base">{movie.overview}</p>
         </div>
       </div>
     </div>

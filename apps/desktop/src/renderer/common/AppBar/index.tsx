@@ -81,11 +81,10 @@ const AppBar = () => {
   });
 
   return (
-    // `h-4 py-2` keeps the old 32 px: without Preflight, the padding adds to the height (#129).
     <div
       onDoubleClick={electronHelper.maximizeApp}
       className={cn(
-        'fixed inset-x-0 top-0 z-1 h-4 py-2 app-region-drag',
+        'fixed inset-x-0 top-0 z-1 h-8 py-2 app-region-drag',
         showBackground && 'backdrop-blur-xs backdrop-contrast-80'
       )}
     >
@@ -97,7 +96,7 @@ const AppBar = () => {
             type="button"
             aria-label={label}
             onClick={onClick}
-            className="m-0 mr-2 inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
+            className="mr-2 inline-flex cursor-default rounded-full outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <span className={cn('inline-flex size-3 rounded-full', color)}>
               <img

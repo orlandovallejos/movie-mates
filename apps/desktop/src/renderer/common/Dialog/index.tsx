@@ -8,16 +8,13 @@
  *   `top-[50%]`, `translate-x-[-50%]` and `max-w-[calc(100%-2rem)]`.
  * - Colors: `bg-overlay` (our scrim role) instead of `bg-black/50`; `bg-popover`, `text-popover-foreground`
  *   and `border-border` for the panel.
- * - `box-border` on the panel, so `max-w-lg` includes its padding and border, as with Preflight (#129).
  * - The scrim is `app-region-no-drag`, so a click on it under the app bar closes the dialog instead of
  *   dragging the window.
  * - No open and close animations yet: they need the tw-animate-css plugin, and principle 7 asks for few.
  * - Our focus ring (ADR 5) on the close button (`focus-visible:outline-*` instead of `focus:ring-*`), and
- *   `rounded-sm` instead of `rounded-xs`, which our radius scale doesn't have. It also resets the browser's
- *   button styles (`border-0`, `bg-transparent`, `p-0`, `cursor-pointer`), since Preflight is off until
- *   #129, and its icon is `aria-hidden`. shadcn's `data-[state=open]` colors on it are dropped: the button
+ *   `rounded-sm` instead of `rounded-xs`, which our radius scale doesn't have. It also has `cursor-pointer`,
+ *   and its icon is `aria-hidden`. shadcn's `data-[state=open]` colors on it are dropped: the button
  *   only shows while the dialog is open, so they always applied.
- * - `m-0` on the title and description, for the browser's heading and paragraph margins (#129).
  * - DialogFooter has no built-in Close button: it needed shadcn's Button (#131).
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
@@ -139,7 +136,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed inset-x-4 top-1/2 z-50 mx-auto box-border grid max-w-lg -translate-y-1/2 gap-4 rounded-lg border border-solid border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
+          'fixed inset-x-4 top-1/2 z-50 mx-auto grid max-w-lg -translate-y-1/2 gap-4 rounded-lg border border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
           className
         )}
         {...props}
@@ -148,7 +145,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 flex cursor-pointer rounded-sm border-0 bg-transparent p-0 text-inherit opacity-70 outline-offset-2 transition-opacity duration-fast hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="absolute top-4 right-4 flex cursor-pointer rounded-sm opacity-70 outline-offset-2 transition-opacity duration-fast hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
             <XIcon aria-hidden="true" />
             <span className="sr-only">Close</span>
@@ -219,7 +216,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn('m-0 text-lg leading-none font-semibold', className)}
+      className={cn('text-lg leading-none font-semibold', className)}
       {...props}
     />
   );
@@ -240,7 +237,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn('m-0 text-sm text-muted-foreground', className)}
+      className={cn('text-sm text-muted-foreground', className)}
       {...props}
     />
   );
