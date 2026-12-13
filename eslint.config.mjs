@@ -3,6 +3,7 @@
 import path from 'node:path';
 import { base, prettier, tests } from '@movie-mates/config/eslint/base';
 import reactConfig from '@movie-mates/config/eslint/react';
+import tailwind from '@movie-mates/config/eslint/tailwind';
 
 export default [
   {
@@ -35,6 +36,51 @@ export default [
   },
 
   ...tests(['**/*.test.{ts,tsx}', 'apps/desktop/src/setupTests.ts']),
+
+  // Only the design tokens' classes in the renderer (#130, ADR 5).
+  ...tailwind({
+    files: ['apps/desktop/src/renderer/**/*.{ts,tsx}'],
+    entryPoint: path.join(
+      import.meta.dirname,
+      'apps/desktop/src/renderer/tailwind.global.css'
+    ),
+    // CSS variables that components set at runtime, which classes may read with `bg-(--name)`. Each one
+    // says who sets it. Empty until #127 moves the poster tint (node-vibrant).
+    runtimeVariables: [],
+    // Class names that the old styled-components rules target (`.title`, `.item`…). They aren't
+    // Tailwind's, so the rule would reject them. Each group goes when its screen moves, so this list
+    // shows what's left of the migration, and #129 deletes it once it's empty.
+    legacyClasses: [
+      // #127: Home and the shared components (AppBar, Icon, PosterItem)
+      'info',
+      'title',
+      'btn-wrapper',
+      'btn-trailer',
+      'button-wrapper',
+      'icon',
+      'close',
+      'minimize',
+      'maximize',
+      'item',
+      'title-wrapper',
+      'title-extra-wrapper',
+      'extra-item',
+      'text',
+      // #128: MovieView (also uses `item` and `title`)
+      'left-content',
+      'right-content',
+      'additional-info',
+      'poster',
+      'description-wrapper',
+      'tagline',
+      'extra-info',
+      'release-date',
+      'icons-section',
+      'vote-wrapper',
+      'subtitle',
+      'overview',
+    ],
+  }),
 
   // Scripts outside the workspaces, the tokens' generator, and Claude's tools (claude-tools/README.md)
   // run in Node or in headless Chromium, so the browser support list doesn't apply, and they report
