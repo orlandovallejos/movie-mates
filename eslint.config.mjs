@@ -55,12 +55,8 @@ export default [
     // Tailwind's, so the rule would reject them. Each group goes when its screen moves, so this list
     // shows what's left of the migration, and #129 deletes it once it's empty.
     legacyClasses: [
-      // #127: Home (Hero)
-      'info',
+      // #128: MovieView
       'title',
-      'btn-wrapper',
-      'btn-trailer',
-      // #128: MovieView (also uses `title`)
       'item',
       'left-content',
       'right-content',

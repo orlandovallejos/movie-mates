@@ -24,3 +24,11 @@
 @utility app-region-drag {
   -webkit-app-region: drag;
 }
+
+/*
+ * Home's hero: three quarters of the window's height, whatever its size. Sizes based on the window
+ * (`vh`) have no token, and `h-[75vh]` is an arbitrary value, which #130 bans.
+ */
+@utility h-hero {
+  height: 75vh;
+}
