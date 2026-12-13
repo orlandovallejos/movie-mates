@@ -10,15 +10,19 @@ import { MemoryRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from '../Home';
 import AppBar from '../common/AppBar';
 import MovieView from '../MovieView';
-// Styles
-import LayoutWrapper, { ContentWrapper } from './style';
 
+/**
+ * The app's frame: the title bar over a full-height content area, where the router shows each screen.
+ *
+ * @returns The app bar and the current screen.
+ * @example
+ * <Layout /> // in App, the whole app
+ */
 const Layout = () => (
   <>
     <AppBar />
-    <LayoutWrapper>
-      {/* <div className={styles.sidebar}>sidebar</div> */}
-      <ContentWrapper>
+    <div className="flex h-screen">
+      <div className="flex-1 bg-background">
         <Router>
           <Routes>
             <Route path="/movie/:movieId" element={<MovieView />} />
@@ -27,8 +31,8 @@ const Layout = () => (
             <Route path="*" element={<Home />} />
           </Routes>
         </Router>
-      </ContentWrapper>
-    </LayoutWrapper>
+      </div>
+    </div>
   </>
 );
 

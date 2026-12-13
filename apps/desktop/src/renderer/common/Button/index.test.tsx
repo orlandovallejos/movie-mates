@@ -16,8 +16,8 @@ const setupUser = () =>
 describe('<Button />', () => {
   it.each(['primary', 'secondary', 'outlined'] as const)(
     'should render a %s button with its label',
-    (types) => {
-      render(<Button types={types}>Click me!</Button>);
+    (variant) => {
+      render(<Button variant={variant}>Click me!</Button>);
 
       expect(screen.getByRole('button', { name: 'Click me!' })).toBeVisible();
     }
@@ -26,7 +26,7 @@ describe('<Button />', () => {
   it('should call onClick when it is clicked', async () => {
     const onClick = jest.fn();
     render(
-      <Button types="primary" onClick={onClick}>
+      <Button variant="primary" onClick={onClick}>
         Click me!
       </Button>
     );
@@ -39,7 +39,7 @@ describe('<Button />', () => {
   it('should not call onClick when it is disabled', async () => {
     const onClick = jest.fn();
     render(
-      <Button types="secondary" onClick={onClick} disabled>
+      <Button variant="secondary" onClick={onClick} disabled>
         Click me!
       </Button>
     );
@@ -47,5 +47,26 @@ describe('<Button />', () => {
     await setupUser().click(screen.getByRole('button', { name: 'Click me!' }));
 
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('should not submit a form unless asked to', () => {
+    render(<Button>Click me!</Button>);
+
+    expect(screen.getByRole('button', { name: 'Click me!' })).toHaveAttribute(
+      'type',
+      'button'
+    );
+  });
+
+  it("should let the caller's classes win over its own", () => {
+    render(
+      <Button variant="primary" className="px-4">
+        Click me!
+      </Button>
+    );
+
+    const button = screen.getByRole('button', { name: 'Click me!' });
+    expect(button).toHaveClass('px-4', 'bg-primary');
+    expect(button).not.toHaveClass('px-12.5');
   });
 });

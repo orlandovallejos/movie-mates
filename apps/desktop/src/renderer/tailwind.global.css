@@ -16,3 +16,11 @@
 
 /* Look for class names only in the renderer's source. */
 @source './';
+
+/*
+ * Electron: the area that drags the window, like a native title bar (the app bar). Tailwind has no class
+ * for it, and arbitrary properties are banned (#130), so it's defined here as a class of our own.
+ */
+@utility app-region-drag {
+  -webkit-app-region: drag;
+}

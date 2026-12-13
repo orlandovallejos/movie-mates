@@ -45,28 +45,23 @@ export default [
       'apps/desktop/src/renderer/tailwind.global.css'
     ),
     // CSS variables that components set at runtime, which classes may read with `bg-(--name)`. Each one
-    // says who sets it. Empty until #127 moves the poster tint (node-vibrant).
-    runtimeVariables: [],
+    // says who sets it.
+    runtimeVariables: [
+      // PosterItem: the poster's vibrant and dark vibrant colors (node-vibrant), for the hover glow
+      '--poster-tint',
+      '--poster-tint-dark',
+    ],
     // Class names that the old styled-components rules target (`.title`, `.item`…). They aren't
     // Tailwind's, so the rule would reject them. Each group goes when its screen moves, so this list
     // shows what's left of the migration, and #129 deletes it once it's empty.
     legacyClasses: [
-      // #127: Home and the shared components (AppBar, Icon, PosterItem)
+      // #127: Home (Hero)
       'info',
       'title',
       'btn-wrapper',
       'btn-trailer',
-      'button-wrapper',
-      'icon',
-      'close',
-      'minimize',
-      'maximize',
+      // #128: MovieView (also uses `title`)
       'item',
-      'title-wrapper',
-      'title-extra-wrapper',
-      'extra-item',
-      'text',
-      // #128: MovieView (also uses `item` and `title`)
       'left-content',
       'right-content',
       'additional-info',
