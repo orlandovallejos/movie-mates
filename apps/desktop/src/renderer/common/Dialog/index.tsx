@@ -1,4 +1,4 @@
-/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable react/jsx-props-no-spreading -- each part passes Radix's props through, as shadcn's do */
 /*
  * shadcn/ui's Dialog (new-york style, shadcn 4.24), copied with `npx shadcn add dialog --view` and changed for
  * our tokens. Radix brings the behavior: focus moves in and stays in, Escape and a click outside close it,
@@ -6,10 +6,18 @@
  *
  * - Arbitrary values (#130): centering with `top-1/2 -translate-y-1/2` and `inset-x-4 mx-auto` instead of
  *   `top-[50%]`, `translate-x-[-50%]` and `max-w-[calc(100%-2rem)]`.
- * - Colors: `bg-overlay` (our scrim role) instead of `bg-black/50`; `bg-popover` for the panel.
+ * - Colors: `bg-overlay` (our scrim role) instead of `bg-black/50`; `bg-popover`, `text-popover-foreground`
+ *   and `border-border` for the panel.
+ * - `box-border` on the panel, so `max-w-lg` includes its padding and border, as with Preflight (#129).
+ * - The scrim is `app-region-no-drag`, so a click on it under the app bar closes the dialog instead of
+ *   dragging the window.
  * - No open and close animations yet: they need the tw-animate-css plugin, and principle 7 asks for few.
- * - Our focus ring (ADR 5) on the close button, which also resets the browser's button styles, since
- *   Preflight is off until #129.
+ * - Our focus ring (ADR 5) on the close button (`focus-visible:outline-*` instead of `focus:ring-*`), and
+ *   `rounded-sm` instead of `rounded-xs`, which our radius scale doesn't have. It also resets the browser's
+ *   button styles (`border-0`, `bg-transparent`, `p-0`, `cursor-pointer`), since Preflight is off until
+ *   #129, and its icon is `aria-hidden`. shadcn's `data-[state=open]` colors on it are dropped: the button
+ *   only shows while the dialog is open, so they always applied.
+ * - `m-0` on the title and description, for the browser's heading and paragraph margins (#129).
  * - DialogFooter has no built-in Close button: it needed shadcn's Button (#131).
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
@@ -97,7 +105,10 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn('fixed inset-0 z-50 bg-overlay', className)}
+      className={cn(
+        'fixed inset-0 z-50 bg-overlay app-region-no-drag',
+        className
+      )}
       {...props}
     />
   );
@@ -128,7 +139,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed inset-x-4 top-1/2 z-50 mx-auto grid max-w-lg -translate-y-1/2 gap-4 rounded-lg border border-solid border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
+          'fixed inset-x-4 top-1/2 z-50 mx-auto box-border grid max-w-lg -translate-y-1/2 gap-4 rounded-lg border border-solid border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
           className
         )}
         {...props}

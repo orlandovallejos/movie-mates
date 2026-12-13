@@ -15,7 +15,13 @@ import {
   DialogTrigger,
 } from './index';
 
-// Jest uses fake timers in this project, so user-event must advance them.
+/**
+ * A user-event instance that advances Jest's fake timers, which this project turns on for every test.
+ *
+ * @returns The instance, to click and type with.
+ * @example
+ * await setupUser().click(screen.getByRole('button', { name: 'Open' }));
+ */
 const setupUser = () =>
   userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
@@ -80,6 +86,30 @@ describe('<Dialog />', () => {
     );
   });
 
+  it('should keep focus inside while Tab moves through it', async () => {
+    const user = await openExample();
+    const dialog = screen.getByRole('dialog');
+
+    // Two controls inside (the field and Close), so four presses go around twice.
+    await user.tab();
+    await user.tab();
+    await user.tab();
+    await user.tab();
+
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+
+  it('should close with a click on the scrim around it', async () => {
+    const user = await openExample();
+
+    // While it's open, Radix turns off pointer events on the page behind, so clicks land on the scrim.
+    await user.click(
+      document.querySelector('[data-slot="dialog-overlay"]') as HTMLElement
+    );
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('should close with Escape', async () => {
     const user = await openExample();
 
@@ -103,6 +133,7 @@ describe('<Dialog />', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open' }));
 
+    expect(screen.getByRole('dialog')).toBeVisible();
     expect(
       screen.queryByRole('button', { name: 'Close' })
     ).not.toBeInTheDocument();
