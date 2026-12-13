@@ -91,7 +91,7 @@ describe('buildThemeCss', () => {
     expect(theme).toContain('--spacing: 0.25rem;');
     expect(theme).toContain('--spacing-page: calc(var(--spacing) * 8);');
     expect(theme).toContain(
-      "--font-sans: 'League Spartan', Spartan, ui-sans-serif, system-ui, sans-serif;"
+      "--font-sans: 'League Spartan Variable', 'League Spartan', ui-sans-serif, system-ui, sans-serif;"
     );
   });
 

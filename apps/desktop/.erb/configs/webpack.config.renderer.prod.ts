@@ -64,54 +64,13 @@ export default merge(baseConfig, {
           'postcss-loader',
         ],
       },
-      // WOFF Font
+      // Fonts, as files next to the bundle (fonts/…). Not url-loader: it turned files under 10 KB
+      // into data: URLs, which the CSP's font-src 'self' blocks (#238). asset/resource is webpack 5's
+      // own replacement for file-loader.
       {
-        test: /\.woff(\?v=\d+\.\d+\.\d+)?$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 10000,
-            mimetype: 'application/font-woff',
-          },
-        },
-      },
-      // WOFF2 Font
-      {
-        test: /\.woff2(\?v=\d+\.\d+\.\d+)?$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 10000,
-            mimetype: 'application/font-woff',
-          },
-        },
-      },
-      // OTF Font
-      {
-        test: /\.otf(\?v=\d+\.\d+\.\d+)?$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 10000,
-            mimetype: 'font/otf',
-          },
-        },
-      },
-      // TTF Font
-      {
-        test: /\.ttf(\?v=\d+\.\d+\.\d+)?$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 10000,
-            mimetype: 'application/octet-stream',
-          },
-        },
-      },
-      // EOT Font
-      {
-        test: /\.eot(\?v=\d+\.\d+\.\d+)?$/,
-        use: 'file-loader',
+        test: /\.(woff2?|otf|ttf|eot)$/,
+        type: 'asset/resource',
+        generator: { filename: 'fonts/[name][ext]' },
       },
       // SVG Font
       {

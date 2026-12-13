@@ -6,10 +6,13 @@
       Content Security Policy. Each allowance and why it exists:
       - default-src 'self': anything not listed below can only come from the app itself.
       - script-src 'self': only the bundled script runs (no CDN scripts, no inline scripts, no eval).
-      - style-src 'self' 'unsafe-inline' https://fonts.googleapis.com: Radix's scroll lock adds a
-        <style> tag while a dialog is open, and style-loader injects them in development (hence
-        'unsafe-inline'); the font CSS comes from Google Fonts. #238 revisits both.
-      - font-src https://fonts.gstatic.com: the font files themselves.
+      - style-src 'self' 'unsafe-inline': the bundle's style.css, plus <style> tags added at runtime.
+        Radix's scroll lock adds one while a dialog is open (react-remove-scroll), and style-loader
+        adds them in development. Neither a hash nor a nonce can replace 'unsafe-inline' (#238): the
+        scroll lock's tag holds the scrollbar's width, so its text and hash change, and a nonce
+        written into this file at build time would be the same in every copy of the app.
+      - font-src 'self': League Spartan ships with the app (Fontsource), so it works offline and
+        the app makes no request for it at startup.
       - img-src 'self' data: https://image.tmdb.org: TMDB artwork; data: for inline SVG.
       - frame-src https://www.youtube-nocookie.com: the trailer player.
       - connect-src: the app makes no network calls from the page (TMDB goes through the main
@@ -18,12 +21,9 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://image.tmdb.org<%= htmlWebpackPlugin.options.isDevelopment ? ' http://localhost:*' : '' %>; frame-src https://www.youtube-nocookie.com; connect-src 'self'<%= htmlWebpackPlugin.options.isDevelopment ? ' ws://localhost:*' : '' %>; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://image.tmdb.org<%= htmlWebpackPlugin.options.isDevelopment ? ' http://localhost:*' : '' %>; frame-src https://www.youtube-nocookie.com; connect-src 'self'<%= htmlWebpackPlugin.options.isDevelopment ? ' ws://localhost:*' : '' %>; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Movie Mates</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spartan:wght@200;400;600&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

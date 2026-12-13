@@ -44,7 +44,7 @@
   --ease-*: initial;
   --transition-duration-*: initial;
 
-  --font-sans: 'League Spartan', Spartan, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'League Spartan Variable', 'League Spartan', ui-sans-serif, system-ui, sans-serif;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
   --text-sm: 0.875rem;

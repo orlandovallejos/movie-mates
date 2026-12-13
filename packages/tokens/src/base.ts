@@ -40,13 +40,15 @@ export const palette = {
 export type PaletteColor = keyof typeof palette;
 
 /**
- * Font families. League Spartan is the font the app has always used (Google Fonts lists the old
- * "Spartan" under this name); the rest are fallbacks while it loads.
+ * Font families. League Spartan is the app's font, the successor of the "Spartan" it used to load from
+ * Google Fonts. The desktop app ships it as Fontsource's variable font, which names itself
+ * 'League Spartan Variable' (#238); 'League Spartan' is the same font installed with that name. The rest
+ * are fallbacks while it loads.
  */
 export const fontFamily = {
   sans: [
+    'League Spartan Variable',
     'League Spartan',
-    'Spartan',
     'ui-sans-serif',
     'system-ui',
     'sans-serif',
