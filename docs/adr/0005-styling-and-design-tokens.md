@@ -4,6 +4,7 @@
 - **Date:** 2026-11-09
 - **Amended:** 2026-11-10, components start from shadcn/ui and react-native-reusables, on Radix primitives (#144).
 - **Amended:** 2026-12-12, the tokens use shadcn's role names, and the font will be self-hosted (#124).
+- **Amended:** 2026-12-12, Lucide replaces ionicons in its own PR (#225), before #127.
 
 ## Context
 
@@ -121,7 +122,7 @@ copied when an issue first needs them, not all up front.
 We will use **Lucide**: `lucide-react` on desktop and web, `lucide-react-native` on mobile, with the same icon
 names everywhere. Each icon is a React component that takes its size and color from the text around it
 (`currentColor`), so it follows the tokens like text does. The liked heart is the same `Heart` icon filled
-(`fill="currentColor"`). Lucide replaces ionicons in #127, when `Icon` moves to Tailwind, which also fixes
+(`fill="currentColor"`). Lucide replaces ionicons in #225, just before #127, which also fixes
 #140. Only the icons we import end up in the bundle.
 
 ### 3. How much UI the clients share: option A
@@ -171,7 +172,8 @@ The app works at every step, and each step is one PR:
 1. **#124, #125:** create the tokens and generate the Tailwind theme.
 2. **#126:** add Tailwind to the webpack build next to styled-components, with Tailwind's reset (Preflight)
    **off**, so the current screens don't change. Convert `GoBackButton` as the proof.
-3. **#127:** move Home and the shared components (`AppBar`, `Button`, `PosterItem`, `Icon`, `Layout`).
+3. **#225, #127:** replace ionicons with Lucide (and delete `Icon`), then move Home and the shared
+   components (`AppBar`, `Button`, `PosterItem`, `Layout`).
 4. **#128:** move MovieView, replacing Joy's rating circle and modal.
 5. **#129:** remove the libraries in the table, turn Preflight on, and move the font and base styles into
    Tailwind's base layer.

@@ -27,4 +27,20 @@ describe('<GoBackButton />', () => {
 
     expect(screen.getByText('home screen')).toBeVisible();
   });
+
+  // #140: ionicons' outline icons needed a stylesheet the app didn't load, so they were filled solid.
+  it('draws the arrow as an outline in the text color', () => {
+    render(
+      <MemoryRouter>
+        <GoBackButton />
+      </MemoryRouter>
+    );
+
+    const svg = screen
+      .getByRole('button', { name: 'Go back' })
+      .querySelector('svg');
+    expect(svg).toHaveAttribute('fill', 'none');
+    expect(svg).toHaveAttribute('stroke', 'currentColor');
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+  });
 });

@@ -42,6 +42,10 @@ removed. Follow the [design principles](../../docs/design/principles.md) for any
 - Preflight is off until #129, so reset what the browser adds (a button's padding, border and background).
 - `npm run lint` allows only token classes (#130). When a component moves, delete its old class names from
   `legacyClasses` in the root `eslint.config.mjs`.
+- Combine classes with `cn()` from `src/renderer/lib/utils.ts`: the component's classes first, the caller's
+  `className` last, so the caller's win. A component with variants (Button) defines them with
+  `class-variance-authority` (`cva`). A new token whose name isn't a Tailwind default (`p-page`) goes in
+  `cn()`'s list too; its test fails until it does.
 
 ## Where code goes
 
