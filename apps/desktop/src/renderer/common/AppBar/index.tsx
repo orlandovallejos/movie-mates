@@ -90,20 +90,20 @@ const AppBar = () => {
       )}
     >
       {/* Hovering the group, or reaching a button with the keyboard, shows every button's symbol. */}
-      <div className="group inline p-2.5">
+      <div className="group inline p-3">
         {WINDOW_BUTTONS.map(({ label, onClick, color, image }) => (
           <button
             key={label}
             type="button"
             aria-label={label}
             onClick={onClick}
-            className="m-0 mr-2 cursor-default rounded-full border-0 bg-transparent p-0 outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
+            className="m-0 mr-2 inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <span className={cn('inline-flex size-3 rounded-full', color)}>
               <img
                 src={image}
                 alt=""
-                className="hidden size-3 group-focus-within:block group-hover:block"
+                className="hidden size-3 group-hover:block group-has-focus-visible:block"
               />
             </span>
           </button>

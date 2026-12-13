@@ -14,23 +14,23 @@ import { cn } from '../../lib/utils';
  * `variant` prop, so the places that use it don't change.
  *
  * Preflight is off until #129, so the browser's border, background, padding and text color are reset
- * here. The focus ring is the one every control uses (ADR 5, A11Y-4). `leading-tight` and `py-3.25` keep
- * the old 46 px height: `text-base` alone would bring a 24 px line height.
+ * here. The focus ring is the one every control uses (ADR 5, A11Y-4). Sizes are on the 4 px
+ * grid: `py-3` and `text-base`'s 24 px line make a 48 px button (it was 46 px).
  */
 const buttonVariants = cva(
-  'cursor-pointer rounded-sm border-0 font-regular outline-offset-2 transition-opacity duration-slow focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50',
+  'cursor-pointer rounded-sm border-0 font-regular outline-offset-2 transition-opacity duration-normal focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50',
   {
     variants: {
       variant: {
         // The one main action on a screen.
         primary:
-          'bg-primary px-12.5 py-3.25 text-base leading-tight text-primary-foreground hover:opacity-90',
+          'bg-primary px-12 py-3 text-base text-primary-foreground hover:opacity-90',
         // A quieter action over an image: the image shows through, blurred.
         secondary:
-          'bg-transparent px-12.5 py-3.25 text-base leading-tight text-overlay-foreground backdrop-blur-xs backdrop-contrast-80 hover:opacity-90',
+          'bg-transparent px-12 py-3 text-base text-overlay-foreground backdrop-blur-xs backdrop-contrast-80 hover:opacity-90',
         // A small action inside content. It takes the color of the text around it.
         outlined:
-          'flex items-center border border-solid border-current bg-transparent px-2.5 py-1 text-xs text-inherit [&_svg]:size-5.5 [&>span]:mt-1',
+          'flex items-center border border-solid border-current bg-transparent px-3 py-1 text-xs text-inherit [&_svg]:size-6 [&>span]:mt-1',
       },
     },
     defaultVariants: {
