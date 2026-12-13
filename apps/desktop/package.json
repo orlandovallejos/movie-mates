@@ -205,6 +205,8 @@
     "@emotion/styled": "^11.14.1",
     "@mui/joy": "^5.0.0-beta.52",
     "axios": "^1.22.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "dotenv": "^18.0.10",
     "electron-debug": "^5.0.0",
     "electron-log": "^5.4.4",
@@ -218,7 +220,8 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.6",
     "regenerator-runtime": "^0.14.1",
-    "styled-components": "^5.3.3"
+    "styled-components": "^5.3.3",
+    "tailwind-merge": "^3.7.3"
   },
   "author": {
     "name": "Orlando Vallejos",
