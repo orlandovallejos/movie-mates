@@ -21,6 +21,12 @@ const twMerge = extendTailwindMerge({
       duration: [{ duration: ['fast', 'normal', 'slow'] }],
     },
   },
+  override: {
+    // In Tailwind 4 a size such as `text-lg` sets the line height only when no `leading-*` class does,
+    // so `leading-none text-lg` keeps both. tailwind-merge 3 still drops `leading-none` there, as in
+    // Tailwind 3, unless told otherwise. `text-lg/7` (size and line height) still replaces `leading-*`.
+    conflictingClassGroups: { 'font-size': [] },
+  },
 });
 
 /**
