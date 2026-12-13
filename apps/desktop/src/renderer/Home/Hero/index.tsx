@@ -26,7 +26,7 @@ const Hero = (props: Props) => {
 
   return (
     <div
-      // The backdrop is the title's own image, known only at runtime, so it's an inline style (ADR 5).
+      // The backdrop is the title's own image, known only at runtime, so it's an inline style (#127).
       style={{
         backgroundImage: `url(${imageHelper.getBackdropImage(
           movie.backdropPath
@@ -39,11 +39,11 @@ const Hero = (props: Props) => {
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-t from-background to-transparent to-35%"
       />
-      <div className="absolute bottom-25 left-12.5 flex min-w-87.5 flex-col">
+      <div className="absolute bottom-25 left-12 flex min-w-88 flex-col">
         <span className="mb-5 text-4xl font-semibold text-overlay-foreground">
           {movie.title}
         </span>
-        <div className="flex gap-2.5">
+        <div className="flex gap-3">
           <Button variant="primary">Trailer</Button>
           <Button variant="secondary">Watchlist</Button>
         </div>

@@ -27,7 +27,7 @@ const Content = (props: Props) => {
     // The headings keep the browser's margins until Preflight is on (#129). Their old bold (700) was
     // drawn with the 600 file, the heaviest the app loads, so font-semibold looks the same. leading-tight
     // keeps their old height (text-sm alone brings a 20 px line).
-    <div className="bg-background py-7.5">
+    <div className="bg-background py-8">
       <h1 className="ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
         Trending movies
       </h1>
