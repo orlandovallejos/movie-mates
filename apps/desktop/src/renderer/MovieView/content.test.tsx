@@ -11,13 +11,20 @@ const movie = {
 } as never;
 
 describe('<Content />', () => {
-  it('should show the title and the additional info', () => {
+  it('should list the additional info as names and values', () => {
     render(<Content movie={movie} />);
 
-    expect(screen.getByText('A movie')).toBeInTheDocument();
-    expect(screen.getByText('Released')).toBeInTheDocument();
-    expect(screen.getByText('English')).toBeInTheDocument();
-    expect(screen.getByText('1.50 M')).toBeInTheDocument();
-    expect(screen.getByText('2.50 B')).toBeInTheDocument();
+    expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(
+      ['Status', 'Original language', 'Budget', 'Revenue']
+    );
+    expect(
+      screen.getAllByRole('definition').map((value) => value.textContent)
+    ).toEqual(['Released', 'English', '1.50 M', '2.50 B']);
+  });
+
+  it('should not repeat the title, which the header already shows (#141)', () => {
+    render(<Content movie={movie} />);
+
+    expect(screen.queryByText('A movie')).not.toBeInTheDocument();
   });
 });

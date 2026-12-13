@@ -1,4 +1,4 @@
-/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable react/jsx-props-no-spreading -- a Button takes everything a <button> does, and passes it on */
 /*------------------------------------------------*/
 /* LIBRARIES
 /*------------------------------------------------*/
@@ -43,23 +43,30 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants>;
 
 /**
- * A button in one of three looks. A `className` from the caller wins over the button's own classes.
+ * A button in one of three looks. A `className` from the caller wins over the button's own classes. It
+ * passes its `ref` to the `<button>`, so a Radix trigger (`<DialogTrigger asChild>`) can give focus back to
+ * it when its dialog closes.
  *
  * @param props - The variant (`primary` by default, `secondary` or `outlined`), plus anything a
  *   `<button>` takes: `onClick`, `disabled`, `className`, the label as children.
+ * @param ref - Set to the `<button>` element.
  * @returns A `<button type="button">`.
  * @example
  * <Button variant="secondary" onClick={addToWatchlist}>Watchlist</Button>
  */
-const Button = ({ variant, className, type = 'button', ...rest }: Props) => (
-  <button
-    // The default is "button", so a Button inside a form doesn't submit it by surprise.
-    // eslint-disable-next-line react/button-has-type
-    type={type}
-    className={cn(buttonVariants({ variant }), className)}
-    {...rest}
-  />
+const Button = React.forwardRef<HTMLButtonElement, Props>(
+  ({ variant, className, type = 'button', ...rest }, ref) => (
+    <button
+      ref={ref}
+      // The default is "button", so a Button inside a form doesn't submit it by surprise.
+      // eslint-disable-next-line react/button-has-type
+      type={type}
+      className={cn(buttonVariants({ variant }), className)}
+      {...rest}
+    />
+  )
 );
+Button.displayName = 'Button';
 
 /*------------------------------------------------*/
 /* EXPORTS

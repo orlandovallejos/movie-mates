@@ -40,8 +40,8 @@ removed. Follow the [design principles](../../docs/design/principles.md) for any
   moves completely: Tailwind's classes sit in a cascade layer, so any styled-components or `App.global.css`
   rule on the same element wins over them.
 - Preflight is off until #129, so reset what the browser adds (a button's padding, border and background).
-- `npm run lint` allows only token classes (#130). When a component moves, delete its old class names from
-  `legacyClasses` in the root `eslint.config.mjs`.
+- `npm run lint` allows only token classes (#130). Every screen has moved, so no old class name is allowed
+  any more (#128 removed the `legacyClasses` list).
 - Combine classes with `cn()` from `src/renderer/lib/utils.ts`: the component's classes first, the caller's
   `className` last, so the caller's win. A component with variants (Button) defines them with
   `class-variance-authority` (`cva`). A new token whose name isn't a Tailwind default (`p-page`) goes in

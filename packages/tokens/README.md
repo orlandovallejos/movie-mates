@@ -152,8 +152,7 @@ move to the nearest step: **2 → 4, 5 → 4, 10 → 8 or 12, 14 → 16, 26 → 
 50 → 48**.
 
 **Type:** 12, 14, 16 and 60 px are `xs`, `sm`, `base` and `4xl`. Headings get sizes from the scale instead of
-the browser's defaults. The overview's **28 px line height** becomes `lg`'s (28 px) or `base`'s (24 px), as
-#128 picks. The 22 and 40 px **icon sizes** aren't type: Lucide icons (#127) take a size class, `size-6`
+the browser's defaults. The overview's **28 px line height** becomes `base`'s (24 px), picked in #128. The 22 and 40 px **icon sizes** aren't type: Lucide icons (#127) take a size class, `size-6`
 (24 px) and `size-10` (40 px). **`bold` (700) → `semibold` (600)**, because 700 isn't loaded and the browser fakes it.
 Line heights come with each size.
 

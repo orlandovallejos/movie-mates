@@ -9,7 +9,13 @@ import userEvent from '@testing-library/user-event';
 /*------------------------------------------------*/
 import Button from './index';
 
-// Jest uses fake timers in this project, so user-event must advance them.
+/**
+ * A user-event instance that advances Jest's fake timers, which this project turns on for every test.
+ *
+ * @returns The instance, to click and type with.
+ * @example
+ * await setupUser().click(screen.getByRole('button'));
+ */
 const setupUser = () =>
   userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
@@ -68,5 +74,12 @@ describe('<Button />', () => {
     const button = screen.getByRole('button', { name: 'Click me!' });
     expect(button).toHaveClass('px-4', 'bg-primary');
     expect(button).not.toHaveClass('px-12.5');
+  });
+
+  it('should pass its ref to the button element', () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(<Button ref={ref}>Click me!</Button>);
+
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'Click me!' }));
   });
 });
