@@ -16,31 +16,55 @@ const ARBITRARY_VALUE =
  */
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/*
+ * A class is its variants, each ending in `:`, then the utility: `hover:[&_svg]:bg-card` is the variants
+ * `hover:` and `[&_svg]:`, and the utility `bg-card`. Brackets and parentheses in a variant pick elements
+ * (`[&_svg:not([class*='size-'])]:`, shadcn's Button, or `[&:not(.hidden)]:`) or a condition
+ * (`supports-[display:grid]:`), so they're allowed. Only the utility is checked for a value.
+ *
+ * VARIANT matches one variant, with brackets nested up to two levels. SKIP passes all the variants at the
+ * start of the class: the lookahead captures them and `\1` consumes exactly that capture, so the regular
+ * expression can't back up and count part of a variant as the utility.
+ */
+const VARIANT = String.raw`(?:[^:\[\]()]|\[(?:[^\[\]]|\[[^\[\]]*\])*\]|\([^()]*\))+:`;
+const SKIP = String.raw`^(?=((?:${VARIANT})*))\1`;
+
 /**
- * The patterns `no-restricted-classes` rejects: arbitrary values in square brackets, and CSS variables
- * in parentheses unless they're on the allow-list.
+ * The patterns `no-restricted-classes` rejects: arbitrary values in square brackets, arbitrary
+ * breakpoints, numeric durations, and CSS variables in parentheses unless they're on the allow-list.
  *
  * @param {string[]} runtimeVariables - CSS variables a component sets at runtime, such as `--poster-tint`.
- * @returns {{ pattern: string, message: string }[]} The rule's `restrict` option.
+ * @returns {{ pattern: string, message: string }[]} The rule's `restrict` option, four patterns.
  * @example
- * restrictedClasses(['--poster-tint']);
- * // [{ pattern: '\\[[^\\[\\]]*\\](?!:)', … }, { pattern: '\\((?!(?:[\\w-]+:)?(?:--poster-tint)\\))[^)]*\\)', … }]
+ * restrictedClasses(['--poster-tint']).map(({ pattern }) => new RegExp(pattern).test('top-[13px]'));
+ * // [true, false, false, false]: only the first pattern, arbitrary values, matches
  */
 export const restrictedClasses = (runtimeVariables) => {
   const allowed = runtimeVariables.map(escapeRegExp).join('|');
   return [
     {
-      // `top-[13px]`, `bg-[#123456]`, `[mask-type:alpha]`. A bracket right before `:` is a variant that
-      // picks elements (`[&_svg]:size-4`, `has-[>svg]:px-3`, used by shadcn), not a value, so it's allowed.
-      pattern: '\\[[^\\[\\]]*\\](?!:)',
+      // `top-[13px]`, `bg-[#123456]`, `hover:top-[13px]`, `bg-card/[0.5]`, `[mask-type:alpha]`.
+      pattern: String.raw`${SKIP}.*\[`,
       message: ARBITRARY_VALUE,
     },
     {
+      // `min-[900px]:p-4`, `@[400px]:p-4`: a hard-coded screen or container width.
+      pattern: String.raw`(?:^|:)(?:@?(?:min|max)-|@)\[`,
+      message:
+        "Use one of the theme's breakpoints (sm:, md:, lg:…) instead of an arbitrary one (ADR 5).",
+    },
+    {
+      // `duration-200` is a valid Tailwind class, but motion comes from the tokens.
+      pattern: String.raw`(?:^|:)duration-\d`,
+      message:
+        'Use duration-fast, duration-normal or duration-slow (the motion tokens).',
+    },
+    {
       // `bg-(--anything)` reads any CSS variable. Only the ones a component sets at runtime are allowed,
-      // optionally with a type hint (`bg-(color:--poster-tint)`).
+      // optionally with a type hint (`bg-(color:--poster-tint)`) or an opacity (`bg-(--poster-tint)/50`).
       pattern: allowed
-        ? `\\((?!(?:[\\w-]+:)?(?:${allowed})\\))[^)]*\\)`
-        : '\\([^)]*\\)',
+        ? String.raw`${SKIP}[^(]*\((?!(?:[\w-]+:)?(?:${allowed})\))`
+        : String.raw`${SKIP}[^(]*\(`,
       message: `${ARBITRARY_VALUE} Runtime values are read with bg-(--name) only for the variables listed in eslint.config.mjs.`,
     },
   ];

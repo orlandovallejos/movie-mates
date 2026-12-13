@@ -57,8 +57,19 @@ describe('tailwind lint rules', () => {
   });
 
   // One test per value, so a failure names the class.
-  for (const name of ['bg-[#123456]', 'top-[13px]', 'font-[Arial]']) {
-    it(`rejects the arbitrary value ${name}`, async () => {
+  for (const name of [
+    'bg-[#123456]',
+    'top-[13px]',
+    'font-[Arial]',
+    'hover:top-[13px]',
+    'bg-card/[0.5]',
+    '[mask-type:alpha]',
+    '[&_svg]:top-[1px]',
+    'min-[900px]:p-4',
+    '@[400px]:p-4',
+    'duration-200',
+  ]) {
+    it(`rejects ${name}`, async () => {
       assert.deepEqual(await problems(`<div className="${name}" />`), [
         'no-restricted-classes',
       ]);
@@ -77,15 +88,30 @@ describe('tailwind lint rules', () => {
 
   it('allows variants that pick elements, as shadcn uses', async () => {
     assert.deepEqual(
-      await problems('<div className="[&_svg]:size-4 has-[>svg]:p-3" />'),
+      await problems(
+        `<div className="[&_svg]:size-4 has-[>svg]:p-3 data-[state=open]:bg-card [&_svg:not([class*='size-'])]:size-4 [&_[cmdk-group-heading]]:px-2 supports-[display:grid]:p-4 [&:not(.hidden)]:p-4" />`
+      ),
+      []
+    );
+  });
+
+  it('allows the motion tokens', async () => {
+    assert.deepEqual(
+      await problems('<div className="duration-fast ease-enter" />'),
       []
     );
   });
 
   it('allows only the listed runtime variables', async () => {
     assert.deepEqual(
-      await problems('<div className="bg-(--poster-tint)" />'),
+      await problems(
+        '<div className="bg-(--poster-tint) hover:bg-(--poster-tint)/50 bg-(color:--poster-tint)" />'
+      ),
       []
+    );
+    assert.deepEqual(
+      await problems('<div className="bg-(--poster-tint-x)" />'),
+      ['no-restricted-classes']
     );
     assert.deepEqual(await problems('<div className="bg-(--other)" />'), [
       'no-restricted-classes',
@@ -102,7 +128,7 @@ describe('tailwind lint rules', () => {
 
 describe('restrictedClasses', () => {
   it('rejects every variable when none is allowed', () => {
-    const [, variables] = restrictedClasses([]);
+    const variables = restrictedClasses([]).at(-1);
     assert.match('bg-(--poster-tint)', new RegExp(variables.pattern));
   });
 });
