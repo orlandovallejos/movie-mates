@@ -47,6 +47,11 @@ removed. Follow the [design principles](../../docs/design/principles.md) for any
   `class-variance-authority` (`cva`). A new token whose name isn't a Tailwind default (`p-page`) goes in
   `cn()`'s list too; its test fails until it does.
 
+- shadcn components are copied by hand: `npx shadcn add <name> --dry-run --view` in this folder prints the source.
+  Don't let the CLI write or install: it would import `cn` from an npm package of that name instead of
+  `lib/utils`, and add shadcn's own Button. Put it in `common/<Name>/index.tsx`, swap arbitrary values for
+  token classes, and list what changed at the top of the file, as `common/Dialog` does.
+
 ## Where code goes
 
 Logic that needs no Electron, DOM or React goes to [`packages/core`](../../packages/core/CLAUDE.md). Everything
