@@ -8,9 +8,8 @@ import { imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 // Components
 import Layout from './Layout';
-// Styles. Tailwind sits in cascade layers, so these older unlayered styles win wherever both apply (#239)
+// Styles: Tailwind with the tokens, and its reset (Preflight)
 import './tailwind.global.css';
-import './App.global.css';
 // The font, from the app's own files instead of Google Fonts (#238). By its file, so Jest's CSS mock matches.
 import '@fontsource-variable/league-spartan/index.css';
 // Api

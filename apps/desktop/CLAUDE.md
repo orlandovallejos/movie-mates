@@ -35,9 +35,10 @@ Every screen uses Tailwind with the design tokens ([ADR 5](../../docs/adr/0005-s
 styled-components, Joy UI, Emotion, Sass and `polished` were removed in #237: don't bring them, or another
 CSS-in-JS library, back. Follow the [design principles](../../docs/design/principles.md) for any visible change.
 
-- Use token classes only ([the tokens' README](../../packages/tokens/README.md)). Tailwind's classes sit in a
-  cascade layer, so an `App.global.css` rule on the same element wins over them.
-- Preflight is off until #239, so reset what the browser adds (a button's padding, border and background).
+- Use token classes only ([the tokens' README](../../packages/tokens/README.md)). Global styles go in
+  `tailwind.global.css`, in a cascade layer like Tailwind's: a rule outside any layer would win over every class.
+- Preflight, Tailwind's reset, is on (#239): don't add `m-0`, `border-0`, `bg-transparent`, `p-0` or
+  `box-border` to undo browser defaults, they're already gone. Every box is `border-box`.
 - `npm run lint` allows only token classes (#130), and no old class name (#128 removed the `legacyClasses` list).
 - Combine classes with `cn()` from `src/renderer/lib/utils.ts`: the component's classes first, the caller's
   `className` last, so the caller's win. A component with variants (Button) defines them with

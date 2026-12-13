@@ -69,8 +69,8 @@ const PosterItem = (props: Props) => {
   }, [url]);
 
   return (
-    // Sizes assume `content-box`, the browser's default, until Preflight turns on `border-box` (#129).
-    <div className="h-auto w-58 overflow-hidden px-2 py-4">
+    // 248 px wide, padding included (Preflight makes every box `border-box`).
+    <div className="h-auto w-62 overflow-hidden px-2 py-4">
       <Link to={`${baseUrl}/${id}`} className="flex">
         <div
           // Runtime colors (above), read by the hover classes as --poster-tint and --poster-tint-dark.

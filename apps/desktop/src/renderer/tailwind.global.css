@@ -1,15 +1,16 @@
 /*
  * Tailwind for the renderer, with the design tokens as its theme (ADR 5).
  *
- * Preflight, Tailwind's reset, is still left out: the screens were moved from styled-components without
- * it, and #239 turns it on. So only the theme and the utilities are imported, not the whole of
- * 'tailwindcss'.
- *
- * Utilities sit in a cascade layer, and styles outside a layer always win over styles inside one, so
- * the unlayered rules in App.global.css win over them wherever both apply.
+ * The same three parts as `@import 'tailwindcss'`, imported one by one so the utilities can skip
+ * Tailwind's automatic file search (`source(none)`, see @source below):
+ * - theme: Tailwind's defaults, which the tokens' theme then replaces.
+ * - preflight: Tailwind's reset (#239). It removes the browser's default margins, padding, borders and
+ *   button backgrounds, makes every box `border-box`, and sets the font and a 1.5 line height on <html>.
+ * - utilities: the classes.
  */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import '@movie-mates/tokens/theme.css';
 

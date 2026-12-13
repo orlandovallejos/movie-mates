@@ -24,7 +24,7 @@ type Props = {
 const Fact = ({ name, value }: { name: string; value: React.ReactNode }) => (
   <div className="mb-3 last:mb-0">
     <dt className="font-semibold">{name}</dt>
-    <dd className="m-0">{value}</dd>
+    <dd>{value}</dd>
   </div>
 );
 
@@ -42,8 +42,9 @@ const Content = (props: Props) => {
 
   return (
     <div className="flex justify-end bg-background">
-      <div className="w-55 px-3 py-6 text-sm text-foreground">
-        <dl className="m-0 rounded-sm bg-card p-3">
+      {/* 244 px wide, padding included (Preflight makes every box `border-box`). */}
+      <div className="w-61 px-3 py-6 text-sm text-foreground">
+        <dl className="rounded-sm bg-card p-3">
           <Fact name="Status" value={_get(movie, 'status')} />
           <Fact
             name="Original language"

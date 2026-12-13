@@ -13,12 +13,12 @@ import { cn } from '../../lib/utils';
  * The button's looks, one per variant. #131 swaps the inside for shadcn's Button, keeping this
  * `variant` prop, so the places that use it don't change.
  *
- * Preflight is off until #129, so the browser's border, background, padding and text color are reset
- * here. The focus ring is the one every control uses (ADR 5, A11Y-4). Sizes are on the 4 px
- * grid: `py-3` and `text-base`'s 24 px line make a 48 px button (it was 46 px).
+ * Preflight (#239) already takes away the browser's border, background and padding. The focus ring
+ * is the one every control uses (ADR 5, A11Y-4). Sizes are on the 4 px grid: `py-3` and
+ * `text-base`'s 24 px line make a 48 px button (it was 46 px).
  */
 const buttonVariants = cva(
-  'cursor-pointer rounded-sm border-0 font-regular outline-offset-2 transition-opacity duration-normal focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50',
+  'cursor-pointer rounded-sm font-regular outline-offset-2 transition-opacity duration-normal focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50',
   {
     variants: {
       variant: {
@@ -27,10 +27,10 @@ const buttonVariants = cva(
           'bg-primary px-12 py-3 text-base text-primary-foreground hover:opacity-90',
         // A quieter action over an image: the image shows through, blurred.
         secondary:
-          'bg-transparent px-12 py-3 text-base text-overlay-foreground backdrop-blur-xs backdrop-contrast-80 hover:opacity-90',
+          'px-12 py-3 text-base text-overlay-foreground backdrop-blur-xs backdrop-contrast-80 hover:opacity-90',
         // A small action inside content. It takes the color of the text around it.
         outlined:
-          'flex items-center border border-solid border-current bg-transparent px-3 py-1 text-xs text-inherit [&_svg]:size-6 [&>span]:mt-1',
+          'flex items-center border border-current px-3 py-1 text-xs [&_svg]:size-6 [&>span]:mt-1',
       },
     },
     defaultVariants: {

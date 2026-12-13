@@ -24,15 +24,14 @@ const Content = (props: Props) => {
   const { movies, series } = props;
 
   return (
-    // The headings keep the browser's margins until Preflight is on (#129). Their old bold (700) was
-    // drawn with the 600 file, the heaviest the app loads, so font-semibold looks the same. leading-tight
-    // keeps their old height (text-sm alone brings a 20 px line).
+    // `my-2` stands in for the browser's heading margins, which Preflight removes (#239): 0.67em, 9 px at
+    // this size. leading-tight keeps their old height (text-sm alone brings a 20 px line).
     <div className="bg-background py-8">
-      <h1 className="ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
+      <h1 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
         Trending movies
       </h1>
       <Section items={movies} baseUrl="movie" />
-      <h1 className="ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
+      <h1 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
         Trending TV Shows
       </h1>
       <Section items={series} baseUrl="serie" />
