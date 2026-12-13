@@ -135,8 +135,12 @@ node claude-tools/screenshots/run.mjs --out <folder>
 node claude-tools/screenshots/run.mjs --out <folder> --main <another build's main.js>
 ```
 
-- It writes `home.jpg`, `movieview.jpg` (the first title on Home), `focus.png` (the back button reached
+- It writes `home.jpg`, `posters.jpg` (Home scrolled to its first row of posters, with their titles,
+  ratings and years), `movieview.jpg` (the first title on Home), `focus.png` (the back button reached
   with Tab, so its focus ring shows) and `console.txt` (the page's console warnings and errors).
+- Before `home.jpg` and `posters.jpg` it moves the mouse to the window's top edge, so a poster under the
+  real pointer doesn't glow. Later shots have the mouse where it clicked the first poster. Don't move the
+  real mouse over the window during a run: the app would see it.
 - **Compare with a fresh "before".** The trending titles change every day, so the audit's screenshots never
   show today's posters. Build `main` in another worktree and pass its `release/app/dist/main/main.js` to
   `--main`: both runs then show the same titles (Home's hero still picks one at random).
@@ -149,5 +153,5 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 
 | File           | What it holds                                                              |
 | -------------- | -------------------------------------------------------------------------- |
-| `run.mjs`      | Starts the app, walks Home → MovieView → Tab, writes the files             |
+| `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab, writes the files   |
 | `run.test.mjs` | Tests for its options: `node --test claude-tools/screenshots/run.test.mjs` |
