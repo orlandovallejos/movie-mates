@@ -1,0 +1,12 @@
+/*
+ * A tiny theme for tailwind.test.mjs. Like packages/tokens/theme.css, it clears Tailwind's palette and
+ * defines its own colors, so the test doesn't change when a real token does.
+ */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+
+@theme {
+  --color-*: initial;
+  --color-card: oklch(0.2 0 0);
+  --color-muted-foreground: oklch(0.7 0 0);
+}

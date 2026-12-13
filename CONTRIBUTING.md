@@ -147,6 +147,13 @@ with nvm). Commit from a terminal, or make Node available to the client.
 - **Formatting and linting** are handled by Prettier and ESLint (Airbnb and TypeScript rules). Run
   `npm run lint`. Don't disable a rule to make a check pass without a comment explaining why.
 - **TypeScript** is used throughout. Avoid `any`; type component props.
+- **Styling** uses only the design tokens' Tailwind classes ([ADR 5](docs/adr/0005-styling-and-design-tokens.md)).
+  `npm run lint` rejects a class the theme doesn't define, such as `bg-red-500` (the theme clears Tailwind's
+  own colors), and arbitrary values such as `top-[13px]` or `bg-[#123456]`. If no class fits, add a token in
+  [`packages/tokens`](packages/tokens/README.md). A value computed at runtime goes in a CSS variable set in
+  `style` and is read with `bg-(--name)`; add the variable, with a comment, to `runtimeVariables` in
+  `eslint.config.mjs`. The rules live in `packages/config/eslint/tailwind.mjs`. ESLint's cache doesn't notice
+  a changed theme, so after removing a token run `npx eslint . --no-cache` (CI always lints without a cache).
 - **Comments** explain _why_, not _what_. Good names and small functions say what the code does. Comment
   non-obvious decisions, workarounds (with a link to the issue), and anything that would surprise a reader.
   Don't leave commented-out code.
