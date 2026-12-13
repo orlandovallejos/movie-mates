@@ -2,8 +2,8 @@
 //
 // Takes the screenshots that each styling PR compares with the audit's "before" ones (ADR 5's migration
 // path, docs/design/audit.md#screenshots-before): Home, its first row of posters, the first title's
-// MovieView, and the back button with keyboard focus. It runs a built desktop app in Electron, in a 1280 × 800 window like the audit,
-// and writes the page's console warnings and errors to console.txt.
+// MovieView, and the back button with keyboard focus. It runs a built desktop app in Electron, in a
+// 1280 × 800 window like the audit, and writes the page's console warnings and errors to console.txt.
 //
 //   npm run build                                          build the app first
 //   node claude-tools/screenshots/run.mjs --out <folder>   write home.jpg, posters.jpg, movieview.jpg,
@@ -129,7 +129,7 @@ async function scrollToTop(page) {
  * the window. Home's first screen shows only the hero and the tops of the posters.
  *
  * @param {import('playwright').Page} page - The app's window, on Home.
- * @returns {Promise<void>} Resolves once the row has stopped moving.
+ * @returns {Promise<void>} Resolves half a second after the scroll, so the app bar's blur has settled.
  * @example
  * await scrollToPosters(page); // → undefined
  */
