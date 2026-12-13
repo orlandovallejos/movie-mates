@@ -2,13 +2,15 @@
 //
 // Takes the screenshots that each styling PR compares with the audit's "before" ones (ADR 5's migration
 // path, docs/design/audit.md#screenshots-before): Home, its first row of posters, the first title's
-// MovieView, the back button with keyboard focus, and that title's trailer when it has one. It runs a
-// built desktop app in Electron, in a 1280 × 800 window like the audit, and writes the page's console
-// warnings and errors to console.txt.
+// MovieView, the back button with keyboard focus, and a trailer, open (from the first of Home's titles
+// that has one). It runs a built desktop app in Electron, in a 1280 × 800 window like the audit, and
+// writes the page's console warnings and errors to console.txt, the fonts it loaded to fonts.txt and
+// the hosts it loaded anything from to hosts.txt.
 //
 //   npm run build                                          build the app first
 //   node claude-tools/screenshots/run.mjs --out <folder>   write home.jpg, posters.jpg, movieview.jpg,
-//                                                          focus.png, trailer.jpg and console.txt there
+//                                                          focus.png, trailer.jpg, console.txt,
+//                                                          fonts.txt and hosts.txt there
 //   node claude-tools/screenshots/run.mjs --out <folder> --main <path to main.js>
 //                                                          run another build, such as main's, to compare
 //
@@ -30,6 +32,8 @@ const requireFromPackages = createRequire(
 
 const WIDTH = 1280;
 const HEIGHT = 800;
+// How many of Home's titles to try, in order, for one with a trailer.
+const TRAILER_TRIES = 10;
 
 /**
  * Reads the value that follows a flag on the command line.
@@ -192,13 +196,89 @@ async function capture(page, target, options = {}) {
 }
 
 /**
+ * Lists the hosts a set of addresses point to, once each and sorted. Addresses that aren't on the web
+ * (the app's own `file:` pages, `data:` images) are grouped by their scheme, so they still show up.
+ *
+ * @param {string[]} urls - Addresses the page loaded, such as the browser's resource timing entries.
+ * @returns {string[]} One line per host, such as 'image.tmdb.org', or per scheme, such as 'file:'.
+ * @example
+ * hostsOf(['https://image.tmdb.org/a.jpg', 'https://image.tmdb.org/b.jpg', 'file:///app/index.html']);
+ * // → ['file:', 'image.tmdb.org']
+ */
+export function hostsOf(urls) {
+  const hosts = urls.map((url) => {
+    const { protocol, host } = new URL(url);
+    return ['http:', 'https:', 'ws:', 'wss:'].includes(protocol)
+      ? host
+      : protocol;
+  });
+  return [...new Set(hosts)].sort();
+}
+
+/**
+ * Describes a loaded font in one line: its family, then its weight (a range for a variable font) and
+ * its style.
+ *
+ * @param {{ family: string, weight: string, style: string }} font - A `FontFace`'s fields.
+ * @returns {string} The family without the quotes CSS adds, its weight and its style.
+ * @example
+ * describeFont({ family: '"League Spartan"', weight: '100 900', style: 'normal' });
+ * // → 'League Spartan, weight 100 900, normal'
+ */
+export function describeFont({ family, weight, style }) {
+  return `${family.replace(/^["']|["']$/g, '')}, weight ${weight}, ${style}`;
+}
+
+/**
+ * Opens a trailer, from the title on screen or else from the next titles on Home, one at a time, and
+ * says which title it came from. Today's first title may have no trailer, and #238 needs the dialog
+ * open to check the CSP.
+ *
+ * @param {import('playwright').Page} page - The app's window, on the first title's MovieView.
+ * @returns {Promise<string | undefined>} The title whose trailer is open, or `undefined` when none of
+ *   Home's first TRAILER_TRIES titles has one, or when the first has none and the build has no "Go back"
+ *   button to return to Home (builds before #126).
+ * @example
+ * await openTrailer(page); // → 'Avengers: Doomsday'
+ */
+async function openTrailer(page) {
+  const playTrailer = page.getByText('Play trailer', { exact: true });
+  // One title at a time: each try starts from the screen the last one left.
+  /* eslint-disable no-await-in-loop */
+  for (let i = 0; i < TRAILER_TRIES; i += 1) {
+    if (i > 0) {
+      // The app uses a memory router, so the browser's own Back does nothing: use the app's button.
+      const goBack = page.getByLabel('Go back');
+      if (!(await goBack.count())) return undefined;
+      await goBack.click();
+      await page.waitForSelector('a[href^="/movie/"] img');
+      await page.locator('a[href^="/movie/"]').nth(i).click();
+      await page.waitForFunction(
+        () => !document.querySelector('a[href^="/movie/"] img')
+      );
+      // The click scrolled Home to the poster, and the router keeps that position.
+      await scrollToTop(page);
+    }
+    // MovieView asks TMDB for the videos after it draws, so give the button a moment to appear.
+    await playTrailer.waitFor({ timeout: 3000 }).catch(() => {});
+    if (await playTrailer.count()) {
+      const title = await page.locator('h1').first().innerText();
+      await playTrailer.click();
+      return title;
+    }
+  }
+  /* eslint-enable no-await-in-loop */
+  return undefined;
+}
+
+/**
  * Runs the app and writes the screenshots.
  *
  * @param {{ out: string, main: string }} options - From `parseArgs`.
  * @returns {Promise<string[]>} The files it wrote.
  * @example
  * await takeScreenshots({ out: '/tmp/shots', main: '/…/main.js' });
- * // → ['/tmp/shots/home.jpg', '/tmp/shots/posters.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/trailer.jpg', '/tmp/shots/console.txt']
+ * // → ['/tmp/shots/home.jpg', '/tmp/shots/posters.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/trailer.jpg', '/tmp/shots/console.txt', '/tmp/shots/fonts.txt', '/tmp/shots/hosts.txt']
  */
 export async function takeScreenshots({ out, main }) {
   if (!fs.existsSync(main)) {
@@ -221,6 +301,11 @@ export async function takeScreenshots({ out, main }) {
   const written = [];
   try {
     const page = await app.firstWindow();
+    // The browser keeps 250 resource timings by default, and Home and two MovieViews load more images
+    // than that, so the last entries (the trailer's YouTube frame) would be lost. Raised once the app's
+    // own page has loaded: the window's first blank page has a buffer of its own.
+    await page.waitForLoadState('domcontentloaded');
+    await page.evaluate(() => performance.setResourceTimingBufferSize(5000));
     await app.evaluate(
       ({ BrowserWindow }, size) =>
         BrowserWindow.getAllWindows()[0].setContentSize(
@@ -273,20 +358,22 @@ export async function takeScreenshots({ out, main }) {
       );
     }
 
-    // The trailer, open over MovieView, when the title has one (Joy's modal before #128, the Dialog
-    // after). The player loads its own page inside the frame, so give it a moment.
-    const playTrailer = page.getByText('Play trailer', { exact: true });
-    if (await playTrailer.count()) {
-      await playTrailer.click();
+    // A trailer, open over MovieView (Joy's modal before #128, the Dialog after). The player loads its
+    // own page inside the frame, so give it a moment.
+    const trailerOf = await openTrailer(page);
+    if (trailerOf) {
       // By its address: the frame's title differs between builds.
       await page.waitForSelector('iframe[src*="youtube"]', {
         timeout: 10000,
       });
       await page.waitForTimeout(2000);
       written.push(await capture(page, path.join(out, 'trailer.jpg')));
+      console.log(`trailer.jpg is the trailer of ${trailerOf}`);
       await page.keyboard.press('Escape');
     } else {
-      console.log('No "Play trailer" on this title; skipped trailer.jpg');
+      console.log(
+        `None of Home's first ${TRAILER_TRIES} titles has a trailer; skipped trailer.jpg`
+      );
     }
 
     // Every message since the page opened, the first render included.
@@ -297,6 +384,29 @@ export async function takeScreenshots({ out, main }) {
     fs.writeFileSync(log, messages.length ? `${messages.join('\n')}\n` : '');
     written.push(log);
     console.log(`${messages.length} console warnings or errors`);
+
+    // The fonts the page drew with. A font that fails to load falls back without any error, so this
+    // is how a run shows which one was used.
+    const fonts = await page.evaluate(() =>
+      [...document.fonts]
+        .filter((font) => font.status === 'loaded')
+        .map(({ family, weight, style }) => ({ family, weight, style }))
+    );
+    const fontsFile = path.join(out, 'fonts.txt');
+    fs.writeFileSync(
+      fontsFile,
+      fonts.length ? `${fonts.map(describeFont).join('\n')}\n` : ''
+    );
+    written.push(fontsFile);
+
+    // Every host the page loaded something from (not what an iframe loads inside itself).
+    const urls = await page.evaluate(() => [
+      window.location.href,
+      ...performance.getEntriesByType('resource').map((entry) => entry.name),
+    ]);
+    const hostsFile = path.join(out, 'hosts.txt');
+    fs.writeFileSync(hostsFile, `${hostsOf(urls).join('\n')}\n`);
+    written.push(hostsFile);
   } finally {
     await app.close();
   }

@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { test } from 'node:test';
-import { flagValue, parseArgs } from './run.mjs';
+import { describeFont, flagValue, hostsOf, parseArgs } from './run.mjs';
 
 test('flagValue reads the value after a flag', () => {
   assert.equal(flagValue(['--out', 'shots'], '--out'), 'shots');
@@ -31,4 +31,33 @@ test('parseArgs needs --out, and runs the default build without --main', () => {
 test('parseArgs takes another build with --main', () => {
   const { main } = parseArgs(['--out', 'shots', '--main', '/tmp/x/main.js']);
   assert.equal(main, '/tmp/x/main.js');
+});
+
+test('hostsOf lists each host once, sorted, and groups the rest by scheme', () => {
+  assert.deepEqual(
+    hostsOf([
+      'https://image.tmdb.org/t/p/w500/a.jpg',
+      'file:///app/dist/renderer/index.html',
+      'https://image.tmdb.org/t/p/w500/b.jpg',
+      'https://fonts.gstatic.com/s/spartan/v22/a.ttf',
+      'data:image/svg+xml,<svg/>',
+    ]),
+    ['data:', 'file:', 'fonts.gstatic.com', 'image.tmdb.org']
+  );
+  assert.deepEqual(hostsOf([]), []);
+});
+
+test('describeFont gives the family without quotes, the weight and the style', () => {
+  assert.equal(
+    describeFont({
+      family: '"League Spartan"',
+      weight: '100 900',
+      style: 'normal',
+    }),
+    'League Spartan, weight 100 900, normal'
+  );
+  assert.equal(
+    describeFont({ family: 'Spartan', weight: '600', style: 'normal' }),
+    'Spartan, weight 600, normal'
+  );
 });
