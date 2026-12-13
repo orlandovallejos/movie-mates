@@ -74,7 +74,7 @@ const Header = (props: Props) => {
   }, [movie.poster_path]);
 
   /* RENDER -------------------------*/
-  // The text keeps the browser's color (black) on the tint, as before. Making it follow the tint is A11Y-3.
+  // The text keeps the browser's color (black) on the tint, as before. Making it follow the tint is #236 (A11Y-3).
   return (
     <div
       // The backdrop is the title's own image, known only at runtime, so it's an inline style (#127).
