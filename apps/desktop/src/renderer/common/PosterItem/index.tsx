@@ -69,7 +69,8 @@ const PosterItem = (props: Props) => {
   }, [url]);
 
   return (
-    <div className="h-auto w-57.5 overflow-hidden px-2 py-4">
+    // Sizes assume `content-box`, the browser's default, until Preflight turns on `border-box` (#129).
+    <div className="h-auto w-58 overflow-hidden px-2 py-4">
       <Link to={`${baseUrl}/${id}`} className="flex">
         <div
           // Runtime colors (above), read by the hover classes as --poster-tint and --poster-tint-dark.
@@ -79,13 +80,13 @@ const PosterItem = (props: Props) => {
               '--poster-tint-dark': tintDark,
             } as React.CSSProperties
           }
-          className="m-auto h-76 w-51 rounded-md transition duration-slow hover:-translate-y-1.25 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
+          className="m-auto h-77 w-52 rounded-md transition duration-normal hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
         >
           {url && (
             <img
               src={imageHelper.getPosterImage(url)}
               alt={title}
-              className="m-0.5 h-75 w-50 rounded-md"
+              className="m-1 h-75 w-50 rounded-md"
             />
           )}
         </div>
@@ -96,16 +97,16 @@ const PosterItem = (props: Props) => {
       <div className="mx-5 my-1 flex justify-between text-muted-foreground">
         <div className="flex items-center">
           <Star
-            className="mr-1.25"
+            className="mr-1"
             size="1em"
             fill="currentColor"
             aria-hidden="true"
           />
-          <span className="mt-1.25 text-xs">{voteAverage}</span>
+          <span className="mt-1 text-xs">{voteAverage}</span>
         </div>
         <div className="flex items-center">
-          <Calendar className="mr-1.25" size="1em" aria-hidden="true" />
-          <span className="mt-1.25 text-xs">{releaseDate.substring(0, 4)}</span>
+          <Calendar className="mr-1" size="1em" aria-hidden="true" />
+          <span className="mt-1 text-xs">{releaseDate.substring(0, 4)}</span>
         </div>
       </div>
     </div>

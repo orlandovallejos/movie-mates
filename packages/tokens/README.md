@@ -82,10 +82,13 @@ plain `node` ([below](#typescript-that-node-runs)).
 the focus ring. The tests measure each pair in both themes, so a token change that fails one fails CI, with a
 message such as `muted-foreground on card is at least 4.5:1 (it is 4.07:1)`.
 
-Two things are deliberately left out:
+Three things are deliberately left out:
 
 - **`border`** is a decorative divider, and WCAG doesn't ask decorative lines for contrast. Field and control
   borders use **`input`**, which is checked.
+- **The window buttons** (`window-close`, `window-minimize`, `window-maximize`) copy macOS's own, which
+  people know by color and position, and each has a label for screen readers. On white they are under 3:1
+  (red 2.8:1, amber 1.8:1, green 2.0:1), as macOS's are. The M5 shell replaces them with the system's.
 - **Poster tints** are computed at runtime, so the app checks them itself (A11Y-3). The `overlay` scrim is
   tested against the worst case, a white image showing through it.
 
@@ -142,7 +145,7 @@ as below; **bold** ones change, and #127 and #128 list the visible changes when 
 | `#fff` fallback tint (×2)                      | **`poster-fallback`** (`gray-600`)               | Gray instead of white                                     |
 | `rgba(255,255,255,0)`                          | Tailwind's `transparent`                         | Same                                                      |
 | `red`, `green` debug leftovers                 | —                                                | Deleted in #127 and #128                                  |
-| `#ff605c`, `#ffbd44`, `#00ca4e` window buttons | Not tokens                                       | The system's look, not ours; the M5 shell replaces them   |
+| `#ff605c`, `#ffbd44`, `#00ca4e` window buttons | **`window-*`** (red, amber, green `400`)         | Same in both themes; the M5 shell replaces them           |
 
 **Spacing:** whole steps of 4 px. Values on the grid stay (4, 8, 12, 16, 20, 24, 40, 80, 100); the others
 move to the nearest step: **2 → 4, 5 → 4, 10 → 8 or 12, 14 → 16, 26 → 24, 30 → 32,
