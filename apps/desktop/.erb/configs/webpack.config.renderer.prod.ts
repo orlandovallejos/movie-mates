@@ -50,8 +50,7 @@ export default merge(baseConfig, {
   module: {
     rules: [
       {
-        // CSS, through Tailwind (postcss.config.mjs). Plain CSS no longer goes through Sass, which
-        // can't read Tailwind's at-rules (@theme, @source); #129 removes Sass entirely.
+        // CSS, through Tailwind (postcss.config.mjs).
         test: /\.css$/,
         use: [
           {

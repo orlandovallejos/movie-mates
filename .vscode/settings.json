@@ -17,8 +17,7 @@
     "node_modules": true,
     "npm-debug.log.*": true,
     "test/**/__snapshots__": true,
-    "package-lock.json": true,
-    "*.css.d.ts": true
+    "package-lock.json": true
   },
   "git.ignoreLimitWarning": true
 }

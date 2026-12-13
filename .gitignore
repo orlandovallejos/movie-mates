@@ -24,7 +24,6 @@ apps/desktop/.erb/dll
 
 .idea
 npm-debug.log.*
-*.css.d.ts
 .env
 
 # Claude Code: the project settings and skills in .claude/ are shared; worktrees and personal settings aren't

@@ -14,7 +14,6 @@ export default [
       'apps/desktop/release/build/',
       // ESLint 7 skipped dot-folders, so the build scripts were never linted. Kept that way.
       'apps/desktop/.erb/',
-      '**/*.css.d.ts',
     ],
   },
 

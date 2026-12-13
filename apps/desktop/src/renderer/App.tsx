@@ -14,6 +14,14 @@ import './App.global.css';
 // Api
 import moviesApi from '../api/Movies';
 
+/**
+ * The app's root: asks TMDB for its image settings first, then shows the app. Until they arrive it
+ * renders nothing, because every poster needs the image base URL.
+ *
+ * @returns Nothing while the settings load, then the app's frame and its current screen.
+ * @example
+ * <App /> // in index.tsx, the whole app
+ */
 const App = () => {
   const [isDone, setDone] = React.useState<boolean>(false);
   React.useEffect(() => {
