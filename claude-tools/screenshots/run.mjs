@@ -1,13 +1,13 @@
 // Claude tool: Claude runs and changes this file; people don't edit it by hand. See claude-tools/README.md.
 //
 // Takes the screenshots that each styling PR compares with the audit's "before" ones (ADR 5's migration
-// path, docs/design/audit.md#screenshots-before): Home, the first title's MovieView, and the back button
-// with keyboard focus. It runs a built desktop app in Electron, in a 1280 × 800 window like the audit,
+// path, docs/design/audit.md#screenshots-before): Home, its first row of posters, the first title's
+// MovieView, and the back button with keyboard focus. It runs a built desktop app in Electron, in a 1280 × 800 window like the audit,
 // and writes the page's console warnings and errors to console.txt.
 //
 //   npm run build                                          build the app first
-//   node claude-tools/screenshots/run.mjs --out <folder>   write home.jpg, movieview.jpg, focus.png and
-//                                                          console.txt there
+//   node claude-tools/screenshots/run.mjs --out <folder>   write home.jpg, posters.jpg, movieview.jpg,
+//                                                          focus.png and console.txt there
 //   node claude-tools/screenshots/run.mjs --out <folder> --main <path to main.js>
 //                                                          run another build, such as main's, to compare
 //
@@ -125,6 +125,26 @@ async function scrollToTop(page) {
 }
 
 /**
+ * Scrolls Home so its first row of posters, with their titles, ratings and years, is in the middle of
+ * the window. Home's first screen shows only the hero and the tops of the posters.
+ *
+ * @param {import('playwright').Page} page - The app's window, on Home.
+ * @returns {Promise<void>} Resolves once the row has stopped moving.
+ * @example
+ * await scrollToPosters(page); // → undefined
+ */
+async function scrollToPosters(page) {
+  await page
+    .locator('a[href^="/movie/"]')
+    .first()
+    .evaluate((link) =>
+      // The link wraps the image; its parent also holds the title, rating and year.
+      link.parentElement.scrollIntoView({ block: 'center' })
+    );
+  await page.waitForTimeout(500);
+}
+
+/**
  * Presses Tab until the control with the given `aria-label` has focus, the way a keyboard user reaches
  * it, so `:focus-visible` styles show.
  *
@@ -177,7 +197,7 @@ async function capture(page, target, options = {}) {
  * @returns {Promise<string[]>} The files it wrote.
  * @example
  * await takeScreenshots({ out: '/tmp/shots', main: '/…/main.js' });
- * // → ['/tmp/shots/home.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/console.txt']
+ * // → ['/tmp/shots/home.jpg', '/tmp/shots/posters.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/console.txt']
  */
 export async function takeScreenshots({ out, main }) {
   if (!fs.existsSync(main)) {
@@ -220,8 +240,15 @@ export async function takeScreenshots({ out, main }) {
     }
 
     await page.waitForSelector('a[href^="/movie/"] img', { timeout: 30000 });
+    // Park the mouse on the window's top edge: the real pointer may sit over a poster, and its hover
+    // glow would differ from run to run.
+    await page.mouse.move(WIDTH / 2, 1);
     await imagesLoaded(page);
     written.push(await capture(page, path.join(out, 'home.jpg')));
+
+    await scrollToPosters(page);
+    written.push(await capture(page, path.join(out, 'posters.jpg')));
+    await scrollToTop(page);
 
     await page.click('a[href^="/movie/"]');
     await page.waitForFunction(
