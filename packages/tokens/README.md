@@ -11,6 +11,8 @@ package.
 | [`src/roles.ts`](src/roles.ts)       | Layer 2, **roles**: what each color is for, mapped once per theme; spacing roles                    |
 | [`src/pairs.ts`](src/pairs.ts)       | The role pairs that sit on each other, with the contrast they need                                  |
 | [`src/contrast.ts`](src/contrast.ts) | WCAG contrast math, used by the tests                                                               |
+| [`src/themeCss.ts`](src/themeCss.ts) | The generator: turns the tokens into `theme.css`                                                    |
+| [`theme.css`](theme.css)             | **Generated**: what apps import. Don't edit it                                                      |
 
 ## Two layers
 
@@ -40,6 +42,37 @@ The switch itself is SET-7, in M5 for desktop.
 
 Both themes must map every role to a palette color. The type check fails if one is missing (`satisfies Theme`),
 and so do the tests.
+
+## The output: theme.css
+
+`npm run tokens` (from the root or here) writes [`theme.css`](theme.css), the one file every client imports
+([ADR 5](../../docs/adr/0005-styling-and-design-tokens.md)). An app's Tailwind entry imports it after
+Tailwind (#126 does this for desktop):
+
+```css
+@import '@movie-mates/tokens/theme.css';
+```
+
+It has three parts:
+
+- **The palette** as plain CSS variables (`--palette-gray-950`). They make no classes, so a component can't
+  use a base color by mistake: `bg-palette-gray-950` doesn't exist.
+- **Tailwind's `@theme`**: Tailwind turns each variable in it into classes. It first **clears Tailwind's own
+  colors, fonts, font weights, text sizes, radii, shadows, easings and durations**, so `bg-red-500`,
+  `text-white` and `font-bold` don't exist either. In their place are the token classes: `bg-card`,
+  `text-muted-foreground`, `text-sm`, `font-semibold`, `rounded-md`, `shadow-md`, `ease-enter`,
+  `duration-fast`, `p-page`, and `p-4` from the 4 px step. The roles in it are the default theme's.
+- **One block per theme**, `[data-theme='dark']` and `[data-theme='light']`, which set the same role variables
+  to other palette colors. Classes read the variables, so they follow the theme with no change.
+
+Some Tailwind defaults are still there, because we haven't needed tokens for them yet: breakpoints,
+line heights, letter spacing, blur, inset and drop shadows, text shadows and animations. Numeric classes
+also still work outside the tokens (`duration-200`, `z-50`); the lint rule in #130 catches the ones we
+don't want.
+
+**The file is committed**, so apps need no build step. A test builds the file again and compares it with the
+committed one, so CI fails if someone changes a token and forgets `npm run tokens`. The generator runs with
+plain `node` ([below](#typescript-that-node-runs)).
 
 ## Contrast is tested (THEME-2)
 
@@ -82,8 +115,8 @@ needs no build step and no extra tool. Three settings keep that safe:
    (`blue-700`), not what it's for.
 4. **Not a color?** Spacing is a 4 px grid (`p-4` is 16 px), so most spaces need no token. A space with a job,
    used in many places, becomes a spacing role (`page`, `gutter`).
-5. Run `npm test -w @movie-mates/tokens`. For a role pair that fails, change the base value the role points
-   at, not the test.
+5. Run `npm run tokens`, then `npm test -w @movie-mates/tokens`. For a role pair that fails, change the base
+   value the role points at, not the test.
 
 Rules: [`docs/design/principles.md`](../../docs/design/principles.md#6-tokens-only).
 

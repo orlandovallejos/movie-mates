@@ -1,0 +1,11 @@
+{
+  // The script that writes theme.css runs in Node, so it gets Node's types. The tokens themselves
+  // don't (tsconfig.json).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"]
+  },
+  "include": ["scripts"]
+}
