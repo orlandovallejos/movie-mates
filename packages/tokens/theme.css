@@ -122,6 +122,9 @@
   --color-overlay: var(--palette-black-60);
   --color-overlay-foreground: var(--palette-white);
   --color-poster-fallback: var(--palette-gray-600);
+  --color-window-close: var(--palette-red-400);
+  --color-window-minimize: var(--palette-amber-400);
+  --color-window-maximize: var(--palette-green-400);
 }
 
 /* Each theme, picked by <html data-theme="…">. A page without the attribute gets dark. */
@@ -162,6 +165,9 @@
     --color-overlay: var(--palette-black-60);
     --color-overlay-foreground: var(--palette-white);
     --color-poster-fallback: var(--palette-gray-600);
+    --color-window-close: var(--palette-red-400);
+    --color-window-minimize: var(--palette-amber-400);
+    --color-window-maximize: var(--palette-green-400);
   }
 
   [data-theme='light'] {
@@ -200,5 +206,8 @@
     --color-overlay: var(--palette-black-60);
     --color-overlay-foreground: var(--palette-white);
     --color-poster-fallback: var(--palette-gray-500);
+    --color-window-close: var(--palette-red-400);
+    --color-window-minimize: var(--palette-amber-400);
+    --color-window-maximize: var(--palette-green-400);
   }
 }

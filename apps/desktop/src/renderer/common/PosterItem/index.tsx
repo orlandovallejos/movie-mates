@@ -6,13 +6,12 @@ import { Vibrant } from 'node-vibrant/browser';
 import { Link } from 'react-router-dom';
 import { Calendar, Star } from 'lucide-react';
 import { imageHelper } from '@movie-mates/core';
-/*------------------------------------------------*/
-/* INTERNAL DEPENDENCIES
-/*------------------------------------------------*/
-// Styles
-import PosterItemWrapper, { ImageWrapper } from './style';
-
-const DEFAULT_COLOR = '#fff';
+/*
+ * The two colors the hover glow is drawn with, read from the poster at runtime (node-vibrant). They
+ * can't be classes, so they're CSS variables on the poster, which its classes read (ADR 5). Until a
+ * poster's colors are known, or when they can't be read, the theme's `poster-fallback` color is used.
+ */
+const FALLBACK_TINT = 'var(--color-poster-fallback)';
 
 type Props = {
   id: string;
@@ -22,66 +21,95 @@ type Props = {
   releaseDate: string;
   baseUrl: string;
 };
+
+/**
+ * A title in a grid: its poster, name, rating and year. The poster lifts and glows in its own colors on
+ * hover, and the whole poster opens the title's page.
+ *
+ * @param props - The title's TMDB `id`, poster `url` (a path, empty when it has none), `title`,
+ *   `voteAverage`, `releaseDate` (`YYYY-MM-DD`) and the `baseUrl` of its page (`/movie` or `/serie`).
+ * @returns The poster card.
+ * @example
+ * <PosterItem id="550" url="/poster.jpg" title="Fight Club" voteAverage={8.4}
+ *   releaseDate="1999-10-15" baseUrl="/movie" />
+ */
 const PosterItem = (props: Props) => {
   const { id, url, title, voteAverage, releaseDate, baseUrl } = props;
-  const [borderVibrant, setBorderVibrant] =
-    React.useState<string>(DEFAULT_COLOR);
-  const [borderDarkVibrant, setBorderDarkVibrant] =
-    React.useState<string>(DEFAULT_COLOR);
+  const [tint, setTint] = React.useState(FALLBACK_TINT);
+  const [tintDark, setTintDark] = React.useState(FALLBACK_TINT);
 
-  const setBorderColors = async (imageURL: string) => {
+  /**
+   * Reads the poster's vibrant and dark vibrant colors for the hover glow.
+   *
+   * @param imageURL - The poster's path, as TMDB gives it.
+   * @returns Resolves once both colors are set, to the poster's or to the fallback.
+   * @example
+   * await setTints('/poster.jpg'); // tint '#d9a23b', tintDark '#5a3d12'
+   */
+  const setTints = async (imageURL: string) => {
     try {
       const palette = await new Vibrant(
         imageHelper.getPosterImage(imageURL)
       ).getPalette();
 
-      const colorVibrant = palette.Vibrant?.hex;
-      setBorderVibrant(colorVibrant || DEFAULT_COLOR);
-      const colorDarkVibrant = palette.DarkVibrant?.hex;
-      setBorderDarkVibrant(colorDarkVibrant || DEFAULT_COLOR);
+      setTint(palette.Vibrant?.hex || FALLBACK_TINT);
+      setTintDark(palette.DarkVibrant?.hex || FALLBACK_TINT);
     } catch {
       // Reading the pixels needs the image server to allow it (CORS). The poster
-      // still shows, so keep the default border colors.
-      setBorderVibrant(DEFAULT_COLOR);
-      setBorderDarkVibrant(DEFAULT_COLOR);
+      // still shows, so keep the fallback tint.
+      setTint(FALLBACK_TINT);
+      setTintDark(FALLBACK_TINT);
     }
   };
 
   React.useEffect(() => {
     if (url) {
-      setBorderColors(url);
+      setTints(url);
     }
   }, [url]);
 
   return (
-    <PosterItemWrapper>
-      <Link to={`${baseUrl}/${id}`}>
-        <ImageWrapper vibrant={borderVibrant} darkVibrant={borderDarkVibrant}>
-          <div className="item">
-            {url && <img src={imageHelper.getPosterImage(url)} alt={title} />}
-          </div>
-        </ImageWrapper>
+    // Sizes assume `content-box`, the browser's default, until Preflight turns on `border-box` (#129).
+    <div className="h-auto w-58 overflow-hidden px-2 py-4">
+      <Link to={`${baseUrl}/${id}`} className="flex">
+        <div
+          // Runtime colors (above), read by the hover classes as --poster-tint and --poster-tint-dark.
+          style={
+            {
+              '--poster-tint': tint,
+              '--poster-tint-dark': tintDark,
+            } as React.CSSProperties
+          }
+          className="m-auto h-77 w-52 rounded-md transition duration-normal hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
+        >
+          {url && (
+            <img
+              src={imageHelper.getPosterImage(url)}
+              alt={title}
+              className="m-1 h-75 w-50 rounded-md"
+            />
+          )}
+        </div>
       </Link>
-      <div className="title-wrapper">
-        <span className="title">{title}</span>
+      <div className="mx-5 mt-3">
+        <span className="text-xs text-foreground">{title}</span>
       </div>
-      <div className="title-extra-wrapper">
-        <div className="extra-item">
-          {/* `icon` is the class the old styles space it with, until #127 moves PosterItem. */}
+      <div className="mx-5 my-1 flex justify-between text-muted-foreground">
+        <div className="flex items-center">
           <Star
-            className="icon"
+            className="mr-1"
             size="1em"
             fill="currentColor"
             aria-hidden="true"
           />
-          <span className="text">{voteAverage}</span>
+          <span className="mt-1 text-xs">{voteAverage}</span>
         </div>
-        <div className="extra-item">
-          <Calendar className="icon" size="1em" aria-hidden="true" />
-          <span className="text">{releaseDate.substring(0, 4)}</span>
+        <div className="flex items-center">
+          <Calendar className="mr-1" size="1em" aria-hidden="true" />
+          <span className="mt-1 text-xs">{releaseDate.substring(0, 4)}</span>
         </div>
       </div>
-    </PosterItemWrapper>
+    </div>
   );
 };
 

@@ -100,9 +100,8 @@ const Header = (props: Props) => {
             </div>
             {trailerKey && (
               <>
-                <Button types="outlined" onClick={() => setModalOpen(true)}>
-                  {/* `icon` is the class Button's old styles size it with, until #127. */}
-                  <CirclePlay className="icon" size="1em" aria-hidden="true" />
+                <Button variant="outlined" onClick={() => setModalOpen(true)}>
+                  <CirclePlay size="1em" aria-hidden="true" />
                   <span>Play trailer</span>
                 </Button>
                 <Modal

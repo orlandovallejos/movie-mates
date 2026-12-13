@@ -48,6 +48,11 @@ export const colorRoles = [
   'overlay', // the scrim behind dialogs and behind text on images (A11Y-3)
   'overlay-foreground', // text on that scrim, light in both themes
   'poster-fallback', // the tint when a poster's colors can't be read
+  // The desktop window's own buttons. They copy macOS's colors, the same in both themes, because people
+  // know them from every other window (the platform's look, not ours).
+  'window-close',
+  'window-minimize',
+  'window-maximize',
 ] as const;
 
 /** The name of a color role, such as `'muted-foreground'`. */
@@ -96,6 +101,9 @@ const dark = {
   overlay: 'black-60',
   'overlay-foreground': 'white',
   'poster-fallback': 'gray-600',
+  'window-close': 'red-400',
+  'window-minimize': 'amber-400',
+  'window-maximize': 'green-400',
 } as const satisfies Theme;
 
 /** Light: designed from the start, so every screen works in both (decision 9, THEME-1). */
@@ -135,6 +143,9 @@ const light = {
   overlay: 'black-60',
   'overlay-foreground': 'white',
   'poster-fallback': 'gray-500',
+  'window-close': 'red-400',
+  'window-minimize': 'amber-400',
+  'window-maximize': 'green-400',
 } as const satisfies Theme;
 
 /** Both themes, by the name the `data-theme` attribute uses. */

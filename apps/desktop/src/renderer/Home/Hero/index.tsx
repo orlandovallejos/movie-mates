@@ -33,10 +33,10 @@ const Hero = (props: Props) => {
         </div> */}
         <span className="title">{movie.title}</span>
         <div className="btn-wrapper">
-          <Button types="primary" className="btn-trailer">
+          <Button variant="primary" className="btn-trailer">
             Trailer
           </Button>
-          <Button types="secondary">Watchlist</Button>
+          <Button variant="secondary">Watchlist</Button>
         </div>
       </div>
     </HeroWrapper>
