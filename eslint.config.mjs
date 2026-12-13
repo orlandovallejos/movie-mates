@@ -1,7 +1,13 @@
 // ESLint flat config for the whole repo. The shared presets live in packages/config; this file only
 // says which presets apply to which files, and what is specific to this repo.
 import path from 'node:path';
-import { base, prettier, tests } from '@movie-mates/config/eslint/base';
+import {
+  base,
+  prettier,
+  SCRIPT_FILES,
+  scriptsOnly,
+  tests,
+} from '@movie-mates/config/eslint/base';
 import reactConfig from '@movie-mates/config/eslint/react';
 import tailwind from '@movie-mates/config/eslint/tailwind';
 
@@ -17,10 +23,11 @@ export default [
     ],
   },
 
-  ...base,
-  ...reactConfig,
+  // The JavaScript and TypeScript presets, kept off the CSS files that tailwind() lints below.
+  ...scriptsOnly([...base, ...reactConfig]),
 
   {
+    files: SCRIPT_FILES,
     settings: {
       'import/resolver': {
         // Absolute, so it works whether ESLint runs from the root (lint-staged) or from the app.
@@ -34,7 +41,8 @@ export default [
 
   ...tests(['**/*.test.{ts,tsx}', 'apps/desktop/src/setupTests.ts']),
 
-  // Only the design tokens' classes in the renderer (#130, ADR 5).
+  // Only the design tokens' classes in the renderer (#130, ADR 5), and no hex, rgb() or px value in its
+  // inline styles and CSS files (#240).
   ...tailwind({
     files: ['apps/desktop/src/renderer/**/*.{ts,tsx}'],
     entryPoint: path.join(
@@ -49,6 +57,8 @@ export default [
       '--poster-tint',
       '--poster-tint-dark',
     ],
+    // The tokens' own theme.css is where the values are written, so it isn't listed.
+    cssFiles: ['apps/desktop/src/**/*.css'],
   }),
 
   // Scripts outside the workspaces, the tokens' generator, and Claude's tools (claude-tools/README.md)
@@ -79,6 +89,7 @@ export default [
     },
   },
 
-  // Must stay last: turns off the rules that Prettier handles and runs Prettier as a rule.
-  prettier,
+  // Must stay last: turns off the rules that Prettier handles and runs Prettier as a rule. Scripts only:
+  // lint-staged runs Prettier on CSS itself.
+  ...scriptsOnly([prettier]),
 ];

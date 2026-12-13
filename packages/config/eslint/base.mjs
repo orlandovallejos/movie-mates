@@ -9,6 +9,27 @@ import importPlugin from 'eslint-plugin-import';
 import promise from 'eslint-plugin-promise';
 import jest from 'eslint-plugin-jest';
 
+/**
+ * The syntax the base preset rejects. Exported because ESLint replaces a rule's options when a later
+ * config sets the same rule: a preset that adds its own `no-restricted-syntax` entries (./tailwind.mjs)
+ * spreads these first, so they keep applying.
+ */
+export const restrictedSyntax = [
+  {
+    selector: 'ForInStatement',
+    message:
+      'for..in iterates the whole prototype chain. Use Object.keys/values/entries.',
+  },
+  {
+    selector: 'LabeledStatement',
+    message: 'Labels are a form of GOTO and make code hard to follow.',
+  },
+  {
+    selector: 'WithStatement',
+    message: '`with` is disallowed in strict mode.',
+  },
+];
+
 export const base = [
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -83,22 +104,7 @@ export const base = [
         { name: 'isFinite', message: 'Use Number.isFinite instead.' },
         { name: 'isNaN', message: 'Use Number.isNaN instead.' },
       ],
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'ForInStatement',
-          message:
-            'for..in iterates the whole prototype chain. Use Object.keys/values/entries.',
-        },
-        {
-          selector: 'LabeledStatement',
-          message: 'Labels are a form of GOTO and make code hard to follow.',
-        },
-        {
-          selector: 'WithStatement',
-          message: '`with` is disallowed in strict mode.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...restrictedSyntax],
       'no-return-assign': ['error', 'always'],
       'no-script-url': 'error',
       'no-self-compare': 'error',
@@ -198,6 +204,25 @@ export const base = [
     },
   },
 ];
+
+/** The files the JavaScript and TypeScript presets apply to. */
+export const SCRIPT_FILES = ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'];
+
+/**
+ * Limits configs to JavaScript and TypeScript files. A config without `files` applies to every file
+ * ESLint lints, and ESLint lints CSS files too since #240, where JavaScript rules crash. A config that
+ * already names its files keeps them.
+ *
+ * @param {import('eslint').Linter.Config[]} configs - Flat config objects, such as `base`.
+ * @returns {import('eslint').Linter.Config[]} The same configs, each with `files` set.
+ * @example
+ * scriptsOnly([{ rules: { eqeqeq: 'error' } }, { files: ['**\/*.test.ts'], rules: {} }]);
+ * // [{ files: ['**\/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'], rules: { eqeqeq: 'error' } }, { files: ['**\/*.test.ts'], rules: {} }]
+ */
+export const scriptsOnly = (configs) =>
+  configs.map((config) =>
+    config.files ? config : { ...config, files: SCRIPT_FILES }
+  );
 
 /**
  * Jest rules and globals for test files.
