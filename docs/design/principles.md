@@ -49,7 +49,7 @@ and failed states are part of the design, not an afterthought.
 
 Everything you can click, you can reach with Tab, see focused, and hear named.
 
-- **Do:** a visible focus ring from the `color.focus` token on every control; a label on every icon-only
+- **Do:** a visible focus ring from the `ring` token on every control; a label on every icon-only
   button ("Go back", "Like Dune"); `aria-pressed` on the heart.
 - **Don't:** `outline: none` without a replacement. The [audit](audit.md#accessibility-gaps) found it on every
   button.
@@ -59,7 +59,7 @@ Everything you can click, you can reach with Tab, see focused, and hear named.
 Every color, space, size, radius, shadow and duration comes from a design token, so changing a token changes
 every client (the M12 proof).
 
-- **Do:** `bg-surface p-4 text-muted rounded-md`.
+- **Do:** `bg-card p-4 text-muted-foreground rounded-md`.
 - **Don't:** `#747474`, `padding: 26px`, or Tailwind's arbitrary values (`bg-[#123456]`). The one exception is a
   color computed at runtime from a poster, passed as a CSS variable with a comment
   ([ADR 5](../adr/0005-styling-and-design-tokens.md)).

@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-11-09
 - **Amended:** 2026-11-10, components start from shadcn/ui and react-native-reusables, on Radix primitives (#144).
+- **Amended:** 2026-12-12, the tokens use shadcn's role names, and the font will be self-hosted (#124).
 
 ## Context
 
@@ -27,7 +28,7 @@ Facts about the options, checked on 2026-11-09:
 
 - **Tailwind CSS 4.3** (MIT, released this week) generates a static CSS file at build time from the classes it
   finds in the source. Version 4 is configured in CSS: an `@theme` block defines the tokens, and each one
-  becomes both a utility class (`bg-surface`) and a CSS variable (`--color-surface`). It plugs into webpack
+  becomes both a utility class (`bg-card`) and a CSS variable (`--color-card`). It plugs into webpack
   through `postcss-loader` and `@tailwindcss/postcss`.
 - **Tailwind on React Native** needs a library that turns classes into React Native styles:
   - **NativeWind** (MIT, 8.1k GitHub stars, 2.7 million npm downloads a week). The stable 4.2 line needs
@@ -69,7 +70,7 @@ spike (the token theme, a few components, Expo's current SDK), because both are 
 away. Either way the classes and the theme file are the same, so the choice doesn't touch the tokens or the
 desktop and web code.
 
-Components use token classes only (`bg-surface`, `text-muted`, `p-4`). Arbitrary values such as
+Components use token classes only (`bg-card`, `text-muted-foreground`, `p-4`). Arbitrary values such as
 `bg-[#123456]` are not allowed; the lint rule in #130 enforces it. Values computed at runtime (the poster
 tints from `node-vibrant`) are passed as CSS variables in a `style` attribute, with a comment, and the
 classes read them (`bg-(--poster-tint)`).
@@ -85,7 +86,7 @@ with `class-variance-authority`, as the shadcn components we copy already do.
 | styled-components                                                      | **Removed**            | In maintenance mode, v5 is unmaintained, and it injects styles at runtime. Tailwind replaces all of it.                                                                                                                                                                         |
 | `@mui/joy`, `@emotion/react`, `@emotion/styled`                        | **Removed**            | Joy is an on-hold beta used for two components, and it brings a second CSS-in-JS runtime with its own theme. The rating circle becomes a small SVG component; the modal becomes shadcn's Dialog (see [Components](#components-start-from-shadcnui-and-react-native-reusables)). |
 | `sass`, `sass-loader`, `@teamsupercell/typings-for-css-modules-loader` | **Removed**            | Nothing uses them. The webpack rules go too.                                                                                                                                                                                                                                    |
-| `polished`                                                             | **Removed**            | CSS does the same now: `color-mix(in srgb, var(--poster-tint) 50%, transparent)` replaces `transparentize`, and Tailwind's opacity modifiers (`bg-surface/80`) cover the static cases.                                                                                          |
+| `polished`                                                             | **Removed**            | CSS does the same now: `color-mix(in srgb, var(--poster-tint) 50%, transparent)` replaces `transparentize`, and Tailwind's opacity modifiers (`bg-card/80`) cover the static cases.                                                                                             |
 | `themes/default.ts`, `types/styled.d.ts`, `App.global.css`             | **Removed**            | Replaced by the tokens and Tailwind's base layer.                                                                                                                                                                                                                               |
 | `ionicons`                                                             | **Replaced by Lucide** | See [Icons](#icons-lucide). Fixes #140 along the way.                                                                                                                                                                                                                           |
 | `node-vibrant`                                                         | Kept                   | Not a styling library: it reads the colors from posters.                                                                                                                                                                                                                        |
@@ -203,11 +204,12 @@ same TypeScript tokens on mobile. Only the component styles would change, not th
   match.
 - Copied components are ours to maintain: upstream fixes don't arrive on their own. Note the shadcn or
   reusables version in a comment at the top of each copied file, so it's clear what to compare against.
-- shadcn's components use its own role names (`bg-background`, `text-muted-foreground`, `bg-primary`). The
-  tokens in #124 either use the same role names or the copied components are renamed once when they're copied;
-  #124 decides, and the lint rule (#130) catches leftovers.
+- shadcn's components use its own role names (`bg-background`, `text-muted-foreground`, `bg-primary`). #124
+  adopts them, so copied components work without renaming; the tokens add our own roles (`liked`, the rating
+  colors) next to them.
 - Follow-ups: the font is loaded from Google Fonts at startup; self-hosting it (for example with Fontsource)
-  would remove a network call and two CSP entries. Decide it with the type tokens in #124.
+  would remove a network call and two CSP entries. #124 decided to do it, with Fontsource, in #129, which
+  already changes the CSP.
 
 ## Alternatives considered
 

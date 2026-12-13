@@ -36,13 +36,31 @@ export default [
 
   ...tests(['**/*.test.{ts,tsx}', 'apps/desktop/src/setupTests.ts']),
 
-  // Scripts outside the workspaces, and Claude's tools (claude-tools/README.md), run in Node or in
-  // headless Chromium, so the browser support list doesn't apply, and they report progress on the console.
+  // Scripts outside the workspaces, the tokens' generator, and Claude's tools (claude-tools/README.md)
+  // run in Node or in headless Chromium, so the browser support list doesn't apply, and they report
+  // progress on the console.
   {
-    files: ['scripts/**/*.{js,mjs}', 'claude-tools/**/*.{js,mjs}'],
+    files: [
+      'scripts/**/*.{js,mjs}',
+      'packages/tokens/scripts/**/*.ts',
+      'claude-tools/**/*.{js,mjs}',
+    ],
     rules: {
       'compat/compat': 'off',
       'no-console': 'off',
+    },
+  },
+
+  // The tokens run in Node as they are, by stripping the types (packages/tokens/README.md), and Node
+  // only finds a file by its full name. So relative imports there must say `.ts`: the opposite of the
+  // rest of the repo, where webpack and ts-jest add the extension.
+  {
+    files: ['packages/tokens/**/*.ts'],
+    rules: {
+      'import/extensions': ['error', 'always', { ignorePackages: true }],
+      // Node strips `import type` but keeps a plain import, and a type has no value to import: a type
+      // imported without `type` passes the type check and then crashes in Node.
+      '@typescript-eslint/consistent-type-imports': 'error',
     },
   },
 
