@@ -13,8 +13,9 @@ import { cn } from '../../lib/utils';
  * The button's looks, one per variant. #131 swaps the inside for shadcn's Button, keeping this
  * `variant` prop, so the places that use it don't change.
  *
- * Preflight (#239) already takes away the browser's border, background and padding. The focus ring is the one every control uses (ADR 5, A11Y-4). Sizes are on the 4 px
- * grid: `py-3` and `text-base`'s 24 px line make a 48 px button (it was 46 px).
+ * Preflight (#239) already takes away the browser's border, background and padding. The focus ring
+ * is the one every control uses (ADR 5, A11Y-4). Sizes are on the 4 px grid: `py-3` and
+ * `text-base`'s 24 px line make a 48 px button (it was 46 px).
  */
 const buttonVariants = cva(
   'cursor-pointer rounded-sm font-regular outline-offset-2 transition-opacity duration-normal focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-50',
