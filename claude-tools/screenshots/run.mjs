@@ -2,12 +2,12 @@
 //
 // Takes the screenshots that each styling PR compares with the audit's "before" ones (ADR 5's migration
 // path, docs/design/audit.md#screenshots-before): Home, its first row of posters, the first title's
-// MovieView, and the back button with keyboard focus. It runs a built desktop app in Electron, in a
+// MovieView, the back button with keyboard focus, and that title's trailer when it has one. It runs a built desktop app in Electron, in a
 // 1280 × 800 window like the audit, and writes the page's console warnings and errors to console.txt.
 //
 //   npm run build                                          build the app first
 //   node claude-tools/screenshots/run.mjs --out <folder>   write home.jpg, posters.jpg, movieview.jpg,
-//                                                          focus.png and console.txt there
+//                                                          focus.png, trailer.jpg and console.txt there
 //   node claude-tools/screenshots/run.mjs --out <folder> --main <path to main.js>
 //                                                          run another build, such as main's, to compare
 //
@@ -197,7 +197,7 @@ async function capture(page, target, options = {}) {
  * @returns {Promise<string[]>} The files it wrote.
  * @example
  * await takeScreenshots({ out: '/tmp/shots', main: '/…/main.js' });
- * // → ['/tmp/shots/home.jpg', '/tmp/shots/posters.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/console.txt']
+ * // → ['/tmp/shots/home.jpg', '/tmp/shots/posters.jpg', '/tmp/shots/movieview.jpg', '/tmp/shots/focus.png', '/tmp/shots/trailer.jpg', '/tmp/shots/console.txt']
  */
 export async function takeScreenshots({ out, main }) {
   if (!fs.existsSync(main)) {
@@ -270,6 +270,21 @@ export async function takeScreenshots({ out, main }) {
       console.log(
         'No "Go back" button to focus in this build; skipped focus.png'
       );
+    }
+
+    // The trailer, open over MovieView, when the title has one (Joy's modal before #128, the Dialog
+    // after). The player loads its own page inside the frame, so give it a moment.
+    const playTrailer = page.getByText('Play trailer', { exact: true });
+    if (await playTrailer.count()) {
+      await playTrailer.click();
+      await page.waitForSelector('iframe[title="YouTube video player"]', {
+        timeout: 10000,
+      });
+      await page.waitForTimeout(2000);
+      written.push(await capture(page, path.join(out, 'trailer.jpg')));
+      await page.keyboard.press('Escape');
+    } else {
+      console.log('No "Play trailer" on this title; skipped trailer.jpg');
     }
 
     // Every message since the page opened, the first render included.

@@ -137,7 +137,8 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 
 - It writes `home.jpg`, `posters.jpg` (Home scrolled to its first row of posters, with their titles,
   ratings and years), `movieview.jpg` (the first title on Home), `focus.png` (the back button reached
-  with Tab, so its focus ring shows) and `console.txt` (the page's console warnings and errors).
+  with Tab, so its focus ring shows), `trailer.jpg` (that title's trailer, open; skipped when it has
+  none) and `console.txt` (the page's console warnings and errors).
 - Before `home.jpg` and `posters.jpg` it moves the mouse to the window's top edge, so a poster under the
   real pointer doesn't glow. Later shots have the mouse where it clicked the first poster. Don't move the
   real mouse over the window during a run: the app would see it.

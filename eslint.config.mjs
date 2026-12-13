@@ -47,29 +47,10 @@ export default [
     // CSS variables that components set at runtime, which classes may read with `bg-(--name)`. Each one
     // says who sets it.
     runtimeVariables: [
-      // PosterItem: the poster's vibrant and dark vibrant colors (node-vibrant), for the hover glow
+      // PosterItem and MovieView's header: the poster's vibrant color (node-vibrant); PosterItem also
+      // uses its dark vibrant color, for the hover glow
       '--poster-tint',
       '--poster-tint-dark',
-    ],
-    // Class names that the old styled-components rules target (`.title`, `.item`…). They aren't
-    // Tailwind's, so the rule would reject them. Each group goes when its screen moves, so this list
-    // shows what's left of the migration, and #129 deletes it once it's empty.
-    legacyClasses: [
-      // #128: MovieView
-      'title',
-      'item',
-      'left-content',
-      'right-content',
-      'additional-info',
-      'poster',
-      'description-wrapper',
-      'tagline',
-      'extra-info',
-      'release-date',
-      'icons-section',
-      'vote-wrapper',
-      'subtitle',
-      'overview',
     ],
   }),
 

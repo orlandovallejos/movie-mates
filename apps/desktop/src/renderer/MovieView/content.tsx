@@ -8,47 +8,64 @@ import _get from 'lodash/get';
 /*------------------------------------------------*/
 // Types
 import { MovieViewItem, dateHelper, mathHelper } from '@movie-mates/core';
-// Style
-import ContentWrapper from './content.style';
 
 type Props = {
   movie: MovieViewItem;
 };
+
+/**
+ * One fact in the info card: its name over its value.
+ *
+ * @param props - The fact's `name` and its `value`.
+ * @returns A `<dt>` and a `<dd>`, for inside a `<dl>`.
+ * @example
+ * <Fact name="Status" value="Released" />
+ */
+const Fact = ({ name, value }: { name: string; value: React.ReactNode }) => (
+  <div className="mb-3 last:mb-0">
+    <dt className="font-semibold">{name}</dt>
+    <dd className="m-0">{value}</dd>
+  </div>
+);
+
+/**
+ * Below a title's header: the info card with its status, original language, budget and revenue, in a
+ * column on the right.
+ *
+ * @param props - The `movie` (or show).
+ * @returns The info card as a description list (`<dl>`).
+ * @example
+ * <Content movie={movie} />
+ */
 const Content = (props: Props) => {
   const { movie } = props;
 
   return (
-    <ContentWrapper>
-      <div className="left-content">{movie.title}</div>
-      <div className="right-content">
-        <div className="additional-info">
-          <div className="item">
-            <span className="title">Status</span>
-            <span>{_get(movie, 'status')}</span>
-          </div>
-          <div className="item">
-            <span className="title">Original language</span>
-            <span>
-              {dateHelper.getLanguageFromLocale(
-                _get(movie, 'original_language')
-              )}
-            </span>
-          </div>
-          <div className="item">
-            <span className="title">Budget</span>
-            <span>
-              {mathHelper.convertBigNumberToReadable(_get(movie, 'budget', 0))}
-            </span>
-          </div>
-          <div className="item">
-            <span className="title">Revenue</span>
-            <span>
-              {mathHelper.convertBigNumberToReadable(_get(movie, 'revenue', 0))}
-            </span>
-          </div>
-        </div>
+    <div className="flex justify-end bg-background">
+      <div className="w-55 px-3 py-6 text-sm text-foreground">
+        <dl className="m-0 rounded-sm bg-card p-3">
+          <Fact name="Status" value={_get(movie, 'status')} />
+          <Fact
+            name="Original language"
+            value={dateHelper.getLanguageFromLocale(
+              _get(movie, 'original_language')
+            )}
+          />
+          <Fact
+            name="Budget"
+            value={mathHelper.convertBigNumberToReadable(
+              _get(movie, 'budget', 0)
+            )}
+          />
+          <Fact
+            name="Revenue"
+            value={mathHelper.convertBigNumberToReadable(
+              _get(movie, 'revenue', 0)
+            )}
+          />
+        </dl>
       </div>
-    </ContentWrapper>
+    </div>
   );
 };
 
