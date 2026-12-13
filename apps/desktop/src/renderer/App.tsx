@@ -9,7 +9,8 @@ import { imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 // Components
 import Layout from './Layout';
-// Styles
+// Styles. Tailwind sits in cascade layers, so these older unlayered styles win wherever both apply (#129)
+import './tailwind.global.css';
 import './App.global.css';
 // Api
 import moviesApi from '../api/Movies';

@@ -12,6 +12,7 @@
     "release/build",
     "release/app/dist",
     ".erb/dll",
-    "eslint.config.mjs"
+    "eslint.config.mjs",
+    "postcss.config.mjs"
   ]
 }

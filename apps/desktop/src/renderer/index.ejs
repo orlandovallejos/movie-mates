@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <!--
       Content Security Policy. Each allowance and why it exists:
       - default-src 'self': anything not listed below can only come from the app itself.
       - script-src 'self': only the bundled script runs (no CDN scripts, no inline scripts, no eval).
-      - style-src 'self' 'unsafe-inline' https://fonts.googleapis.com: styled-components and the
-        icon web component inject <style> tags at runtime (hence 'unsafe-inline'); the font CSS
-        comes from Google Fonts.
+      - style-src 'self' 'unsafe-inline' https://fonts.googleapis.com: styled-components injects
+        <style> tags at runtime, and so does style-loader in development (hence 'unsafe-inline');
+        the font CSS comes from Google Fonts.
       - font-src https://fonts.gstatic.com: the font files themselves.
       - img-src 'self' data: https://image.tmdb.org: TMDB artwork; data: for inline SVG.
       - frame-src https://www.youtube-nocookie.com: the trailer player.

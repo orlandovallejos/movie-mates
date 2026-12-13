@@ -23,7 +23,7 @@ describe('<GoBackButton />', () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole('button', { name: 'Go back' }));
 
     expect(screen.getByText('home screen')).toBeVisible();
   });
