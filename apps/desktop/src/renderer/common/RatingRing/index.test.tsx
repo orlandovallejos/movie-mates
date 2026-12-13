@@ -34,11 +34,13 @@ describe('ratingLevel', () => {
 });
 
 describe('<RatingRing />', () => {
-  it('should show the rating with one decimal, read as "out of 10"', () => {
+  it('should show the rating with one decimal, read as "Rated 7.8 out of 10"', () => {
     render(<RatingRing value={7.84} />);
 
-    expect(screen.getByText('7.8')).toBeVisible();
-    expect(screen.getByText(/7\.8/)).toHaveTextContent('7.8 out of 10');
+    expect(screen.getByText(/7\.8/)).toHaveTextContent('Rated 7.8 out of 10');
+    // Only the number shows: the words around it are for screen readers.
+    expect(screen.getByText('Rated')).toHaveClass('sr-only');
+    expect(screen.getByText('out of 10')).toHaveClass('sr-only');
   });
 
   it.each([
@@ -65,6 +67,13 @@ describe('<RatingRing />', () => {
     const { container } = render(<RatingRing value={12} />);
 
     expect(Number(getArc(container).getAttribute('stroke-dashoffset'))).toBe(0);
-    expect(screen.getByText(/^10/)).toHaveTextContent('10 out of 10');
+    expect(screen.getByText(/^10$/)).toHaveTextContent('Rated 10 out of 10');
+  });
+
+  it('should draw no arc for a 0 rating', () => {
+    const { container } = render(<RatingRing value={0} />);
+
+    expect(getArc(container)).toBeNull();
+    expect(screen.getByText(/^0$/)).toHaveTextContent('Rated 0 out of 10');
   });
 });

@@ -49,7 +49,7 @@ type Props = {
 
 /**
  * A title's vote average as a number inside a ring that fills up to it. The color says how good it is, but
- * isn't the only cue: the number always shows, and screen readers hear "7.8 out of 10".
+ * isn't the only cue: the number always shows, and screen readers hear "Rated 7.8 out of 10".
  *
  * @param props - The `value`, a vote average from 0 to 10, and a `className` that wins over its own.
  * @returns The ring with the number in its middle.
@@ -83,20 +83,24 @@ const RatingRing = ({ value, className }: Props) => {
           strokeWidth={STROKE_WIDTH}
           className="stroke-muted"
         />
-        {/* The arc: a dashed circle whose one dash is as long as the rating. */}
-        <circle
-          data-slot="rating-ring-arc"
-          cx={SIZE / 2}
-          cy={SIZE / 2}
-          r={RADIUS}
-          strokeWidth={STROKE_WIDTH}
-          strokeLinecap="round"
-          strokeDasharray={CIRCUMFERENCE}
-          strokeDashoffset={CIRCUMFERENCE * (1 - clamped / 10)}
-          className={LEVEL_STROKE[level]}
-        />
+        {/* The arc: a dashed circle whose one dash is as long as the rating. With round ends, a 0 would
+            still show as a dot, so there's no arc then. */}
+        {clamped > 0 && (
+          <circle
+            data-slot="rating-ring-arc"
+            cx={SIZE / 2}
+            cy={SIZE / 2}
+            r={RADIUS}
+            strokeWidth={STROKE_WIDTH}
+            strokeLinecap="round"
+            strokeDasharray={CIRCUMFERENCE}
+            strokeDashoffset={CIRCUMFERENCE * (1 - clamped / 10)}
+            className={LEVEL_STROKE[level]}
+          />
+        )}
       </svg>
       <span className="relative text-sm font-semibold text-foreground">
+        <span className="sr-only">Rated </span>
         {mathHelper.getNumerWithNDecimals(clamped, 1)}
         <span className="sr-only"> out of 10</span>
       </span>

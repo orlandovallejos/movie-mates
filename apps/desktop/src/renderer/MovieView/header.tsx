@@ -117,11 +117,11 @@ const Header = (props: Props) => {
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl">
                   <DialogHeader>
-                    <DialogTitle>{movie.title}: trailer</DialogTitle>
+                    <DialogTitle>Trailer for {movie.title}</DialogTitle>
                   </DialogHeader>
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${trailerKey}`}
-                    title="YouTube video player"
+                    title={`Trailer for ${movie.title}, on YouTube`}
                     // The features the player may use. `autoplay=true` and `web-share` were in the old list, but the
                     // first isn't valid syntax and Electron's Chromium doesn't know the second: both logged warnings.
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

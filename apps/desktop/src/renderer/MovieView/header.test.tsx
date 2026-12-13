@@ -30,6 +30,19 @@ const movie = baseMovie as never;
 const setupUser = () =>
   userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
+/**
+ * Reads the tint the header set, the `--poster-tint` CSS variable on its tinted layer.
+ *
+ * @param container - The element `render` returned.
+ * @returns The variable's value, such as `#123456`.
+ * @example
+ * getTint(render(<Header movie={movie} />).container); // 'var(--color-poster-fallback)' at first
+ */
+const getTint = (container: HTMLElement) =>
+  (
+    container.querySelector('[style*="--poster-tint"]') as HTMLElement
+  ).style.getPropertyValue('--poster-tint');
+
 const mockPalette = (getPalette: jest.Mock) => {
   jest.mocked(Vibrant).mockImplementation((() => ({ getPalette })) as never);
 };
@@ -74,9 +87,10 @@ describe('<Header />', () => {
 
     await user.click(screen.getByRole('button', { name: 'Play trailer' }));
 
-    const dialog = screen.getByRole('dialog', { name: 'A movie: trailer' });
-    expect(dialog).toContainElement(screen.getByTitle('YouTube video player'));
-    expect(screen.getByTitle('YouTube video player')).toHaveAttribute(
+    const dialog = screen.getByRole('dialog', { name: 'Trailer for A movie' });
+    const player = screen.getByTitle('Trailer for A movie, on YouTube');
+    expect(dialog).toContainElement(player);
+    expect(player).toHaveAttribute(
       'src',
       'https://www.youtube-nocookie.com/embed/abc123'
     );
@@ -108,13 +122,19 @@ describe('<Header />', () => {
     ).toHaveAttribute('data-level', level);
   });
 
-  it('should fall back to the default color when the palette fails', async () => {
+  it("should tint the header with the poster's vibrant color", async () => {
+    const { container } = render(<Header movie={movie} />);
+
+    await waitFor(() => expect(getTint(container)).toBe('#123456'));
+  });
+
+  it('should fall back to the theme color when the palette fails', async () => {
     const getPalette = jest.fn().mockRejectedValue(new Error('CORS'));
     mockPalette(getPalette);
 
-    render(<Header movie={movie} />);
+    const { container } = render(<Header movie={movie} />);
 
     await waitFor(() => expect(getPalette).toHaveBeenCalled());
-    expect(screen.getByText('A movie', { selector: 'h1' })).toBeInTheDocument();
+    expect(getTint(container)).toBe('var(--color-poster-fallback)');
   });
 });
