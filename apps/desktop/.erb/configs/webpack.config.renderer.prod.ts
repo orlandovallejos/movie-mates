@@ -65,20 +65,6 @@ export default merge(baseConfig, {
           'postcss-loader',
         ],
       },
-      {
-        // SCSS (none exists; the rule goes with Sass in #129)
-        test: /\.s[ac]ss$/,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader,
-            options: {
-              publicPath: './',
-            },
-          },
-          'css-loader',
-          'sass-loader',
-        ],
-      },
       // WOFF Font
       {
         test: /\.woff(\?v=\d+\.\d+\.\d+)?$/,

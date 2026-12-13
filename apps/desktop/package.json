@@ -96,7 +96,7 @@
     },
     "moduleNameMapper": {
       "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/.erb/mocks/fileMock.js",
-      "\\.(css|less|sass|scss)$": "identity-obj-proxy"
+      "\\.css$": "identity-obj-proxy"
     },
     "moduleFileExtensions": [
       "js",
@@ -124,7 +124,6 @@
       "**/src/api/**/*.{ts,tsx}",
       "**/src/helpers/**/*.{ts,tsx}",
       "**/src/renderer/**/*.{ts,tsx}",
-      "!**/src/renderer/**/*style.{ts,tsx}",
       "!**/node_modules/**",
       "!**/release/**",
       "!**/.claude/**"
@@ -150,7 +149,6 @@
     "@movie-mates/tokens": "*",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@tailwindcss/postcss": "^4.3.5",
-    "@teamsupercell/typings-for-css-modules-loader": "^2.5.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -160,7 +158,6 @@
     "@types/node": "^24.19.4",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
-    "@types/styled-components": "^5",
     "@types/terser-webpack-plugin": "^5.0.4",
     "browserslist-config-erb": "^0.0.3",
     "concurrently": "^10.1.0",
@@ -184,8 +181,6 @@
     "react-refresh": "^0.19.0",
     "react-refresh-typescript": "^2.0.12",
     "rimraf": "^6.1.4",
-    "sass": "^1.109.0",
-    "sass-loader": "^17.1.1",
     "style-loader": "^4.0.0",
     "tailwindcss": "^4.3.5",
     "terser-webpack-plugin": "^5.6.1",
@@ -201,9 +196,6 @@
     "webpack-merge": "^6.0.1"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/joy": "^5.0.0-beta.52",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -214,13 +206,11 @@
     "lodash": "^4.18.1",
     "lucide-react": "^1.91.0",
     "node-vibrant": "^4.0.4",
-    "polished": "^4.3.1",
     "radix-ui": "^1.8.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.6",
     "regenerator-runtime": "^0.14.1",
-    "styled-components": "^5.3.3",
     "tailwind-merge": "^3.7.3"
   },
   "author": {

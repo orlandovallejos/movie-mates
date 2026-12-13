@@ -24,7 +24,7 @@
     "*.json,.prettierrc": [
       "prettier --ignore-path .prettierignore --parser json --write"
     ],
-    "*.{css,scss}": [
+    "*.css": [
       "prettier --ignore-path .prettierignore --single-quote --write"
     ],
     "*.{html,md,yml}": [
@@ -67,7 +67,6 @@
   },
   "prettier": "@movie-mates/config/prettier",
   "overrides": {
-    "styled-components": "^5.3.3",
     "@types/react": "^18.3.31",
     "loader-utils": "^1.4.2",
     "minimist": "^1.2.8",

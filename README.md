@@ -35,8 +35,9 @@
 
 - [Electron](https://www.electronjs.org/) 45 with [React](https://react.dev/) 18 and
   [TypeScript](https://www.typescriptlang.org/) 5.9
-- [React Router](https://reactrouter.com/), [styled-components](https://styled-components.com/) and
-  [MUI Joy](https://mui.com/joy-ui/getting-started/)
+- [React Router](https://reactrouter.com/)
+- [Tailwind CSS](https://tailwindcss.com/) 4 with the design tokens in `packages/tokens`, and components copied
+  from [shadcn/ui](https://ui.shadcn.com/) on [Radix](https://www.radix-ui.com/) ([ADR 5](docs/adr/0005-styling-and-design-tokens.md))
 - [axios](https://axios-http.com/) for [The Movie Database (TMDB)](https://www.themoviedb.org/) API calls, made
   from the main process
 - [Webpack](https://webpack.js.org/) and [electron-builder](https://www.electron.build/), from the
