@@ -28,13 +28,14 @@ const GoBackButton = () => {
 
   return (
     // Preflight is off until #129, so the browser's button padding, border, background and text color
-    // are reset here (the browser's black text is why the arrow was black, #140). The icon is sized by
+    // are reset here (the browser's black text is why the arrow was black, #140). It sits on the
+    // backdrop image, so its color is the one for content over images, light in both themes. The icon is sized by
     // font size, and text-2xl is the closest step to the old 40 px.
     <button
       type="button"
       aria-label="Go back"
       onClick={handleClick}
-      className="absolute top-8 left-6 z-1 flex cursor-pointer rounded-full border-0 bg-transparent p-0 text-2xl text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+      className="absolute top-8 left-6 z-1 flex cursor-pointer rounded-full border-0 bg-transparent p-0 text-2xl text-overlay-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
     >
       <CircleArrowLeft size="1em" aria-hidden="true" />
     </button>
