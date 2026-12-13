@@ -160,5 +160,6 @@ Line heights come with each size.
 
 **Motion:** **0.5 s → `normal` (200 ms)**, with an easing (none was set).
 
-**Font:** League Spartan, still from Google Fonts until #129 self-hosts it with Fontsource (that changes the
-CSP, which #129 already does).
+**Font:** League Spartan, the successor of the "Spartan" the app loaded from Google Fonts. The desktop app
+ships it with Fontsource since #238, as a variable font named `'League Spartan Variable'`, so that name
+comes first.

@@ -1,8 +1,8 @@
 body {
   margin: 0;
-  font-family: 'Spartan', sans-serif;
+  font-family: var(--font-sans);
 }
 
 button {
-  font-family: 'Spartan', sans-serif;
+  font-family: var(--font-sans);
 }
