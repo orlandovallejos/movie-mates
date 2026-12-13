@@ -141,6 +141,13 @@ describe('inline styles', () => {
     "{ width: 'calc(100% - 0.5px)' }",
     '{ left: 12 }',
     "{ '--other': value }",
+    '{ marginTop: -8 }',
+    '{ top: open ? 8 : 0 }',
+    '{ top: open && 8 }',
+    '{ marginTop: open ? -8 : 0 }',
+    '{ zIndex: 10 }',
+    "{ color: 'hsl(0 0% 100%)' }",
+    "{ color: 'oklch(0.2 0 0)' }",
   ]) {
     it(`rejects style={${style}}`, async () => {
       assert.deepEqual(await problems(`<div style={${style}} />`), [
@@ -153,6 +160,15 @@ describe('inline styles', () => {
     assert.deepEqual(
       await problems(
         "<div style={{ backgroundImage: `url(${src})`, '--poster-tint': tint, opacity: level, margin: 0 }} />"
+      ),
+      []
+    );
+  });
+
+  it('allows an SVG reference and a number inside a call', async () => {
+    assert.deepEqual(
+      await problems(
+        "<div style={{ mask: 'url(#fade-mask)', backgroundImage: `url(${image(path, 500)})`, color: 'color-mix(in srgb, var(--poster-tint) 50%, transparent)' }} />"
       ),
       []
     );
@@ -181,6 +197,8 @@ describe('CSS files', () => {
     'color: #fff',
     'color: rgb(0 0 0 / 50%)',
     'color: rgba(0, 0, 0, 0.5)',
+    'color: hsl(0 0% 100%)',
+    'color: oklch(0.2 0 0)',
     'margin: 13px',
     '--brand: #123456',
     '--gap: 4px',
@@ -199,9 +217,10 @@ describe('CSS files', () => {
         [
           "@import 'tailwindcss/utilities.css' layer(utilities) source(none);",
           "@source './';",
-          '@theme { --color-card: oklch(0.2 0 0); }',
+          '@theme { --color-surface: var(--color-card); }',
           '@utility h-hero { height: 75vh; }',
           '.a { color: var(--color-card); margin: 1rem; border-width: 0; }',
+          '.b { mask: url(#fade-mask); color: color-mix(in srgb, var(--color-card) 50%, transparent); }',
         ].join('\n'),
         'example.css'
       ),

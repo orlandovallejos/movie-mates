@@ -76,22 +76,27 @@ export const restrictedClasses = (runtimeVariables) => {
 };
 
 /*
- * Values a token should give instead, as regular-expression sources: a hex color (`#fff`, `#12345678`),
- * an `rgb()` or `rgba()` color, and a length in pixels (`13px`, `0.5px`).
+ * Values a token should give instead, as regular-expression sources:
+ * - a hex color of 3, 4, 6 or 8 digits (`#fff`, `#12345678`), not followed by a letter, digit or `-`, so
+ *   an SVG reference such as `url(#fade-mask)` isn't taken for one;
+ * - a color function: `rgb()`, `hsl()`, `oklch()` and the rest (`color-mix()` passes: it mixes tokens);
+ * - a length in pixels (`13px`, `0.5px`).
  */
-const HEX_OR_RGB = String.raw`#[0-9a-f]{3,8}\b|\brgba?\(`;
+const COLOR_FUNCTIONS = 'rgba?|hsla?|hwb|lab|lch|oklab|oklch';
+const HEX_OR_COLOR = String.raw`#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})(?![\w-])|\b(?:${COLOR_FUNCTIONS})\(`;
 const PX = String.raw`\dpx\b`;
 
 const COLOR_MESSAGE =
-  'Use a color token (a class such as bg-card, or var(--color-…) in CSS) instead of a hex or rgb() color (ADR 5).';
+  'Use a color token (a class such as bg-card, or var(--color-…) in CSS) instead of a hex color or a color function such as rgb() (ADR 5).';
 const PX_MESSAGE =
   'Use a token (a class such as p-4, or rem in CSS) instead of a px value (ADR 5).';
 
 /**
  * The inline-style values `no-restricted-syntax` rejects in JSX. An inline style is only for values
  * known at runtime (ADR 5), so a hard-coded color or size there should be a token class instead:
- * hex and `rgb()` colors, `px` lengths, and plain numbers, which React turns into px. A style may set
- * a CSS variable only if it's on the allow-list of runtime variables.
+ * hex colors and color functions, `px` lengths, and numbers other than 0 written as a property's value
+ * (directly, negative, or as a branch of `?:`, `&&` or `||`). A style may set a CSS variable only if
+ * it's on the allow-list of runtime variables.
  *
  * @param {string[]} runtimeVariables - CSS variables a component sets at runtime, such as `--poster-tint`.
  * @returns {{ selector: string, message: string }[]} Entries for `no-restricted-syntax`, four selectors.
@@ -107,7 +112,7 @@ export const restrictedStyles = (runtimeVariables) => {
   return [
     {
       // style={{ color: '#fff' }}, style={{ boxShadow: `0 0 4px ${'rgba(0,0,0,.5)'}` }}
-      selector: `${inStyle} :matches(Literal[value=/${HEX_OR_RGB}/i], TemplateElement[value.raw=/${HEX_OR_RGB}/i])`,
+      selector: `${inStyle} :matches(Literal[value=/${HEX_OR_COLOR}/i], TemplateElement[value.raw=/${HEX_OR_COLOR}/i])`,
       message: COLOR_MESSAGE,
     },
     {
@@ -116,10 +121,18 @@ export const restrictedStyles = (runtimeVariables) => {
       message: PX_MESSAGE,
     },
     {
-      // style={{ top: 13 }}: React adds px to a number. 0 is the same in every unit, so it passes.
-      selector: `${inStyle} Property > Literal.value[value>0]`,
+      // style={{ top: 13 }}, { marginTop: -8 }, { top: open ? 8 : 0 }, { zIndex: 10 }. 0 is the same in
+      // every unit, so it passes.
+      selector: [
+        'Property > Literal.value',
+        'Property > UnaryExpression.value > Literal',
+        'Property > :matches(ConditionalExpression, LogicalExpression).value > Literal',
+        'Property > :matches(ConditionalExpression, LogicalExpression).value > UnaryExpression > Literal',
+      ]
+        .map((number) => `${inStyle} ${number}[value>0]`)
+        .join(', '),
       message:
-        'React turns a number in a style into px. Use a token class instead (ADR 5).',
+        'Use a token class instead of a number in a style (ADR 5): React adds px to a length (top: 13 is 13px), and opacity, z-index and flex have token classes too.',
     },
     {
       // style={{ '--other': value }}: only the listed runtime variables.
@@ -139,10 +152,13 @@ export const restrictedStyles = (runtimeVariables) => {
  */
 export const restrictedCss = [
   { selector: 'Hash', message: COLOR_MESSAGE },
-  { selector: 'Function[name=/^rgba?$/i]', message: COLOR_MESSAGE },
+  {
+    selector: `Function[name=/^(?:${COLOR_FUNCTIONS})$/i]`,
+    message: COLOR_MESSAGE,
+  },
   { selector: 'Dimension[unit=/^px$/i]', message: PX_MESSAGE },
   {
-    selector: `Declaration[property=/^--/] Raw[value=/${HEX_OR_RGB}/i]`,
+    selector: `Declaration[property=/^--/] Raw[value=/${HEX_OR_COLOR}/i]`,
     message: COLOR_MESSAGE,
   },
   {
