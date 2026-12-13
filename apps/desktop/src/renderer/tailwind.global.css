@@ -25,6 +25,11 @@
   -webkit-app-region: drag;
 }
 
+/* The opposite, for what sits over the app bar and must take clicks (a dialog's scrim). */
+@utility app-region-no-drag {
+  -webkit-app-region: no-drag;
+}
+
 /*
  * Home's hero: three quarters of the window's height, whatever its size. Sizes based on the window
  * (`vh`) have no token, and `h-[75vh]` is an arbitrary value, which #130 bans.
