@@ -2,21 +2,26 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { ThemeProvider } from 'styled-components';
 import { imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
 // Components
 import Layout from './Layout';
-// Styles. Tailwind sits in cascade layers, so these older unlayered styles win wherever both apply (#129)
+// Styles. Tailwind sits in cascade layers, so these older unlayered styles win wherever both apply (#239)
 import './tailwind.global.css';
 import './App.global.css';
 // Api
 import moviesApi from '../api/Movies';
-// Theme
-import defaultTheme from './themes/default';
 
+/**
+ * The app's root: asks TMDB for its image settings first, then shows the app. Until they arrive it
+ * renders nothing, because every poster needs the image base URL.
+ *
+ * @returns Nothing while the settings load, then the app's frame and its current screen.
+ * @example
+ * <App /> // in index.tsx, the whole app
+ */
 const App = () => {
   const [isDone, setDone] = React.useState<boolean>(false);
   React.useEffect(() => {
@@ -34,11 +39,7 @@ const App = () => {
   if (!isDone) {
     return null;
   }
-  return (
-    <ThemeProvider theme={defaultTheme}>
-      <Layout />
-    </ThemeProvider>
-  );
+  return <Layout />;
 };
 
 export default App;

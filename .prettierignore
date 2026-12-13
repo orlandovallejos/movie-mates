@@ -24,9 +24,6 @@ apps/desktop/.erb/dll
 
 .idea
 npm-debug.log.*
-*.css.d.ts
-*.sass.d.ts
-*.scss.d.ts
 
 # Written by `npm run tokens` from packages/tokens/src; a test fails if it is edited by hand.
 packages/tokens/theme.css

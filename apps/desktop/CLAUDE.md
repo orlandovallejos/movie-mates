@@ -29,19 +29,16 @@ Every step, in the same change:
   `ALLOWED_EXTERNAL_HOSTS` with a line saying why.
 - Never commit `.env`. New settings go in `.env.example` with a comment.
 
-## Styling is moving
+## Styling
 
-The app is moving from styled-components and Joy UI to Tailwind and design tokens
-([ADR 5](../../docs/adr/0005-styling-and-design-tokens.md), issues #126 to #129). Until a screen is moved,
-change its styles where they are now. Don't add new uses of Joy UI, Emotion, `polished` or Sass: they are being
-removed. Follow the [design principles](../../docs/design/principles.md) for any visible change.
+Every screen uses Tailwind with the design tokens ([ADR 5](../../docs/adr/0005-styling-and-design-tokens.md)).
+styled-components, Joy UI, Emotion, Sass and `polished` were removed in #237: don't bring them, or another
+CSS-in-JS library, back. Follow the [design principles](../../docs/design/principles.md) for any visible change.
 
-- A moved component uses token classes only ([the tokens' README](../../packages/tokens/README.md)), and
-  moves completely: Tailwind's classes sit in a cascade layer, so any styled-components or `App.global.css`
-  rule on the same element wins over them.
-- Preflight is off until #129, so reset what the browser adds (a button's padding, border and background).
-- `npm run lint` allows only token classes (#130). Every screen has moved, so no old class name is allowed
-  any more (#128 removed the `legacyClasses` list).
+- Use token classes only ([the tokens' README](../../packages/tokens/README.md)). Tailwind's classes sit in a
+  cascade layer, so an `App.global.css` rule on the same element wins over them.
+- Preflight is off until #239, so reset what the browser adds (a button's padding, border and background).
+- `npm run lint` allows only token classes (#130), and no old class name (#128 removed the `legacyClasses` list).
 - Combine classes with `cn()` from `src/renderer/lib/utils.ts`: the component's classes first, the caller's
   `className` last, so the caller's win. A component with variants (Button) defines them with
   `class-variance-authority` (`cva`). A new token whose name isn't a Tailwind default (`p-page`) goes in

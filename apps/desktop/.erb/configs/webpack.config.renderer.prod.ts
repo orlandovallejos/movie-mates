@@ -50,8 +50,7 @@ export default merge(baseConfig, {
   module: {
     rules: [
       {
-        // CSS, through Tailwind (postcss.config.mjs). Plain CSS no longer goes through Sass, which
-        // can't read Tailwind's at-rules (@theme, @source); #129 removes Sass entirely.
+        // CSS, through Tailwind (postcss.config.mjs).
         test: /\.css$/,
         use: [
           {
@@ -63,20 +62,6 @@ export default merge(baseConfig, {
           },
           { loader: 'css-loader', options: { importLoaders: 1 } },
           'postcss-loader',
-        ],
-      },
-      {
-        // SCSS (none exists; the rule goes with Sass in #129)
-        test: /\.s[ac]ss$/,
-        use: [
-          {
-            loader: MiniCssExtractPlugin.loader,
-            options: {
-              publicPath: './',
-            },
-          },
-          'css-loader',
-          'sass-loader',
         ],
       },
       // WOFF Font
