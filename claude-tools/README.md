@@ -19,12 +19,12 @@ session.
 
 ## Tools
 
-| Tool                             | What it does                                                        | Its output                                          |
-| -------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
-| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)     | `docs/design/wireframes/*.excalidraw`, the kit      |
-| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)            | A note to Claude, nothing written to disk           |
-| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)  | A report on the screen, nothing written to disk     |
-| [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215) | JPGs, a PNG and a console log, in a folder you name |
+| Tool                             | What it does                                                        | Its output                                                                  |
+| -------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)     | `docs/design/wireframes/*.excalidraw`, the kit                              |
+| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)            | A note to Claude, nothing written to disk                                   |
+| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)  | A report on the screen, nothing written to disk                             |
+| [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215) | JPGs, a PNG, and the console, fonts and hosts as text, in a folder you name |
 
 ### wireframes
 
@@ -137,8 +137,13 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 
 - It writes `home.jpg`, `posters.jpg` (Home scrolled to its first row of posters, with their titles,
   ratings and years), `movieview.jpg` (the first title on Home), `focus.png` (the back button reached
-  with Tab, so its focus ring shows), `trailer.jpg` (that title's trailer, open; skipped when it has
-  none) and `console.txt` (the page's console warnings and errors).
+  with Tab, so its focus ring shows), `trailer.jpg`, `console.txt` (the page's console warnings and
+  errors), `fonts.txt` (each font the page loaded: family, weight, style) and `hosts.txt` (each host the
+  page loaded a file from, `file:` being the app itself; not what the trailer's frame loads inside it).
+- `trailer.jpg` is a trailer open in its dialog: the first title's, or else the next title's on Home that
+  has one, up to the 10th. The run says which title. Skipped when none of them has a trailer.
+- A font that fails to load falls back to the next one without an error, and a request that didn't
+  happen leaves nothing in the console. `fonts.txt` and `hosts.txt` show both (#242).
 - Before `home.jpg` and `posters.jpg` it moves the mouse to the window's top edge, so a poster under the
   real pointer doesn't glow. Later shots have the mouse where it clicked the first poster. Don't move the
   real mouse over the window during a run: the app would see it.
@@ -152,7 +157,7 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 - It stops if the window can't be 1280 × 800 (macOS keeps a window inside a smaller screen).
 - The screenshots are for the PR, not the repo: attach them to the PR instead of committing them.
 
-| File           | What it holds                                                              |
-| -------------- | -------------------------------------------------------------------------- |
-| `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab, writes the files   |
-| `run.test.mjs` | Tests for its options: `node --test claude-tools/screenshots/run.test.mjs` |
+| File           | What it holds                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
+| `run.test.mjs` | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
