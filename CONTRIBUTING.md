@@ -152,7 +152,9 @@ with nvm). Commit from a terminal, or make Node available to the client.
   own colors), and arbitrary values such as `top-[13px]` or `bg-[#123456]`. If no class fits, add a token in
   [`packages/tokens`](packages/tokens/README.md). A value computed at runtime goes in a CSS variable set in
   `style` and is read with `bg-(--name)`; add the variable, with a comment, to `runtimeVariables` in
-  `eslint.config.mjs`. The rules live in `packages/config/eslint/tailwind.mjs`. ESLint's cache doesn't notice
+  `eslint.config.mjs`. An inline style holds only such runtime values: lint rejects a hex, `rgb()`, `px` or
+  plain-number value in `style`, and in the apps' CSS files too. The rules live in
+  `packages/config/eslint/tailwind.mjs`. ESLint's cache doesn't notice
   a changed theme, so after removing a token run `npx eslint . --no-cache` (CI always lints without a cache).
 - **Comments** explain _why_, not _what_. Good names and small functions say what the code does. Comment
   non-obvious decisions, workarounds (with a link to the issue), and anything that would surprise a reader.

@@ -1,6 +1,11 @@
-// ESLint settings for Tailwind classes: only the design tokens' classes are allowed (ADR 5, #130).
-// Each client passes its own Tailwind entry file, so web and mobile reuse these rules with their theme.
+// ESLint settings for the design tokens (ADR 5): only the tokens' classes (#130), and no hard-coded
+// color or pixel value in an inline style or a CSS file (#240). Each client passes its own Tailwind entry
+// file, so web and mobile reuse these rules with their theme.
+import css from '@eslint/css';
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
+import { tailwind4 } from 'tailwind-csstree';
+// eslint-disable-next-line import/extensions -- no bundler here, so Node needs the .mjs
+import { restrictedSyntax } from './base.mjs';
 
 const ARBITRARY_VALUE =
   'Use a token class instead of an arbitrary value (ADR 5). If no token fits, add one in packages/tokens.';
@@ -70,6 +75,82 @@ export const restrictedClasses = (runtimeVariables) => {
   ];
 };
 
+/*
+ * Values a token should give instead, as regular-expression sources: a hex color (`#fff`, `#12345678`),
+ * an `rgb()` or `rgba()` color, and a length in pixels (`13px`, `0.5px`).
+ */
+const HEX_OR_RGB = String.raw`#[0-9a-f]{3,8}\b|\brgba?\(`;
+const PX = String.raw`\dpx\b`;
+
+const COLOR_MESSAGE =
+  'Use a color token (a class such as bg-card, or var(--color-…) in CSS) instead of a hex or rgb() color (ADR 5).';
+const PX_MESSAGE =
+  'Use a token (a class such as p-4, or rem in CSS) instead of a px value (ADR 5).';
+
+/**
+ * The inline-style values `no-restricted-syntax` rejects in JSX. An inline style is only for values
+ * known at runtime (ADR 5), so a hard-coded color or size there should be a token class instead:
+ * hex and `rgb()` colors, `px` lengths, and plain numbers, which React turns into px. A style may set
+ * a CSS variable only if it's on the allow-list of runtime variables.
+ *
+ * @param {string[]} runtimeVariables - CSS variables a component sets at runtime, such as `--poster-tint`.
+ * @returns {{ selector: string, message: string }[]} Entries for `no-restricted-syntax`, four selectors.
+ * @example
+ * restrictedStyles(['--poster-tint']).at(-1).selector;
+ * // "JSXAttribute[name.name='style'] Property > Literal.key[value=/^--(?!(?:poster-tint)$)/]"
+ */
+export const restrictedStyles = (runtimeVariables) => {
+  const inStyle = "JSXAttribute[name.name='style']";
+  const allowed = runtimeVariables
+    .map((name) => escapeRegExp(name.replace(/^--/, '')))
+    .join('|');
+  return [
+    {
+      // style={{ color: '#fff' }}, style={{ boxShadow: `0 0 4px ${'rgba(0,0,0,.5)'}` }}
+      selector: `${inStyle} :matches(Literal[value=/${HEX_OR_RGB}/i], TemplateElement[value.raw=/${HEX_OR_RGB}/i])`,
+      message: COLOR_MESSAGE,
+    },
+    {
+      // style={{ top: '13px' }}, style={{ width: `calc(100% - 8px)` }}
+      selector: `${inStyle} :matches(Literal[value=/${PX}/i], TemplateElement[value.raw=/${PX}/i])`,
+      message: PX_MESSAGE,
+    },
+    {
+      // style={{ top: 13 }}: React adds px to a number. 0 is the same in every unit, so it passes.
+      selector: `${inStyle} Property > Literal.value[value>0]`,
+      message:
+        'React turns a number in a style into px. Use a token class instead (ADR 5).',
+    },
+    {
+      // style={{ '--other': value }}: only the listed runtime variables.
+      selector: allowed
+        ? `${inStyle} Property > Literal.key[value=/^--(?!(?:${allowed})$)/]`
+        : `${inStyle} Property > Literal.key[value=/^--/]`,
+      message:
+        'Set only the runtime CSS variables listed in eslint.config.mjs. Add a new one there, with a comment saying who sets it.',
+    },
+  ];
+};
+
+/*
+ * The CSS values `no-restricted-syntax` rejects in CSS files, as @eslint/css's selectors: hex and
+ * `rgb()` colors and `px` lengths. CSS parses a custom property's value (`--x: #fff`) as raw text, not as
+ * a color, so the last selector checks that text too.
+ */
+export const restrictedCss = [
+  { selector: 'Hash', message: COLOR_MESSAGE },
+  { selector: 'Function[name=/^rgba?$/i]', message: COLOR_MESSAGE },
+  { selector: 'Dimension[unit=/^px$/i]', message: PX_MESSAGE },
+  {
+    selector: `Declaration[property=/^--/] Raw[value=/${HEX_OR_RGB}/i]`,
+    message: COLOR_MESSAGE,
+  },
+  {
+    selector: `Declaration[property=/^--/] Raw[value=/${PX}/i]`,
+    message: PX_MESSAGE,
+  },
+];
+
 /**
  * ESLint settings that allow only the classes the token theme defines. A palette class such as
  * `bg-red-500` is unknown (the theme clears Tailwind's palette), and an arbitrary value such as
@@ -78,24 +159,25 @@ export const restrictedClasses = (runtimeVariables) => {
  * @param {object} options - Where the rules apply and which theme they read.
  * @param {string[]} options.files - The files to check, such as `['apps/desktop/src/renderer/**\/*.tsx']`.
  * @param {string} options.entryPoint - Absolute path to the CSS file that imports Tailwind and the tokens.
- * @param {string[]} [options.runtimeVariables] - CSS variables set at runtime that classes may read,
- *   each listed with a comment in the caller's config.
- * @param {string[]} [options.legacyClasses] - Class names that aren't Tailwind's, still used by styles
- *   that haven't moved yet. Anchored, so `title` ignores only `title`.
+ * @param {string[]} [options.runtimeVariables] - CSS variables set at runtime that classes may read
+ *   and inline styles may set, each listed with a comment in the caller's config.
+ * @param {string[]} [options.cssFiles] - CSS files to check for hex, `rgb()` and `px` values, such as
+ *   `['apps/desktop/src/**\/*.css']`. Leave out generated files, such as the tokens' theme.css.
  * @returns {import('eslint').Linter.Config[]} Flat config objects to spread into eslint.config.mjs.
  * @example
  * tailwind({
  *   files: ['apps/desktop/src/renderer/**\/*.{ts,tsx}'],
  *   entryPoint: '/repo/apps/desktop/src/renderer/tailwind.global.css',
  *   runtimeVariables: ['--poster-tint'],
+ *   cssFiles: ['apps/desktop/src/**\/*.css'],
  * });
- * // [{ files: [...], plugins: { 'better-tailwindcss': … }, settings: {...}, rules: {...} }]
+ * // [{ files: [...], plugins: { 'better-tailwindcss': … }, settings: {...}, rules: {...} }, { files: […css], language: 'css/css', … }]
  */
 export const tailwind = ({
   files,
   entryPoint,
   runtimeVariables = [],
-  legacyClasses = [],
+  cssFiles = [],
 }) => [
   {
     files,
@@ -104,16 +186,32 @@ export const tailwind = ({
       'better-tailwindcss': { entryPoint },
     },
     rules: {
-      'better-tailwindcss/no-unknown-classes': [
-        'error',
-        { ignore: legacyClasses.map((name) => `^${escapeRegExp(name)}$`) },
-      ],
+      'better-tailwindcss/no-unknown-classes': 'error',
       'better-tailwindcss/no-restricted-classes': [
         'error',
         { restrict: restrictedClasses(runtimeVariables) },
       ],
+      // The base preset's entries first: this replaces its list for these files.
+      'no-restricted-syntax': [
+        'error',
+        ...restrictedSyntax,
+        ...restrictedStyles(runtimeVariables),
+      ],
     },
   },
+  ...(cssFiles.length
+    ? [
+        {
+          files: cssFiles,
+          plugins: { css },
+          language: 'css/css',
+          // Tailwind's own syntax (@theme, @utility…), so the files parse. Tolerant: tailwind-csstree
+          // doesn't know `source(none)` on an @import yet, and would fail the whole file on it.
+          languageOptions: { customSyntax: tailwind4, tolerant: true },
+          rules: { 'no-restricted-syntax': ['error', ...restrictedCss] },
+        },
+      ]
+    : []),
 ];
 
 export default tailwind;

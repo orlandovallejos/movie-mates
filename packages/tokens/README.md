@@ -69,7 +69,8 @@ Some Tailwind defaults are still there, because we haven't needed tokens for the
 line heights, letter spacing, blur, inset and drop shadows, text shadows and animations. Numeric classes
 also still work outside the tokens (`z-50`, `delay-150`). The lint rule from #130 rejects `duration-200`,
 so durations come from the motion tokens, and rejects arbitrary values such as `top-[13px]`
-([CONTRIBUTING](../../CONTRIBUTING.md#code-style)).
+([CONTRIBUTING](../../CONTRIBUTING.md#code-style)). Since #240 it also rejects hex, `rgb()` and `px` values in
+an app's inline styles and CSS files; this package's `theme.css` is where they're allowed.
 
 **The file is committed**, so apps need no build step. A test builds the file again and compares it with the
 committed one, so CI fails if someone changes a token and forgets `npm run tokens`. The generator runs with
