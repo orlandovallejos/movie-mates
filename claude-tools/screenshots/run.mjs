@@ -236,7 +236,8 @@ export function describeFont({ family, weight, style }) {
  *
  * @param {import('playwright').Page} page - The app's window, on the first title's MovieView.
  * @returns {Promise<string | undefined>} The title whose trailer is open, or `undefined` when none of
- *   Home's first TRAILER_TRIES titles has one.
+ *   Home's first TRAILER_TRIES titles has one, or when the first has none and the build has no "Go back"
+ *   button to return to Home (builds before #126).
  * @example
  * await openTrailer(page); // → 'Avengers: Doomsday'
  */
@@ -247,12 +248,16 @@ async function openTrailer(page) {
   for (let i = 0; i < TRAILER_TRIES; i += 1) {
     if (i > 0) {
       // The app uses a memory router, so the browser's own Back does nothing: use the app's button.
-      await page.getByLabel('Go back').click();
+      const goBack = page.getByLabel('Go back');
+      if (!(await goBack.count())) return undefined;
+      await goBack.click();
       await page.waitForSelector('a[href^="/movie/"] img');
       await page.locator('a[href^="/movie/"]').nth(i).click();
       await page.waitForFunction(
         () => !document.querySelector('a[href^="/movie/"] img')
       );
+      // The click scrolled Home to the poster, and the router keeps that position.
+      await scrollToTop(page);
     }
     // MovieView asks TMDB for the videos after it draws, so give the button a moment to appear.
     await playTrailer.waitFor({ timeout: 3000 }).catch(() => {});
@@ -296,8 +301,10 @@ export async function takeScreenshots({ out, main }) {
   const written = [];
   try {
     const page = await app.firstWindow();
-    // The browser keeps 250 resource timings by default, and Home alone loads more images than that.
-    // The early ones (the page's own files and fonts) are the ones hosts.txt needs, and they're kept.
+    // The browser keeps 250 resource timings by default, and Home and two MovieViews load more images
+    // than that, so the last entries (the trailer's YouTube frame) would be lost. Raised once the app's
+    // own page has loaded: the window's first blank page has a buffer of its own.
+    await page.waitForLoadState('domcontentloaded');
     await page.evaluate(() => performance.setResourceTimingBufferSize(5000));
     await app.evaluate(
       ({ BrowserWindow }, size) =>
