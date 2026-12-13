@@ -5,6 +5,7 @@ import React from 'react';
 import { Vibrant } from 'node-vibrant/browser';
 import CircularProgress from '@mui/joy/CircularProgress';
 import Modal from '@mui/joy/Modal';
+import { CirclePlay } from 'lucide-react';
 import {
   MovieViewItem,
   dateHelper,
@@ -16,7 +17,6 @@ import {
 /*------------------------------------------------*/
 // Components
 import Button from '../common/Button';
-import Icon from '../common/Icon';
 // Style
 import HeaderWrapper, { Shadow } from './header.style';
 
@@ -101,7 +101,8 @@ const Header = (props: Props) => {
             {trailerKey && (
               <>
                 <Button types="outlined" onClick={() => setModalOpen(true)}>
-                  <Icon name="play-circle-outline" />
+                  {/* `icon` is the class Button's old styles size it with, until #127. */}
+                  <CirclePlay className="icon" size="1em" aria-hidden="true" />
                   <span>Play trailer</span>
                 </Button>
                 <Modal

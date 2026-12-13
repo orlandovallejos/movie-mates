@@ -4,13 +4,13 @@
 import React from 'react';
 import { Vibrant } from 'node-vibrant/browser';
 import { Link } from 'react-router-dom';
+import { Calendar, Star } from 'lucide-react';
 import { imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
 // Styles
 import PosterItemWrapper, { ImageWrapper } from './style';
-import Icon from '../Icon';
 
 const DEFAULT_COLOR = '#fff';
 
@@ -67,11 +67,17 @@ const PosterItem = (props: Props) => {
       </div>
       <div className="title-extra-wrapper">
         <div className="extra-item">
-          <Icon name="star" />
+          {/* `icon` is the class the old styles space it with, until #127 moves PosterItem. */}
+          <Star
+            className="icon"
+            size="1em"
+            fill="currentColor"
+            aria-hidden="true"
+          />
           <span className="text">{voteAverage}</span>
         </div>
         <div className="extra-item">
-          <Icon name="calendar-clear" />
+          <Calendar className="icon" size="1em" aria-hidden="true" />
           <span className="text">{releaseDate.substring(0, 4)}</span>
         </div>
       </div>
