@@ -25,6 +25,7 @@
       "prettier --ignore-path .prettierignore --parser json --write"
     ],
     "*.css": [
+      "eslint --cache --no-warn-ignored",
       "prettier --ignore-path .prettierignore --single-quote --write"
     ],
     "*.{html,md,yml}": [

@@ -39,7 +39,8 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
   `tailwind.global.css`, in a cascade layer like Tailwind's: a rule outside any layer would win over every class.
 - Preflight, Tailwind's reset, is on (#239): don't add `m-0`, `border-0`, `bg-transparent`, `p-0` or
   `box-border` to undo browser defaults, they're already gone. Every box is `border-box`.
-- `npm run lint` allows only token classes (#130), and no old class name (#128 removed the `legacyClasses` list).
+- `npm run lint` allows only token classes (#130). It also rejects hex, `rgb()` and `px` values in inline styles and
+  CSS files, and inline styles that set a CSS variable not listed in `runtimeVariables` (`eslint.config.mjs`) (#240).
 - Combine classes with `cn()` from `src/renderer/lib/utils.ts`: the component's classes first, the caller's
   `className` last, so the caller's win. A component with variants (Button) defines them with
   `class-variance-authority` (`cva`). A new token whose name isn't a Tailwind default (`p-page`) goes in
