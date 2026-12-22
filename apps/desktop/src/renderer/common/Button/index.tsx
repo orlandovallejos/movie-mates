@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-spreading -- a Button takes everything a <button> does, and passes it on */
 /*
- * shadcn/ui's Button (new-york style, shadcn 4.24), copied with `npx shadcn add button --view` and changed to
- * keep our look (#131). What we changed from shadcn's copy:
+ * shadcn/ui's Button (new-york style, shadcn 4.24), copied with `npx shadcn add button --dry-run --view` and
+ * changed to keep our look (#131). What we changed from shadcn's copy:
  *
  * - Variants: ours (`primary`, `secondary`, `outlined`) instead of shadcn's six, and no `size` prop. Each
  *   variant has one size today. Add a size, or shadcn's `destructive` or `ghost`, when a screen needs it.
@@ -11,6 +11,9 @@
  * - Our focus ring, the one every control has (ADR 5, A11Y-4), instead of shadcn's `focus-visible:ring-[3px]`.
  * - Labels can wrap (no `whitespace-nowrap` or `shrink-0`), so large text fits a narrow window (A11Y-6).
  * - A disabled button still catches clicks (no `pointer-events-none`), so they don't reach what's behind it.
+ * - `transition-opacity` instead of `transition-all`: the opacity is all that changes on hover.
+ * - No `aria-invalid:*` classes (a button has no wrong value to show), and no `data-variant` or `data-size`
+ *   (nothing reads them).
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
  * `npx shadcn add button --dry-run --view` in apps/desktop.
@@ -62,7 +65,7 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
 
 /**
  * The app's button, in one of three looks. With `asChild`, it gives its look to its child instead of drawing a
- * `<button>`: for a link that looks like a button. It passes its `ref` on, so a Radix trigger
+ * `<button>`: for a link that looks like a button (`disabled` does nothing to a link). It passes its `ref` on, so a Radix trigger
  * (`<DialogTrigger asChild>`) can give focus back to it when its dialog closes.
  *
  * @param props - The variant (`primary` by default, `secondary` or `outlined`), `asChild`, plus anything a
