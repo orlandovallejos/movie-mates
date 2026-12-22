@@ -1,0 +1,13 @@
+/* The app's styles, plus what only Storybook needs. The app never loads this file. */
+@import '../src/renderer/tailwind.global.css';
+
+/* The app's styles skip the story files, so a class used only in a story isn't shipped. Here we want them. */
+@source '../src/renderer/**/*.stories.tsx';
+
+/* The page behind a story. In the app, each screen draws its own background. */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}

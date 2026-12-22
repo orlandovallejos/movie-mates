@@ -11,6 +11,8 @@
     "build": "npm run build -w @movie-mates/desktop",
     "package": "npm run package -w @movie-mates/desktop",
     "rebuild": "npm run rebuild -w @movie-mates/desktop",
+    "storybook": "npm run storybook -w @movie-mates/desktop",
+    "build-storybook": "npm run build-storybook -w @movie-mates/desktop",
     "tokens": "npm run tokens -w @movie-mates/tokens",
     "lint": "eslint --cache \"*.{js,mjs}\" && npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -77,6 +79,7 @@
     "@parcel/watcher": false,
     "core-js": false,
     "core-js-pure": false,
-    "electron-winstaller": false
+    "electron-winstaller": false,
+    "esbuild": false
   }
 }

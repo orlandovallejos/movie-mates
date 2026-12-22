@@ -176,6 +176,10 @@ with nvm). Commit from a terminal, or make Node available to the client.
    */
   ```
 
+- **Stories** show a shared component in each of its main states, in
+  [Storybook](https://storybook.js.org/) (`npm run storybook`; it doesn't need `.env`). They live next to the
+  component as `index.stories.tsx`. A new shared component, or a new state of one, comes with its story. Check it
+  in both themes and at the three sizes, from the toolbar.
 - **Tests** live next to the code as `*.test.ts(x)`. Snapshots are for stable output only; review a snapshot
   diff before committing it.
 

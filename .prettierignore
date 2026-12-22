@@ -21,6 +21,7 @@ node_modules
 apps/desktop/release/app/dist
 apps/desktop/release/build
 apps/desktop/.erb/dll
+apps/desktop/storybook-static
 
 .idea
 npm-debug.log.*
