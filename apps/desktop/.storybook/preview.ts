@@ -25,6 +25,10 @@ const preview = definePreview({
   ],
   parameters: {
     viewport: {
+      // Preview sizes, not separate apps: they only resize the frame around a story. Web is here because desktop
+      // and web will share these components. Storybook moves with them to packages/ui in M5 (ADR 4). "Phone" is
+      // the same DOM component in a narrow frame, not the mobile app, which gets its own React Native components.
+      //
       // Desktop and phone are the wireframes' frame sizes (docs/design/wireframes/README.md). Web is a
       // laptop's width, where the grid fits more columns.
       options: {
