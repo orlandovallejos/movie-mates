@@ -57,7 +57,10 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
   `preview.meta({ component })`, then `meta.story({ args })`, with `preview` from `#storybook/preview`. Copy
   `common/Button`'s.
 - Storybook builds with Vite; the app builds with webpack. Don't use webpack-only features in a component.
-- `npm run build-storybook` fails when a story doesn't compile, not when it crashes on screen: open it and look.
+- `npm run build-storybook` (also in CI) fails when a story doesn't compile, not when it crashes on screen:
+  [`claude-tools/stories`](../../claude-tools/README.md#stories) opens them all, and lists the crashes.
+- Nothing in a story may need the network, Electron or the app's data: AppBar's stories fake `window.electron`,
+  and posters come from `.storybook/public`.
 - Stories have their own `tsconfig.storybook.json`, and their classes don't reach the app's CSS.
 
 ## Where code goes

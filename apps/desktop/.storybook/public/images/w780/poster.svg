@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1170" viewBox="0 0 780 1170">
+  <!-- A made-up poster, drawn for the stories: a sunset over hills. Its strong orange and dark purple give the hover glow its two colors. -->
+  <rect width="780" height="1170" fill="#f0642d" />
+  <rect width="780" height="420" fill="#7a2a5e" />
+  <rect y="420" width="780" height="180" fill="#c2443f" />
+  <circle cx="390" cy="600" r="170" fill="#ffd166" />
+  <path d="M0 760 L210 600 L400 780 L560 660 L780 820 V1170 H0 Z" fill="#4a1942" />
+  <path d="M0 920 L260 800 L520 960 L780 860 V1170 H0 Z" fill="#2b0f2e" />
+</svg>

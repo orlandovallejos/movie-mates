@@ -16,6 +16,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run build-storybook
 ```
 
 To run a check in one workspace only, add `-w` and the workspace name, for example

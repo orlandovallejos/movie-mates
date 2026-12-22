@@ -12,7 +12,7 @@ How `main` is protected, and the exact commands used, so the setup can be reprod
 | History | Linear; squash merge only |
 | Branches after merge | Deleted automatically |
 | Force pushes, branch deletion | Blocked |
-| Required status checks (CI) | `lint`, `typecheck`, `test`, `build`, `installer`. Not up-to-date with `main` required. `installer` is the wrapper around the `package` job (see below) |
+| Required status checks (CI) | `lint`, `typecheck`, `test`, `build`, `storybook`, `installer`. Not up-to-date with `main` required. `installer` is the wrapper around the `package` job (see below) |
 
 **Self-review convention:** leave a "Comment" review on each PR before merging.
 
@@ -55,7 +55,7 @@ above with `required_status_checks` set as below (the `PATCH .../required_status
 until checks have been enabled once):
 
 ```json
-"required_status_checks": {"strict": false, "contexts": ["lint", "typecheck", "test", "build", "installer"]}
+"required_status_checks": {"strict": false, "contexts": ["lint", "typecheck", "test", "build", "storybook", "installer"]}
 ```
 
 `test` became required once the coverage thresholds passed (#27, fixed in #80).

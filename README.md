@@ -47,7 +47,7 @@
   for tests, ESLint and Prettier for code style
 - [Storybook](https://storybook.js.org/), built with [Vite](https://vite.dev/), to see each component on its own
 - An [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces) monorepo, with GitHub Actions running
-  lint, type checks, tests, the build and a Linux installer build on every pull request
+  lint, type checks, tests, the app and Storybook builds and a Linux installer build on every pull request
 
 ## Repository layout
 
