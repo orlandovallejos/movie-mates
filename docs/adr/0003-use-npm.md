@@ -34,6 +34,7 @@ none. The ones in the tree today are not needed:
 | `core-js`, `core-js-pure` | Funding message      | Prints a message only                                    |
 | `electron-winstaller`     | Picks a 7-Zip binary | For Squirrel.Windows; our Windows target is NSIS         |
 | `@parcel/watcher`         | Builds from source   | A prebuilt binary is installed as an optional dependency |
+| `esbuild`                 | Checks its binary    | Same: the binary comes as an optional dependency         |
 
 Electron itself has no install script: it downloads its binary the first time it runs. When a new
 dependency needs its install script, review it and approve it with `npm install-scripts approve <pkg>`.

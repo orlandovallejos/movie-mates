@@ -53,7 +53,7 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
 
 ## Stories
 
-- Each component in `common/` has an `index.stories.tsx` (#131). Write it in Storybook's current format, CSF 4:
+- Each component in `common/` gets an `index.stories.tsx` (#131). Write it in Storybook's current format, CSF 4:
   `preview.meta({ component })`, then `meta.story({ args })`, with `preview` from `#storybook/preview`. Copy
   `common/Button`'s.
 - Storybook builds with Vite; the app builds with webpack. Don't use webpack-only features in a component.
