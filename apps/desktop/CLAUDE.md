@@ -48,7 +48,7 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
 
 - shadcn components are copied by hand: `npx shadcn add <name> --dry-run --view` in this folder prints the source.
   Don't let the CLI write or install: it would import `cn` from an npm package of that name instead of
-  `lib/utils`, and add shadcn's own Button. Put it in `common/<Name>/index.tsx`, swap arbitrary values for
+  `lib/utils`, and add a second Button. Put it in `common/<Name>/index.tsx`, swap arbitrary values for
   token classes, and list what changed at the top of the file, as `common/Dialog` does.
 
 ## Stories

@@ -15,7 +15,8 @@
  *   `rounded-sm` instead of `rounded-xs`, which our radius scale doesn't have. It also has `cursor-pointer`,
  *   and its icon is `aria-hidden`. shadcn's `data-[state=open]` colors on it are dropped: the button
  *   only shows while the dialog is open, so they always applied.
- * - DialogFooter has no built-in Close button: it needed shadcn's Button (#131).
+ * - DialogFooter has no `showCloseButton`: a dialog's own words are clearer than "Close". Put
+ *   `<DialogClose asChild><Button variant="outlined">Cancel</Button></DialogClose>` in it.
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
  * `npx shadcn add dialog --view` in apps/desktop.

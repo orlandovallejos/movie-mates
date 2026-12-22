@@ -73,7 +73,7 @@ describe('<Button />', () => {
 
     const button = screen.getByRole('button', { name: 'Click me!' });
     expect(button).toHaveClass('px-4', 'bg-primary');
-    expect(button).not.toHaveClass('px-12.5');
+    expect(button).not.toHaveClass('px-12');
   });
 
   it('should pass its ref to the button element', () => {
@@ -81,5 +81,20 @@ describe('<Button />', () => {
     render(<Button ref={ref}>Click me!</Button>);
 
     expect(ref.current).toBe(screen.getByRole('button', { name: 'Click me!' }));
+  });
+
+  it('should give its look and its ref to its child with asChild', () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(
+      <Button asChild ref={ref} className="px-4">
+        <a href="#likes">See your Likes</a>
+      </Button>
+    );
+
+    const link = screen.getByRole('link', { name: 'See your Likes' });
+    expect(link).toHaveClass('bg-primary', 'px-4');
+    expect(link).not.toHaveAttribute('type');
+    expect(ref.current).toBe(link);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });
