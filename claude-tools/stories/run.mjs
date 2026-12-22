@@ -82,6 +82,10 @@ export function firstLine(message) {
  */
 async function capture(context, { name, url }, out) {
   const page = await context.newPage();
+  const missing = [];
+  page.on('response', (response) => {
+    if (response.status() === 404) missing.push(response.url());
+  });
   try {
     await page.goto(url);
     // Storybook sends "storyFinished" for a story that crashed too, with the status "success". What went
@@ -98,9 +102,15 @@ async function capture(context, { name, url }, out) {
       { timeout: 15000 }
     );
     await page.evaluate(() => document.fonts.ready);
+    // An image that can't load is complete too, so this ends; its address is in `missing`.
+    await page.waitForFunction(() =>
+      [...document.images].every((image) => image.complete)
+    );
     await page.screenshot({ path: path.join(out, `${name}.png`) });
     const { message } = await crash.jsonValue();
-    return message && `${name}: ${firstLine(message)}`;
+    if (message) return `${name}: ${firstLine(message)}`;
+    if (missing.length > 0) return `${name}: not found: ${missing.join(', ')}`;
+    return undefined;
   } catch (error) {
     return `${name}: ${firstLine(error.message)}`;
   } finally {
@@ -133,11 +143,12 @@ export async function captureAll({ out, only, browser }) {
   try {
     // Reduced motion, so no picture catches a transition halfway.
     const context = await chrome.newContext({ reducedMotion: 'reduce' });
-    await context.route(`${ORIGIN}/**`, (route) =>
-      route.fulfill({
-        path: path.join(BUILT, new URL(route.request().url()).pathname),
-      })
-    );
+    await context.route(`${ORIGIN}/**`, (route) => {
+      const file = path.join(BUILT, new URL(route.request().url()).pathname);
+      return route.fulfill(
+        fs.existsSync(file) ? { path: file } : { status: 404 }
+      );
+    });
     const queue = [...stories];
     await Promise.all(
       Array.from({ length: 4 }, async () => {

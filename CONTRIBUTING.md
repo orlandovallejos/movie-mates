@@ -63,8 +63,8 @@ Issue ──▶ Branch ──▶ Commits ──▶ Pull request ──▶ Review
 6. **Squash merge.** The PR title becomes the commit message on `main`, so it must follow Conventional
    Commits too. The branch is deleted after merging.
 
-`main` is protected: changes go through a pull request, history is linear, and the `lint`, `typecheck` and
-`build` checks must pass. Nobody is exempt, including admins. Details and the exact settings are in
+`main` is protected: changes go through a pull request, history is linear, and the
+required checks must pass. Nobody is exempt, including admins. Details and the exact settings are in
 [docs/branch-protection.md](docs/branch-protection.md).
 
 ### What we'll learn, and lessons
@@ -200,7 +200,7 @@ Use this when reviewing a PR, including your own.
 
 - [ ] The PR does what the linked issue asks, and nothing unrelated
 - [ ] Title and commits follow Conventional Commits
-- [ ] CI is green for the required checks (`lint`, `typecheck`, `build`) and `test` passes except for the known coverage thresholds
+- [ ] CI is green for the [required checks](docs/branch-protection.md#rules)
 - [ ] Tests were added or updated, and the PR says how it was tested
 - [ ] No secrets, tokens or `.env` files are committed
 - [ ] Docs are updated where needed

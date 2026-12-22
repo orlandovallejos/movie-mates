@@ -50,14 +50,15 @@ export const Focused = meta.story({
 /** Scrolled past 100 px: the bar blurs what passes under it. */
 export const Scrolled = meta.story({
   play: async ({ canvasElement }) => {
-    // `play` can start just before React has attached the bar's scroll listener, and the bar would miss it.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 100);
-    });
-    window.scrollTo(0, 300);
-    // The bar reacts 100 ms after the scrolling stops, so the story isn't ready until then.
-    await waitFor(() =>
-      expect(canvasElement.firstElementChild).toHaveClass('backdrop-blur-xs')
+    // `play` can start just before React attaches the bar's scroll listener, and the bar reacts 100 ms after
+    // the scrolling stops. So scroll again until it has: from 0, because staying at 300 isn't a scroll.
+    await waitFor(
+      () => {
+        window.scrollTo(0, 0);
+        window.scrollTo(0, 300);
+        expect(canvasElement.firstElementChild).toHaveClass('backdrop-blur-xs');
+      },
+      { interval: 250, timeout: 5000 }
     );
   },
 });
