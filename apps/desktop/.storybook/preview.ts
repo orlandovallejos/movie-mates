@@ -1,0 +1,46 @@
+import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
+import { definePreview, type ReactRenderer } from '@storybook/react-vite';
+// Styles: the same Tailwind, tokens and font as the app (App.tsx)
+import './storybook.css';
+import '@fontsource-variable/league-spartan/index.css';
+
+/*
+ * What every story gets: the tokens' theme and the three sizes we design for. Story files import it as
+ * `#storybook/preview` (an alias in package.json) and build their stories from it.
+ */
+const preview = definePreview({
+  addons: [addonThemes()],
+  decorators: [
+    // The toolbar's theme switch. It sets <html data-theme="…">, which is how the tokens pick a theme.
+    withThemeByDataAttribute<ReactRenderer>({
+      themes: { dark: 'dark', light: 'light' },
+      defaultTheme: 'dark',
+      attributeName: 'data-theme',
+    }),
+  ],
+  parameters: {
+    viewport: {
+      // Desktop and phone are the wireframes' frame sizes (docs/design/wireframes/README.md). Web is a
+      // laptop's width, where the grid fits more columns.
+      options: {
+        desktop: {
+          name: 'Desktop',
+          styles: { width: '1280px', height: '800px' },
+          type: 'desktop',
+        },
+        web: {
+          name: 'Web (laptop)',
+          styles: { width: '1440px', height: '900px' },
+          type: 'desktop',
+        },
+        phone: {
+          name: 'Phone',
+          styles: { width: '390px', height: '844px' },
+          type: 'mobile',
+        },
+      },
+    },
+  },
+});
+
+export default preview;

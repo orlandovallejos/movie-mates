@@ -1,0 +1,20 @@
+{
+  // Type-checks the stories and Storybook's config. They need their own settings: Storybook's packages only
+  // say where their types are in a way (package.json "exports") that the app's older "node" lookup can't
+  // read. "bundler" reads it, and is how Vite finds files too. The app's tsconfig.json skips these files.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    // The repo's root, because the stories also reach packages/core. TypeScript needs it to be written out to
+    // follow the `#storybook/preview` alias in package.json.
+    "rootDir": "../..",
+    "noEmit": true
+  },
+  "include": [
+    ".storybook/**/*.ts",
+    "src/**/*.stories.tsx",
+    "assets/assets.d.ts"
+  ],
+  "exclude": []
+}

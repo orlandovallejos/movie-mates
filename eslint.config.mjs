@@ -18,6 +18,7 @@ export default [
       '**/coverage/',
       'apps/desktop/release/app/dist/',
       'apps/desktop/release/build/',
+      'apps/desktop/storybook-static/',
       // ESLint 7 skipped dot-folders, so the build scripts were never linted. Kept that way.
       'apps/desktop/.erb/',
     ],
@@ -41,6 +42,12 @@ export default [
 
   ...tests(['**/*.test.{ts,tsx}', 'apps/desktop/src/setupTests.ts']),
 
+  // A story file exports its stories by name and has no default export, even when it has only one story.
+  {
+    files: ['**/*.stories.tsx'],
+    rules: { 'import/prefer-default-export': 'off' },
+  },
+
   // Only the design tokens' classes in the renderer (#130, ADR 5), and no hex, rgb() or px value in its
   // inline styles and CSS files (#240).
   ...tailwind({
@@ -58,7 +65,7 @@ export default [
       '--poster-tint-dark',
     ],
     // The tokens' own theme.css is where the values are written, so it isn't listed.
-    cssFiles: ['apps/desktop/src/**/*.css'],
+    cssFiles: ['apps/desktop/src/**/*.css', 'apps/desktop/.storybook/*.css'],
   }),
 
   // Scripts outside the workspaces, the tokens' generator, and Claude's tools (claude-tools/README.md)

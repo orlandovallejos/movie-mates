@@ -14,8 +14,9 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import '@movie-mates/tokens/theme.css';
 
-/* Look for class names only in the renderer's source. */
+/* Look for class names only in the renderer's source, without the stories: they aren't in the app. */
 @source './';
+@source not './**/*.stories.tsx';
 
 /*
  * Electron: the area that drags the window, like a native title bar (the app bar). Tailwind has no class

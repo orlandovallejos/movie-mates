@@ -14,6 +14,9 @@ updates:
       # Listed before minor-and-patch, because a dependency goes into the first group that matches.
       react:
         patterns: [react, react-dom, '@types/react', '@types/react-dom']
+      # Storybook's packages only work together on the same version. A major update of one alone fails.
+      storybook:
+        patterns: [storybook, '@storybook/*']
       minor-and-patch:
         update-types: [minor, patch]
     ignore:

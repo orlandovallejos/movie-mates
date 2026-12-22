@@ -51,6 +51,15 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
   `lib/utils`, and add shadcn's own Button. Put it in `common/<Name>/index.tsx`, swap arbitrary values for
   token classes, and list what changed at the top of the file, as `common/Dialog` does.
 
+## Stories
+
+- Each component in `common/` has an `index.stories.tsx` (#131). Write it in Storybook's current format, CSF 4:
+  `preview.meta({ component })`, then `meta.story({ args })`, with `preview` from `#storybook/preview`. Copy
+  `common/Button`'s.
+- Storybook builds with Vite; the app builds with webpack. Don't use webpack-only features in a component.
+- `npm run build-storybook` fails when a story doesn't compile, not when it crashes on screen: open it and look.
+- Stories have their own `tsconfig.storybook.json`, and their classes don't reach the app's CSS.
+
 ## Where code goes
 
 Logic that needs no Electron, DOM or React goes to [`packages/core`](../../packages/core/CLAUDE.md). Everything

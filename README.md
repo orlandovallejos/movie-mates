@@ -45,6 +45,7 @@
   template
 - [Jest](https://jestjs.io/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
   for tests, ESLint and Prettier for code style
+- [Storybook](https://storybook.js.org/), built with [Vite](https://vite.dev/), to see each component on its own
 - An [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces) monorepo, with GitHub Actions running
   lint, type checks, tests, the build and a Linux installer build on every pull request
 
@@ -58,6 +59,7 @@ apps/
     src/api/        typed wrapper over the TMDB API the preload script exposes
     release/app/    what ships inside the installer
     .erb/           webpack configs and build scripts
+    .storybook/     Storybook's config: the theme switch and the desktop, web and phone sizes
 packages/
   core/           types and pure logic shared by every client: date, math and image helpers, TMDB transforms
   tokens/         design tokens: the colors, type, spacing and motion every client uses, in two themes
@@ -147,14 +149,16 @@ The TMDB token only exists in the main process; the renderer never sees it
 
 ## Scripts
 
-| Command             | What it does                                                           |
-| ------------------- | ---------------------------------------------------------------------- |
-| `npm start`         | Run the app in development with hot reload                             |
-| `npm run lint`      | Lint with ESLint                                                       |
-| `npm run typecheck` | Type-check with TypeScript                                             |
-| `npm test`          | Run the tests with coverage; fails if coverage is below the thresholds |
-| `npm run build`     | Build the main and renderer bundles                                    |
-| `npm run package`   | Build and package an installer into `apps/desktop/release/build`       |
+| Command                   | What it does                                                           |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `npm start`               | Run the app in development with hot reload                             |
+| `npm run lint`            | Lint with ESLint                                                       |
+| `npm run typecheck`       | Type-check with TypeScript                                             |
+| `npm test`                | Run the tests with coverage; fails if coverage is below the thresholds |
+| `npm run build`           | Build the main and renderer bundles                                    |
+| `npm run package`         | Build and package an installer into `apps/desktop/release/build`       |
+| `npm run storybook`       | Show the shared components on their own, at http://localhost:6006      |
+| `npm run build-storybook` | Build Storybook as a static site into `apps/desktop/storybook-static`  |
 
 Run from the repo root. `lint`, `typecheck` and `test` run in every workspace; to run one workspace only, add
 `-w` and its name, for example `npm test -w @movie-mates/core`.
