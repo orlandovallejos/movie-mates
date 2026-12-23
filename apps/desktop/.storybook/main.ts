@@ -9,6 +9,8 @@ export default defineMain({
   framework: '@storybook/react-vite',
   stories: ['../src/renderer/**/*.stories.tsx'],
   addons: ['@storybook/addon-themes'],
+  // Files served as they are, such as the poster in the PosterItem stories.
+  staticDirs: ['./public'],
   features: {
     // The light/dark switch already changes the page's color, and Storybook's own background picker
     // would only offer colors that aren't tokens.

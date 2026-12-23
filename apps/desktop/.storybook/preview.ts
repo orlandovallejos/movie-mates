@@ -1,8 +1,13 @@
 import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { definePreview, type ReactRenderer } from '@storybook/react-vite';
+import { imageHelper } from '@movie-mates/core';
 // Styles: the same Tailwind, tokens and font as the app (App.tsx)
 import './storybook.css';
 import '@fontsource-variable/league-spartan/index.css';
+
+// In the app, TMDB says where its images are (App.tsx). Here they come from .storybook/public, so a story looks
+// the same offline and every time. A poster's `url` is the name of a file in public/images/w780.
+imageHelper.setBaseURL({ url: 'images/' });
 
 /*
  * What every story gets: the tokens' theme and the three sizes we design for. Story files import it as

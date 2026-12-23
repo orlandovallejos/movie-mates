@@ -19,12 +19,13 @@ session.
 
 ## Tools
 
-| Tool                             | What it does                                                        | Its output                                                                  |
-| -------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)     | `docs/design/wireframes/*.excalidraw`, the kit                              |
-| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)            | A note to Claude, nothing written to disk                                   |
-| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)  | A report on the screen, nothing written to disk                             |
-| [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215) | JPGs, a PNG, and the console, fonts and hosts as text, in a folder you name |
+| Tool                             | What it does                                                          | Its output                                                                  |
+| -------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [`wireframes/`](wireframes/)     | Draws the first drafts of the wireframes from code (#155, #175)       | `docs/design/wireframes/*.excalidraw`, the kit                              |
+| [`pr-review/`](pr-review/)       | Tells Claude to review each pull request it opens (#187)              | A note to Claude, nothing written to disk                                   |
+| [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)    | A report on the screen, nothing written to disk                             |
+| [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215)   | JPGs, a PNG, and the console, fonts and hosts as text, in a folder you name |
+| [`stories/`](stories/)           | Opens every Storybook story, to find crashes and compare looks (#131) | A PNG per story and theme, in a folder you name                             |
 
 ### wireframes
 
@@ -161,3 +162,27 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 | -------------- | ------------------------------------------------------------------------------------------- |
 | `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
 | `run.test.mjs` | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
+
+### stories
+
+`npm run build-storybook` fails when a story doesn't compile, but not when it crashes on screen. This tool
+opens every story of the built Storybook in headless Chromium, in the dark and the light theme, saves a
+picture of each and lists the ones that crashed. Claude looks at the pictures instead of clicking through the
+stories, and compares two runs to see what a change did to a component.
+
+```bash
+npm run build-storybook
+node claude-tools/stories/run.mjs --out <folder>
+node claude-tools/stories/run.mjs --out <folder> --only common-button
+```
+
+- It ends with an error when a story crashes, also in its `play` function.
+- It needs Playwright and its browser from the wireframe export (`npm --prefix scripts/wireframes ci`, then
+  `npm --prefix scripts/wireframes run setup`). `--browser <path>` uses another Chromium instead.
+- It isn't the screenshot test: it keeps no picture to compare with, and doesn't run in CI. That's #134, which
+  may replace it.
+
+| File           | What it holds                                                                |
+| -------------- | ---------------------------------------------------------------------------- |
+| `run.mjs`      | Lists the stories, opens four at a time, writes the pictures and the crashes |
+| `run.test.mjs` | Tests for its text helpers: `node --test claude-tools/stories/run.test.mjs`  |
