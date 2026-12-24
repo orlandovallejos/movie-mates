@@ -143,9 +143,11 @@ async function checkTrailer({ appPath, out }) {
   const { chromium } = requireFromPackages('playwright');
   fs.mkdirSync(out, { recursive: true });
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'movie-mates-'));
-  const { child, address } = await startApp(appPath, profile);
+  let child;
   try {
-    const browser = await chromium.connectOverCDP(address);
+    const app = await startApp(appPath, profile);
+    child = app.child;
+    const browser = await chromium.connectOverCDP(app.address);
     const [context] = browser.contexts();
     const page = context.pages()[0] ?? (await context.waitForEvent('page'));
     const sent = [];
@@ -179,7 +181,8 @@ async function checkTrailer({ appPath, out }) {
     );
     return { title, requests, error, seconds };
   } finally {
-    if (child.exitCode === null) {
+    // A program ended by a signal has no exit code, only the signal's name.
+    if (child && child.exitCode === null && child.signalCode === null) {
       child.kill();
       await once(child, 'exit');
     }
