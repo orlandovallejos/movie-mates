@@ -68,6 +68,13 @@ describe('Contrast helper', () => {
       ).toBeUndefined();
     });
 
+    it('should reject a mid-tone that some backdrop would hide', () => {
+      // Over black and over white #757575 reads fine, but over a #757575 image it disappears.
+      expect(
+        pickReadable({ colors: ['#757575'], background: '#00000000' })
+      ).toBeUndefined();
+    });
+
     it('should take another minimum, such as 3 for large text', () => {
       expect(pickReadable({ colors, background: '#777777', minimum: 3 })).toBe(
         DARK_TEXT

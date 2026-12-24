@@ -125,8 +125,33 @@ const withOpacity = (hex: string, opacity: number): string => {
   return `#${channels.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 };
 
+/**
+ * Measures the least contrast a text color can have on a background, whatever is behind that background. The
+ * worst case is a black or a white backdrop, unless the text's own brightness falls between the two: then some
+ * gray backdrop makes the background as bright as the text, and nothing is left to read.
+ *
+ * @param color - An opaque text color, in hex.
+ * @param background - The color behind the text, in hex. It may be see-through.
+ * @returns The WCAG ratio in the worst case, from 1 to 21.
+ * @example
+ * worstRatio('#ffffff', '#00000099'); // 5.74, over a white image
+ * worstRatio('#757575', '#00000000'); // 1, over an image of that same gray
+ */
+const worstRatio = (color: string, background: string): number => {
+  const text = relativeLuminance(parseHex(color));
+  const [darkest, brightest] = EXTREMES.map((backdrop) =>
+    relativeLuminance(composite(parseHex(background), parseHex(backdrop)))
+  );
+  if (text > darkest && text < brightest) {
+    return 1;
+  }
+  return Math.min(
+    ...EXTREMES.map((backdrop) => contrastRatio(color, background, backdrop))
+  );
+};
+
 type PickReadableParams = {
-  /** The text colors to choose from, in hex. */
+  /** The text colors to choose from, in hex and opaque. */
   colors: string[];
   /** The color behind the text, in hex. It may be see-through (`#123456e6`). */
   background: string;
@@ -136,8 +161,7 @@ type PickReadableParams = {
 
 /**
  * Picks the text color that reads best on a background. When the background is see-through, what's behind it
- * isn't known (a photo, say), so each color is measured with black and with white behind, and its worse ratio
- * counts: every other backdrop falls between the two.
+ * isn't known (a photo, say), so each color counts with the least contrast it can have there.
  *
  * @param params - The `colors` to choose from, the `background`, and the `minimum` ratio (4.5 by default).
  * @returns The best color, or `undefined` when none reaches the minimum: the background needs a layer over it.
@@ -151,14 +175,7 @@ const pickReadable = ({
   minimum = MINIMUM_FOR_TEXT,
 }: PickReadableParams): string | undefined => {
   const [best] = colors
-    .map((color) => ({
-      color,
-      ratio: Math.min(
-        ...EXTREMES.map((backdrop) =>
-          contrastRatio(color, background, backdrop)
-        )
-      ),
-    }))
+    .map((color) => ({ color, ratio: worstRatio(color, background) }))
     .sort((x, y) => y.ratio - x.ratio);
   return best && best.ratio >= minimum ? best.color : undefined;
 };
