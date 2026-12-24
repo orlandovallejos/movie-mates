@@ -16,6 +16,13 @@ const CRASH_EVENTS = [
   'playFunctionThrewException',
 ];
 
+// The part of Storybook's page we read: the last thing sent under each event's name.
+type StorybookWindow = {
+  __STORYBOOK_ADDONS_CHANNEL__?: {
+    last: (event: string) => { message?: string; title?: string }[] | undefined;
+  };
+};
+
 /**
  * Lists the stories of the built Storybook, from the index it writes. A new story is tested without adding it
  * anywhere.
@@ -74,10 +81,12 @@ async function storyDrawn(page: Page): Promise<string | undefined> {
   // Storybook sends "storyFinished" for a story that crashed too. What went wrong is in an event of its own,
   // which its channel keeps.
   const result = await page.waitForFunction((events) => {
-    const channel = (window as any).__STORYBOOK_ADDONS_CHANNEL__; // eslint-disable-line
+    const { __STORYBOOK_ADDONS_CHANNEL__: channel } =
+      window as unknown as StorybookWindow;
     if (!channel?.last('storyFinished')) return false;
-    const errors = events.map((event) => channel.last(event)?.[0]);
-    return { crash: errors.find(Boolean)?.message as string | undefined };
+    const error = events.map((event) => channel.last(event)?.[0]).find(Boolean);
+    // "storyErrored" has a title instead of a message.
+    return { crash: error && (error.message ?? error.title ?? 'no message') };
   }, CRASH_EVENTS);
   await page.evaluate(() => document.fonts.ready);
   // An image that can't load is complete too, so this ends; its address is in `missing`.

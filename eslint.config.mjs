@@ -71,8 +71,8 @@ export default [
   }),
 
   // Scripts outside the workspaces, the tokens' generator, the screenshot tests, and Claude's tools
-  // (claude-tools/README.md) run in Node or in headless Chromium, so the browser support list doesn't apply, and they report
-  // progress on the console.
+  // (claude-tools/README.md) run in Node or in headless Chromium, so the browser support list doesn't
+  // apply, and they report progress on the console.
   {
     files: [
       'scripts/**/*.{js,mjs}',
