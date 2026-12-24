@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent } from 'storybook/test';
 import { Play } from 'lucide-react';
 import preview from '#storybook/preview';
 /*------------------------------------------------*/
@@ -55,3 +55,18 @@ export const Outlined = meta.story({
 
 /** Dimmed, and a click does nothing. */
 export const Disabled = meta.story({ args: { disabled: true } });
+
+/** Reached with the Tab key: the focus ring every control has. */
+export const Focused = meta.story({
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('button')).toHaveFocus();
+  },
+});
+
+/** A link that looks like a button: `asChild` gives the look to the child, so it's still an `<a>`. */
+export const AsLink = meta.story({
+  // The label is the link here, which the Controls panel can't edit.
+  argTypes: { children: { control: false } },
+  args: { asChild: true, children: <a href="#likes">See your Likes</a> },
+});

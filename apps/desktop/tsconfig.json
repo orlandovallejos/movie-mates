@@ -11,6 +11,7 @@
     "test",
     "**/*.stories.tsx",
     "release/build",
+    "storybook-static",
     "release/app/dist",
     ".erb/dll",
     "eslint.config.mjs",
