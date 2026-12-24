@@ -174,10 +174,14 @@ if (
   const out = flagValue(args, '--out');
   if (!out)
     throw new Error('Say where to write the screenshots: --out <folder>');
+  const theme = flagValue(args, '--theme') ?? 'dark';
+  if (!['dark', 'light'].includes(theme)) {
+    throw new Error(`--theme is dark or light, not ${theme}`);
+  }
   const files = await takeSamples({
     out: path.resolve(out),
     renderer: path.resolve(flagValue(args, '--renderer') ?? DEFAULT_RENDERER),
-    theme: flagValue(args, '--theme') ?? 'dark',
+    theme,
     browser: flagValue(args, '--browser'),
   });
   files.forEach((file) => console.log(`Wrote ${file}`));

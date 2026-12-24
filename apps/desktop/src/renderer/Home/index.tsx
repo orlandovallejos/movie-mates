@@ -12,6 +12,14 @@ import Content from './Content';
 // Api
 import moviesApi from '../../api/Movies';
 
+/**
+ * The home screen: a random trending title in the hero, then the trending movies and shows. It asks TMDB for
+ * both lists once, when it opens; until they arrive there's no hero and the grids are empty.
+ *
+ * @returns The screen, with a page heading that only screen readers get.
+ * @example
+ * <Home /> // in Layout, for any path that isn't a title's
+ */
 const Home = () => {
   const [movies, setMovies] = React.useState<MovieItem[]>([]);
   const [series, setSeries] = React.useState<MovieItem[]>([]);
