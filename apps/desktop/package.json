@@ -18,6 +18,8 @@
     "start:renderer": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "screenshots": "storybook build && playwright test",
+    "screenshots:update": "node screenshots/update.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.storybook.json",
     "test": "jest --verbose=false --watchAll=false --coverage"
   },
@@ -154,6 +156,7 @@
     "@movie-mates/config": "*",
     "@movie-mates/core": "*",
     "@movie-mates/tokens": "*",
+    "@playwright/test": "^1.66.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@storybook/addon-themes": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",

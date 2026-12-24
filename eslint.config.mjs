@@ -19,6 +19,8 @@ export default [
       'apps/desktop/release/app/dist/',
       'apps/desktop/release/build/',
       'apps/desktop/storybook-static/',
+      'apps/desktop/screenshots/report/',
+      'apps/desktop/screenshots/results/',
       // ESLint 7 skipped dot-folders, so the build scripts were never linted. Kept that way.
       'apps/desktop/.erb/',
     ],
@@ -68,13 +70,14 @@ export default [
     cssFiles: ['apps/desktop/src/**/*.css', 'apps/desktop/.storybook/*.css'],
   }),
 
-  // Scripts outside the workspaces, the tokens' generator, and Claude's tools (claude-tools/README.md)
-  // run in Node or in headless Chromium, so the browser support list doesn't apply, and they report
+  // Scripts outside the workspaces, the tokens' generator, the screenshot tests, and Claude's tools
+  // (claude-tools/README.md) run in Node or in headless Chromium, so the browser support list doesn't apply, and they report
   // progress on the console.
   {
     files: [
       'scripts/**/*.{js,mjs}',
       'packages/tokens/scripts/**/*.ts',
+      'apps/desktop/screenshots/*.{ts,mjs}',
       'claude-tools/**/*.{js,mjs}',
     ],
     rules: {
