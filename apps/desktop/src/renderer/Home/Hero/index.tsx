@@ -40,9 +40,9 @@ const Hero = (props: Props) => {
         className="absolute inset-0 bg-linear-to-t from-background to-transparent to-35%"
       />
       <div className="absolute bottom-25 left-12 flex min-w-88 flex-col">
-        <span className="mb-5 text-4xl font-semibold text-overlay-foreground">
+        <h2 className="mb-5 text-4xl font-semibold text-overlay-foreground">
           {movie.title}
-        </span>
+        </h2>
         <div className="flex gap-3">
           <Button variant="primary">Trailer</Button>
           <Button variant="secondary">Watchlist</Button>

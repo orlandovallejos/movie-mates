@@ -35,6 +35,8 @@ const Home = () => {
 
   return (
     <div>
+      {/* The page's name, for screen readers only: the hero is a random title, so it can't name the page. */}
+      <h1 className="sr-only">Home</h1>
       {heroItem && <Hero movie={heroItem} />}
       <Content movies={movies} series={series} />
     </div>
