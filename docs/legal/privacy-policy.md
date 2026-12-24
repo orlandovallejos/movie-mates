@@ -47,7 +47,7 @@ device can call it).
 - **TMDB** (The Movie Database) provides the movie and TV information. Your device or our server asks TMDB for
   what you search for and the titles you open, and for suggestions based on your list names. TMDB never
   gets your email or your account.
-- **YouTube** plays trailers, in its privacy-enhanced mode.
+- **YouTube** plays trailers, in its privacy-enhanced mode. It's told that the player is in Movie Mates.
 - **Google and Apple**, if you sign in with them.
 - **[Email provider]** sends the sign-in emails.
 - **Apple's and Google's push services** deliver notifications to your phone, including their text (a

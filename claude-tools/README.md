@@ -26,6 +26,7 @@ session.
 | [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)    | A report on the screen, nothing written to disk                             |
 | [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215)   | JPGs, a PNG, and the console, fonts and hosts as text, in a folder you name |
 | [`stories/`](stories/)           | Opens every Storybook story, to find crashes and compare looks (#131) | A PNG per story and theme, in a folder you name                             |
+| [`trailer/`](trailer/)           | Checks that a trailer plays in the packaged macOS app (#235)          | A report on the screen, and two JPGs in a folder you name                   |
 
 ### wireframes
 
@@ -186,3 +187,25 @@ node claude-tools/stories/run.mjs --out <folder> --only common-button
 | -------------- | ---------------------------------------------------------------------------- |
 | `run.mjs`      | Lists the stories, opens four at a time, writes the pictures and the crashes |
 | `run.test.mjs` | Tests for its text helpers: `node --test claude-tools/stories/run.test.mjs`  |
+
+### trailer
+
+A trailer can play in `npm start` and fail in the packaged app, because one page comes from
+`http://localhost` and the other from a file (#235). This tool starts the packaged macOS app, opens the first
+of Home's titles that has a trailer, presses play, and checks that the video moves.
+
+```bash
+npm run package
+node claude-tools/trailer/check.mjs --app <path to Movie Mates.app> --out <folder>
+```
+
+- It prints the title, the `Referer` of each request for the player's page as it was really sent, the player's
+  error if it shows one, and how many seconds played. It ends with an error when nothing played.
+- It writes `trailer.jpg` (before pressing play) and, when there is no error, `playing.jpg`.
+- It uses a throwaway profile, so it doesn't touch the installed app's data.
+- It needs `apps/desktop/.env` and Playwright from the wireframe export, like [screenshots](#screenshots).
+
+| File             | What it holds                                                                 |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `check.mjs`      | Starts the app, opens a trailer, plays it, reports                            |
+| `check.test.mjs` | Tests for its text helpers: `node --test claude-tools/trailer/check.test.mjs` |

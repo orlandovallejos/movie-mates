@@ -16,6 +16,7 @@ import {
   BrowserWindow,
   shell,
   ipcMain,
+  session,
   IpcMainEvent,
   IpcMainInvokeEvent,
 } from 'electron';
@@ -28,6 +29,7 @@ import { resolveHtmlPath } from './util';
 import appEventsConstants from '../constants/appEvents.cjs';
 import { createTmdbClient } from './tmdb';
 import { isAllowedExternalUrl, isAppUrl } from './security';
+import { PLAYER_URLS, withReferer } from './trailer';
 
 // Read variable from .env file:
 dotenv.config();
@@ -270,6 +272,22 @@ const createWindow = async () => {
 };
 
 /**
+ * Makes every request for the trailer player's page say which page embeds it. YouTube refuses to play
+ * without that (see `trailer.ts`). Only the addresses in `PLAYER_URLS` are touched. Call it once, after
+ * the app is ready, since the session doesn't exist before.
+ *
+ * @example
+ * sendRefererToPlayer(); // → undefined; the next trailer's request carries a Referer
+ */
+const sendRefererToPlayer = (): void => {
+  session.defaultSession.webRequest.onBeforeSendHeaders(
+    { urls: PLAYER_URLS },
+    ({ requestHeaders }, callback) =>
+      callback({ requestHeaders: withReferer(requestHeaders) })
+  );
+};
+
+/**
  * Add event listeners...
  */
 
@@ -284,6 +302,7 @@ app.on('window-all-closed', () => {
 app
   .whenReady()
   .then(() => {
+    sendRefererToPlayer();
     createWindow();
     app.on('activate', () => {
       // On macOS it's common to re-create a window in the app when the
