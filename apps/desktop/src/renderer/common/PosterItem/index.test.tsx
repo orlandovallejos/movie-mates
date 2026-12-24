@@ -3,7 +3,7 @@
 /*------------------------------------------------*/
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -73,10 +73,18 @@ describe('<PosterItem />', () => {
     await screen.findByRole('img');
   });
 
-  it('should not render an image when there is no poster', () => {
+  it('should show a tile with the title when there is no poster', () => {
     renderPoster({ url: '' });
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getByText('My movie')).toBeVisible();
+    // The tile is inside the link, so its text is also the link's name.
+    const link = screen.getByRole('link', { name: 'My movie' });
+    expect(within(link).getByText('My movie')).toBeVisible();
+  });
+
+  it('should name the link after the title when there is a poster', async () => {
+    renderPoster({});
+
+    expect(await screen.findByRole('link', { name: 'My movie' })).toBeVisible();
   });
 });

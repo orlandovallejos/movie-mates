@@ -24,7 +24,8 @@ type Props = {
 
 /**
  * A title in a grid: its poster, name, rating and year. The poster lifts and glows in its own colors on
- * hover, and the whole poster opens the title's page.
+ * hover, and the whole poster opens the title's page. A title with no poster gets a plain tile with its
+ * name, the same size as a poster.
  *
  * @param props - The title's TMDB `id`, poster `url` (a path, empty when it has none), `title`,
  *   `voteAverage`, `releaseDate` (`YYYY-MM-DD`) and the `baseUrl` of its page (`/movie` or `/serie`).
@@ -82,12 +83,20 @@ const PosterItem = (props: Props) => {
           }
           className="m-auto h-77 w-52 rounded-md transition duration-normal hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
         >
-          {url && (
+          {url ? (
             <img
               src={imageHelper.getPosterImage(url)}
               alt={title}
               className="m-1 h-75 w-50 rounded-md"
             />
+          ) : (
+            // The same box as the image, so the grid stays even. Its text also names the link, as the
+            // image's alt text does. The whole title is below, so a very long one can be cut here.
+            <div className="m-1 flex h-75 w-50 items-center rounded-md bg-secondary p-4 text-center text-secondary-foreground">
+              <span className="line-clamp-6 w-full text-lg font-semibold wrap-break-word">
+                {title}
+              </span>
+            </div>
           )}
         </div>
       </Link>
