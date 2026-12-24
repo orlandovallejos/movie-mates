@@ -158,10 +158,27 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 - It stops if the window can't be 1280 × 800 (macOS keeps a window inside a smaller screen).
 - The screenshots are for the PR, not the repo: attach them to the PR instead of committing them.
 
-| File           | What it holds                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
-| `run.test.mjs` | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
+`samples.mjs` takes them with made-up titles instead, when a change needs a light or a dark poster, or a
+"before" and an "after" that match pixel by pixel (#236, #231). It opens the built page in headless Chromium, so it
+needs neither the TMDB token nor Electron, but it doesn't test the main process: `run.mjs` does.
+
+```bash
+npm run build
+node claude-tools/screenshots/samples.mjs --out <folder>
+node claude-tools/screenshots/samples.mjs --out <folder> --renderer <another build's dist/renderer> --theme light
+```
+
+- It writes `home.png` (the whole page) and `movieview-light.png`, `-dark`, `-mid` and `-gray`, by the poster's
+  color, and prints the tint and the text color each header drew. The backdrop goes from black to white.
+- `--theme` is `dark` (the default) or `light`; `--browser <path>` uses another Chromium, as in
+  [stories](#stories).
+
+| File               | What it holds                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `samples.mjs`      | Opens the built page with made-up titles, one per poster color, and screenshots them        |
+| `run.mjs`          | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
+| `run.test.mjs`     | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
+| `samples.test.mjs` | Tests for its pictures: `node --test claude-tools/screenshots/samples.test.mjs`             |
 
 ### stories
 

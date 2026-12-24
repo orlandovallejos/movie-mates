@@ -162,12 +162,11 @@ const Header = (props: Props) => {
           className="h-98 rounded-lg"
         />
         <div className="flex-1 px-8 pt-8">
-          {/* #231 fixes the heading levels. */}
           <h1 className="mb-2 text-2xl font-semibold">{movie.title}</h1>
-          <h4 className="text-base font-semibold">{movie.tagline}</h4>
-          <h5 className="mt-6 text-sm font-semibold">
+          <p className="text-base font-semibold">{movie.tagline}</p>
+          <p className="mt-6 text-sm font-semibold">
             {dateHelper.getFormattedDate(movie.release_date)}
-          </h5>
+          </p>
           <div className="my-6 flex items-center gap-3">
             {/* A dark disc behind the ring, so it reads on any tint. */}
             <div className="inline-flex rounded-full bg-background/80 p-1">

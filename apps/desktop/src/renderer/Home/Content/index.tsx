@@ -27,13 +27,13 @@ const Content = (props: Props) => {
     // `my-2` stands in for the browser's heading margins, which Preflight removes (#239): 0.67em, 9 px at
     // this size. leading-tight keeps their old height (text-sm alone brings a 20 px line).
     <div className="bg-background py-8">
-      <h1 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
+      <h2 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
         Trending movies
-      </h1>
+      </h2>
       <Section items={movies} baseUrl="movie" />
-      <h1 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
+      <h2 className="my-2 ml-10 text-sm leading-tight font-semibold text-foreground uppercase">
         Trending TV Shows
-      </h1>
+      </h2>
       <Section items={series} baseUrl="serie" />
     </div>
   );
