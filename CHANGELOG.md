@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Trailers play in the packaged app, instead of showing YouTube's "Error 153".
 - TMDB images are loaded over HTTPS, so the Content Security Policy no longer blocks them.
 - A failed TMDB request no longer prints the API token in the logs.
 - The update check no longer causes an unhandled promise rejection when there is no release yet.
