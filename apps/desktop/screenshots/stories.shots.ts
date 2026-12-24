@@ -9,17 +9,21 @@ const THEMES = ['dark', 'light'];
 // A made-up address: Playwright answers it with the built files, so no server has to run.
 const ORIGIN = 'http://stories.test';
 
-// What Storybook sends when a story crashes: while React draws it, before that, or in its `play` function.
+// What Storybook sends when a story crashes: while React draws it, before that, in its `play` function, or
+// somewhere else while `play` runs (a click handler, say).
 const CRASH_EVENTS = [
   'storyThrewException',
   'storyErrored',
   'playFunctionThrewException',
+  'unhandledErrorsWhilePlaying',
 ];
+
+type StorybookError = { message?: string; title?: string };
 
 // The part of Storybook's page we read: the last thing sent under each event's name.
 type StorybookWindow = {
   __STORYBOOK_ADDONS_CHANNEL__?: {
-    last: (event: string) => { message?: string; title?: string }[] | undefined;
+    last: (event: string) => (StorybookError | StorybookError[])[] | undefined;
   };
 };
 
@@ -84,7 +88,8 @@ async function storyDrawn(page: Page): Promise<string | undefined> {
     const { __STORYBOOK_ADDONS_CHANNEL__: channel } =
       window as unknown as StorybookWindow;
     if (!channel?.last('storyFinished')) return false;
-    const error = events.map((event) => channel.last(event)?.[0]).find(Boolean);
+    // Each event brings one error, except "unhandledErrorsWhilePlaying", which brings a list.
+    const error = events.flatMap((event) => channel.last(event)?.[0] ?? [])[0];
     // "storyErrored" has a title instead of a message.
     return { crash: error && (error.message ?? error.title ?? 'no message') };
   }, CRASH_EVENTS);
