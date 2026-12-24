@@ -20,7 +20,8 @@ npm run build-storybook
 npm run screenshots
 ```
 
-`npm run screenshots` needs a browser, once: `npx playwright install --only-shell chromium`.
+`npm run screenshots` needs a browser, once: `npx playwright install --only-shell chromium` (on Linux,
+add `--with-deps`).
 
 To run a check in one workspace only, add `-w` and the workspace name, for example
 `npm test -w @movie-mates/core` or `npm run lint -w @movie-mates/desktop`.
@@ -207,7 +208,8 @@ signed in. Look at the changed PNGs, commit them, and push. The reviewer sees ol
 
 **Baselines come only from CI.** macOS, Windows and Linux draw letters differently, so a picture taken on a Mac
 never matches. On a Mac or Windows, `npm run screenshots` still opens every story and fails on a crash, but
-doesn't compare.
+doesn't compare. On Linux it does compare, and may find differences that CI's Ubuntu 22.04 doesn't: CI's answer is
+the one that counts.
 
 ## Architecture decisions
 
