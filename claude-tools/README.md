@@ -197,8 +197,9 @@ node claude-tools/stories/run.mjs --out <folder> --only common-button
 - It ends with an error when a story crashes, also in its `play` function.
 - It needs Playwright and its browser from the wireframe export (`npm --prefix scripts/wireframes ci`, then
   `npm --prefix scripts/wireframes run setup`). `--browser <path>` uses another Chromium instead.
-- It isn't the screenshot test: it keeps no picture to compare with, and doesn't run in CI. That's #134, which
-  may replace it.
+- It isn't the screenshot test (`npm run screenshots`, #134). That one runs in CI and compares each story with
+  its baseline from Linux. This one writes the pictures to any folder, on any system, so Claude can look at them
+  and compare two branches on a Mac, where the baselines never match.
 
 | File           | What it holds                                                                |
 | -------------- | ---------------------------------------------------------------------------- |
