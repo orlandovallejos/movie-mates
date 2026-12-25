@@ -51,6 +51,7 @@ The Button, Text and Icon came from react-native-reusables on the same day.
 Our file picks a theme with an attribute on the root element, `[data-theme='dark']`. React Native has no root element
 and no attributes. Uniwind looks for its own marker instead (`:root` with a `.dark` or `.light` class) and doesn't
 recognize ours, so it reads both blocks as plain variables. The second one, light, overwrites the first.
+Classes with a `dark:` prefix do switch, so a screen can end up half and half.
 
 ### The fix
 
@@ -66,7 +67,8 @@ Give each block both selectors: Uniwind's and ours.
 
 It is one line in [`themeCss.ts`](../../../packages/tokens/src/themeCss.ts), and its tests. With it, `setTheme` gave the
 right colors for dark, light and dark again. In a browser, the page had the same colors as today with no attribute,
-with `dark`, with `light`, and with an attribute on an inner element.
+with `dark`, with `light`, and with an attribute on an inner element. The
+order of the two selectors doesn't matter: both orders switched.
 
 The selector relies on how Uniwind 1.14 recognizes themes, not on something it documents. The documented way is a
 `@variant dark { … }` block, which also worked, but only Uniwind defines the `light` variant, so it would need a second
@@ -106,7 +108,8 @@ const StyledIcon = withUniwind(IconImpl, {
 
 - **Some of their classes don't exist in our theme**, and nothing warns: `font-medium`, `font-extrabold`, `text-white`
   and `shadow-black/5`. `text-white` left the destructive button with a black label, because it also removes the
-  default text color; `text-destructive-foreground` fixes it.
+  default text color; `text-destructive-foreground` fixes it. In dark the button also
+  needs the solid `bg-destructive`: reusables' `dark:bg-destructive/60` is too dim for that label (about 3.3:1).
 - **`font-sans` shows the system font**, without an error. The token is a list of fallback fonts, but React Native
   takes a single font name. Mobile needs its own font token, and must load the font itself.
 - **Text styles aren't inherited** from a parent view as they are in a browser. Every text needs its color and font,
