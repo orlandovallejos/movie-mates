@@ -17,7 +17,11 @@ npm run typecheck
 npm test
 npm run build
 npm run build-storybook
+npm run screenshots
 ```
+
+`npm run screenshots` needs a browser, once: `npx playwright install --only-shell chromium` (on Linux,
+add `--with-deps`).
 
 To run a check in one workspace only, add `-w` and the workspace name, for example
 `npm test -w @movie-mates/core` or `npm run lint -w @movie-mates/desktop`.
@@ -183,6 +187,29 @@ with nvm). Commit from a terminal, or make Node available to the client.
   in both themes and at the three sizes, from the toolbar.
 - **Tests** live next to the code as `*.test.ts(x)`. Snapshots are for stable output only; review a snapshot
   diff before committing it.
+
+### Screenshot tests
+
+CI's `screenshots` job opens every story, in light and dark, and compares it with its picture in
+`apps/desktop/screenshots/baselines`. One different pixel fails the job. New stories are found on their own, and
+fail until they have a baseline.
+
+**When it fails**, open the run, download the `screenshots-diff` artifact, unzip it and open
+`report/index.html`: it shows expected, actual and difference side by side. If you didn't mean to change that,
+fix the code. If you did, wait for the job to finish and update the baselines:
+
+```bash
+npm run screenshots:update
+```
+
+It downloads the pictures CI took of your last pushed commit, so it needs the [GitHub CLI](https://cli.github.com/),
+signed in. Look at the changed PNGs, commit them, and push. The reviewer sees old and new in the PR's
+**Files changed** tab.
+
+**Baselines come only from CI.** macOS, Windows and Linux draw letters differently, so a picture taken on a Mac
+never matches. On a Mac or Windows, `npm run screenshots` still opens every story and fails on a crash, but
+doesn't compare. On Linux it does compare, and may find differences that CI's Ubuntu 22.04 doesn't: CI's answer is
+the one that counts.
 
 ## Architecture decisions
 
