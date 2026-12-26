@@ -10,7 +10,6 @@ package.
 | [`src/base.ts`](src/base.ts)         | Layer 1, **base values**: the palette, type scale, spacing step, radii, shadows, durations, easings |
 | [`src/roles.ts`](src/roles.ts)       | Layer 2, **roles**: what each color is for, mapped once per theme; spacing roles                    |
 | [`src/pairs.ts`](src/pairs.ts)       | The role pairs that sit on each other, with the contrast they need                                  |
-| [`src/contrast.ts`](src/contrast.ts) | WCAG contrast math, used by the tests                                                               |
 | [`src/themeCss.ts`](src/themeCss.ts) | The generator: turns the tokens into `theme.css`                                                    |
 | [`theme.css`](theme.css)             | **Generated**: what apps import. Don't edit it                                                      |
 
@@ -81,7 +80,11 @@ plain `node` ([below](#typescript-that-node-runs)).
 [`pairs.ts`](src/pairs.ts) lists every pair of roles drawn on each other, with the ratio
 [A11Y-2](../../docs/product/non-functional.md) asks for: 4.5:1 for text, 3:1 for icons, control borders and
 the focus ring. The tests measure each pair in both themes, so a token change that fails one fails CI, with a
-message such as `muted-foreground on card is at least 4.5:1 (it is 4.07:1)`.
+message such as `muted-foreground on card is at least 4.5:1 (it is 4.07:1)`. The math is `contrastHelper` in
+[`packages/core`](../core/src/contrast.ts), the same the app uses at runtime. Only the tests need it, so `core` is
+a dev dependency here, and `core` never imports the tokens.
+
+Every role must be in a pair, or in `uncheckedRoles` with a reason. A test fails for a role that is in neither.
 
 Three things are deliberately left out:
 
