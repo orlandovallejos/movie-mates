@@ -44,26 +44,37 @@ type Props = {
 const Likes = ({ items, onUnlike, onBrowse }: Props) => {
   const [shown, setShown] = React.useState(FIRST_PAGE);
   const grid = React.useRef<HTMLUListElement>(null);
-  // Where the title that was just unliked used to be, until the grid has drawn without it.
-  const unlikedAt = React.useRef<number>();
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  // What gets the focus once the grid has drawn again: the heart or the poster (its link) at this place.
+  const focusNext = React.useRef<{
+    on: '[aria-pressed]' | 'a';
+    index: number;
+  }>();
   const isEmpty = items.length === 0;
 
-  // The clicked heart leaves with its title, and the keyboard's place with it. So the heart that took its place
-  // gets the focus, or the last one when it was at the end.
+  // A click here can remove the very button that was clicked, and the keyboard's place with it. After an unlike, the
+  // heart that took its place gets the focus, or the last one, or the heading when there are no Likes left. After
+  // Show more, the first of the new posters does.
   React.useEffect(() => {
-    if (unlikedAt.current === undefined) return;
-    const hearts =
-      grid.current?.querySelectorAll<HTMLElement>('[aria-pressed]') ?? [];
-    hearts[Math.min(unlikedAt.current, hearts.length - 1)]?.focus();
-    unlikedAt.current = undefined;
-  }, [items]);
+    if (!focusNext.current) return;
+    const { on, index } = focusNext.current;
+    const targets = grid.current?.querySelectorAll<HTMLElement>(on) ?? [];
+    const target = targets[Math.min(index, targets.length - 1)];
+    (target ?? heading.current)?.focus();
+    focusNext.current = undefined;
+  }, [items, shown]);
 
   return (
     <div className="@container">
       <div className="px-4 py-8 @2xl:px-page">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="mb-3 text-2xl font-semibold text-foreground">
+            <h1
+              ref={heading}
+              // It can get the focus from the code above, but isn't a stop for Tab.
+              tabIndex={-1}
+              className="mb-3 text-2xl font-semibold text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+            >
               Likes
             </h1>
             <div className="flex flex-wrap items-center gap-3">
@@ -124,7 +135,7 @@ const Likes = ({ items, onUnlike, onBrowse }: Props) => {
                   item={item}
                   liked
                   onToggle={() => {
-                    unlikedAt.current = index;
+                    focusNext.current = { on: '[aria-pressed]', index };
                     onUnlike(item);
                   }}
                 />
@@ -134,7 +145,10 @@ const Likes = ({ items, onUnlike, onBrowse }: Props) => {
               <div className="mt-8 flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setShown(shown + NEXT_PAGE)}
+                  onClick={() => {
+                    focusNext.current = { on: 'a', index: shown };
+                    setShown(shown + NEXT_PAGE);
+                  }}
                   className="cursor-pointer rounded-sm border border-input px-6 py-3 text-base text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   Show more

@@ -31,11 +31,24 @@ const PosterWithHeart = ({ item, liked, onToggle }: Props) => (
       href={`#${item.id}`}
       className="block rounded-md outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
     >
-      <img
-        src={imageHelper.getPosterImage(item.posterPath)}
-        alt=""
-        className="aspect-2/3 w-full rounded-md object-cover"
-      />
+      {item.posterPath ? (
+        <img
+          src={imageHelper.getPosterImage(item.posterPath)}
+          alt=""
+          className="aspect-2/3 w-full rounded-md object-cover"
+        />
+      ) : (
+        // TMDB has no poster for some titles: a plain tile with the title, as in PosterItem (#262). The title is
+        // read once, from below.
+        <span
+          aria-hidden="true"
+          className="flex aspect-2/3 w-full items-center rounded-md bg-secondary p-3 text-center text-secondary-foreground"
+        >
+          <span className="line-clamp-4 w-full text-sm font-semibold wrap-break-word">
+            {item.title}
+          </span>
+        </span>
+      )}
       <span className="mt-2 block truncate text-sm text-foreground">
         {item.title}
       </span>

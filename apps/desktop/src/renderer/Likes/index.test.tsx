@@ -91,6 +91,33 @@ describe('<Likes />', () => {
     expect(screen.getByRole('button', { name: 'Like Title 3' })).toHaveFocus();
   });
 
+  it('should move the focus to the heading after the last unlike', () => {
+    const { rerender } = render(
+      <Likes items={likes(1)} onUnlike={jest.fn()} onBrowse={jest.fn()} />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Like Title 1' }));
+    rerender(<Likes items={[]} onUnlike={jest.fn()} onBrowse={jest.fn()} />);
+    expect(screen.getByRole('heading', { name: 'Likes' })).toHaveFocus();
+  });
+
+  it('should move the focus to the first new poster after Show more', () => {
+    renderLikes(30);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+    expect(screen.getByRole('link', { name: /^Title 21/ })).toHaveFocus();
+  });
+
+  it('should show a tile with the title when there is no poster', () => {
+    const { container } = render(
+      <Likes
+        items={[{ ...likes(1)[0], posterPath: '' }]}
+        onUnlike={jest.fn()}
+        onBrowse={jest.fn()}
+      />
+    );
+    expect(container.querySelector('img')).not.toBeInTheDocument();
+    expect(screen.getAllByText('Title 1')).toHaveLength(2);
+  });
+
   it('should count one Like in the singular', () => {
     renderLikes(1);
     expect(screen.getByText('1 Like')).toBeVisible();
