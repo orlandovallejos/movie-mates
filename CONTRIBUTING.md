@@ -18,9 +18,10 @@ npm test
 npm run build
 npm run build-storybook
 npm run screenshots
+npm run accessibility
 ```
 
-`npm run screenshots` needs a browser, once: `npx playwright install --only-shell chromium` (on Linux,
+The last two need a browser, once: `npx playwright install --only-shell chromium` (on Linux,
 add `--with-deps`).
 
 To run a check in one workspace only, add `-w` and the workspace name, for example
@@ -210,6 +211,15 @@ signed in. Look at the changed PNGs, commit them, and push. The reviewer sees ol
 never matches. On a Mac or Windows, `npm run screenshots` still opens every story and fails on a crash, but
 doesn't compare. On Linux it does compare, and may find differences that CI's Ubuntu 22.04 doesn't: CI's answer is
 the one that counts.
+
+### Accessibility check
+
+CI's `accessibility` job opens every story, in light and dark, and runs [axe](https://github.com/dequelabs/axe-core)
+on it, with its rules for WCAG 2.2 AA. A failure names the element, what's wrong and a page that explains the rule.
+It works the same on every system: `npm run accessibility`.
+
+axe finds only part of the problems. It can't measure text over a gradient or an image, and it doesn't check that
+the focus is visible. So still press Tab through a new component, and look at it in both themes.
 
 ## Architecture decisions
 

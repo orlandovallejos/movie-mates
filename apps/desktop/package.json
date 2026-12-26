@@ -18,7 +18,8 @@
     "start:renderer": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "screenshots": "storybook build && playwright test",
+    "accessibility": "storybook build && playwright test accessibility.shots",
+    "screenshots": "storybook build && playwright test stories.shots",
     "screenshots:update": "node screenshots/update.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.storybook.json",
     "test": "jest --verbose=false --watchAll=false --coverage"
@@ -150,6 +151,7 @@
     ]
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electron/notarize": "^3.1.2",
     "@electron/rebuild": "^4.2.1",
     "@fontsource-variable/league-spartan": "^5.3.1",
