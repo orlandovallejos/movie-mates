@@ -20,8 +20,10 @@ storyIds().forEach((id) => {
       // Only what helps to fix it: axe's whole answer is hundreds of lines.
       const problems = violations.map(({ impact, help, helpUrl, nodes }) => ({
         problem: `${help} (${impact})`,
-        elements: nodes.map(({ html }) => html),
-        why: nodes[0].failureSummary,
+        elements: nodes.map(({ html, failureSummary }) => ({
+          html,
+          why: failureSummary,
+        })),
         more: helpUrl,
       }));
       expect(problems, 'accessibility problems').toEqual([]);
