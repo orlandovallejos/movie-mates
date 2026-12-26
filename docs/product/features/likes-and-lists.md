@@ -40,7 +40,8 @@ Wireframes: [every state](../../design/wireframes/png/likes-and-lists--the-heart
       the poster
 - [ ] The heart fills at once, before the save finishes, with a short animation (none when the system asks
       for reduced motion)
-- [ ] Screen readers hear "Like Dune" and the pressed state (`aria-pressed` on desktop and web)
+- [ ] Screen readers hear "Like Dune" and the pressed state (`aria-pressed` on desktop and web). The button on
+      the hero and the title page shows a word, so its name starts with it: "Like Dune", then "Liked Dune".
 - [ ] A tap while a save is still running is queued, not lost: the last tap wins
 - [ ] **Privacy:** nothing changes for anyone else, unless the Like makes a match (MATCH). A Like that
       doesn't match is never shown, counted or notified to anyone.
