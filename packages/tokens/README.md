@@ -118,7 +118,8 @@ needs no build step and no extra tool. Three settings keep that safe:
 
 1. **Check for a role that already fits.** A new screen rarely needs a new color; it needs an existing role.
 2. **A new role:** add its name to `colorRoles` in `roles.ts`, then map it in **both** themes. The type check
-   tells you if one is missing. If it's drawn on something, add the pair to `pairs.ts` with its ratio.
+   tells you if one is missing. Then, in `pairs.ts`, add a pair for each role it's drawn on, with its ratio. If it
+   needs no contrast, add it to `uncheckedRoles` with the reason.
 3. **A new base value:** add it to `base.ts` only if no existing one is close. Name it by what it is
    (`blue-700`), not what it's for.
 4. **Not a color?** Spacing is a 4 px grid (`p-4` is 16 px), so most spaces need no token. A space with a job,
