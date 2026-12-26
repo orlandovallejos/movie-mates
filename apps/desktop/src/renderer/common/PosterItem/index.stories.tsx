@@ -33,8 +33,17 @@ const meta = preview.meta({
 /** Hover it: the poster lifts, and glows in the two colors read from its image. */
 export const Default = meta.story();
 
-/** TMDB has no poster for some titles. */
+/** TMDB has no poster for some titles: a plain tile shows the title instead, the same size as a poster. */
 export const NoPoster = meta.story({ args: { url: '' } });
+
+/** A very long title is cut to fit the tile, and is still whole below it. */
+export const NoPosterLongTitle = meta.story({
+  args: {
+    url: '',
+    title:
+      'The Extremely Long and Winding Story of the Last Sunset over the Hills, and of Everyone Who Climbed Up There to Watch It Go Down One More Time',
+  },
+});
 
 /** A title that doesn't fit on one line. */
 export const LongTitle = meta.story({
