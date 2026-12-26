@@ -9,3 +9,5 @@ How Movie Mates looks and why. The decisions behind the styling system and the t
   lives.
 - [Wireframes](wireframes/README.md): every screen on each client, lo-fi, with how to edit and export them.
 - [UI audit](audit.md): the state of the UI before the design system, with "before" screenshots.
+- [Spike: our theme on mobile](spikes/mobile-theme.md): what works when an Expo app uses our tokens, and what M9
+  should do.
