@@ -132,6 +132,7 @@
       "**/src/helpers/**/*.{ts,tsx}",
       "**/src/renderer/**/*.{ts,tsx}",
       "!**/*.stories.tsx",
+      "!**/src/renderer/designs/**",
       "!**/node_modules/**",
       "!**/release/**",
       "!**/.claude/**"
