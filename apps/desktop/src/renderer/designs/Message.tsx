@@ -5,10 +5,10 @@ import React from 'react';
 import { TriangleAlert } from 'lucide-react';
 
 type Props = {
-  children: string;
   action: string;
-  onAction: () => void;
+  children: string;
   error?: boolean;
+  onAction: () => void;
 };
 
 /**
@@ -21,7 +21,7 @@ type Props = {
  * @example
  * <Message action="Undo" onAction={putBack}>Removed from your Likes.</Message>
  */
-const Message = ({ children, action, onAction, error }: Props) => (
+const Message = ({ action, children, error, onAction }: Props) => (
   <div
     role="status"
     className="pointer-events-auto flex items-center gap-4 rounded-md bg-foreground px-4 py-3 text-sm text-background shadow-lg"

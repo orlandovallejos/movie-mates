@@ -17,7 +17,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export type RatingLevel = 'low' | 'medium' | 'high';
 
-// The arc's color for each level: the rating roles, checked at 3:1 on `background` and `card` (A11Y-2).
+// The arc's color for each level: the rating roles, checked at 3:1 on `background`, `card` and the `muted` track (A11Y-2).
 const LEVEL_STROKE: Record<RatingLevel, string> = {
   low: 'stroke-rating-low',
   medium: 'stroke-rating-medium',
@@ -43,8 +43,8 @@ export const ratingLevel = (value: number): RatingLevel => {
 };
 
 type Props = {
-  value: number;
   className?: string;
+  value: number;
 };
 
 /**
@@ -56,7 +56,7 @@ type Props = {
  * @example
  * <RatingRing value={7.8} /> // a green ring, 78 % full, around "7.8"
  */
-const RatingRing = ({ value, className }: Props) => {
+const RatingRing = ({ className, value }: Props) => {
   const clamped = Math.min(Math.max(value, 0), 10);
   const level = ratingLevel(clamped);
 

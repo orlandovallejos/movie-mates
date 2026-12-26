@@ -17,8 +17,8 @@ import HeartToggle from '../common/HeartToggle';
 
 type Props = {
   item: MovieItem;
-  overview: string;
   liked: boolean;
+  overview: string;
   onToggle: (liked: boolean) => void;
 };
 
@@ -32,7 +32,7 @@ type Props = {
  * @example
  * <HomeHero item={dune} overview="Paul Atreides…" liked={false} onToggle={setLiked} />
  */
-const HomeHero = ({ item, overview, liked, onToggle }: Props) => (
+const HomeHero = ({ item, liked, overview, onToggle }: Props) => (
   <section
     aria-label="Featured"
     // The backdrop is the title's own image, known only at runtime, so it's an inline style (#127).

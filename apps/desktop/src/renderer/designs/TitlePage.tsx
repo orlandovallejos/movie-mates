@@ -23,8 +23,8 @@ const FACTS = [
 
 type Props = {
   item: MovieItem;
-  overview: string;
   liked: boolean;
+  overview: string;
   status?: SaveStatus;
   onToggle: (liked: boolean) => void;
 };
@@ -39,7 +39,7 @@ type Props = {
  * @example
  * <TitlePage item={dune} overview="Paul Atreides…" liked onToggle={setLiked} />
  */
-const TitlePage = ({ item, overview, liked, status, onToggle }: Props) => (
+const TitlePage = ({ item, liked, overview, status, onToggle }: Props) => (
   <article
     // The app reads this color from the poster (node-vibrant). Here it's a token close to the drawn poster's.
     style={

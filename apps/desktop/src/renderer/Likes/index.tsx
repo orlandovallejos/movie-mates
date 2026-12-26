@@ -27,8 +27,8 @@ const FILTERS = ['Movies and TV shows', 'Sort: Date liked'];
 
 type Props = {
   items: MovieItem[];
-  onUnlike: (item: MovieItem) => void;
   onBrowse: () => void;
+  onUnlike: (item: MovieItem) => void;
 };
 
 /**
@@ -41,14 +41,14 @@ type Props = {
  * @example
  * <Likes items={likes} onUnlike={remove} onBrowse={goHome} />
  */
-const Likes = ({ items, onUnlike, onBrowse }: Props) => {
+const Likes = ({ items, onBrowse, onUnlike }: Props) => {
   const [shown, setShown] = React.useState(FIRST_PAGE);
   const grid = React.useRef<HTMLUListElement>(null);
   const heading = React.useRef<HTMLHeadingElement>(null);
   // What gets the focus once the grid has drawn again: the heart or the poster (its link) at this place.
   const focusNext = React.useRef<{
-    on: '[aria-pressed]' | 'a';
     index: number;
+    on: '[aria-pressed]' | 'a';
   }>();
   const isEmpty = items.length === 0;
 

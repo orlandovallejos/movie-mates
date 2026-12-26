@@ -10,8 +10,8 @@ import { MovieItem } from '@movie-mates/core';
 import PosterItem from '../../../common/PosterItem';
 
 type Props = {
-  items: MovieItem[];
   baseUrl: string;
+  items: MovieItem[];
 };
 
 /**

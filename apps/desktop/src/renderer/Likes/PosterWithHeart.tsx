@@ -12,8 +12,8 @@ import HeartToggle from '../common/HeartToggle';
 type Props = {
   item: MovieItem;
   liked: boolean;
-  onToggle: (liked: boolean) => void;
   quiet?: boolean;
+  onToggle: (liked: boolean) => void;
 };
 
 /**
@@ -27,7 +27,7 @@ type Props = {
  * @example
  * <PosterWithHeart item={dune} liked onToggle={() => remove(dune.id)} />
  */
-const PosterWithHeart = ({ item, liked, onToggle, quiet }: Props) => (
+const PosterWithHeart = ({ item, liked, quiet, onToggle }: Props) => (
   <li className="group/poster relative min-w-0">
     {/* M6 makes this a router link to the title's page. A design has no page to open. */}
     <a

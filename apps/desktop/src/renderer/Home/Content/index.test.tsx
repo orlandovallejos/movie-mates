@@ -15,8 +15,8 @@ jest.mock('./Section', () => ({
     items,
     baseUrl,
   }: {
-    items: { title: string }[];
     baseUrl: string;
+    items: { title: string }[];
   }) => (
     <ul data-testid={`section-${baseUrl}`}>
       {items.map((item) => (
