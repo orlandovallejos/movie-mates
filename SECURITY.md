@@ -108,4 +108,7 @@ The protections, and where they live:
 - **Builds are not code-signed or notarized yet**, and there are no published releases or auto-update
   channel (planned for M7). Do not install builds from unofficial sources.
 - **The YouTube trailer player is third-party content** loaded in an iframe. The CSP only allows
-  `youtube-nocookie.com` for frames.
+  `youtube-nocookie.com` for frames. YouTube plays a video only when the request says which page embeds it,
+  and the packaged app's page is a local file, which says nothing. So the main process adds a fixed `Referer`,
+  the app's page on GitHub, to requests for the player's page (`https://www.youtube-nocookie.com/embed/`) that
+  have none, and to no others (`apps/desktop/src/main/trailer.ts`).

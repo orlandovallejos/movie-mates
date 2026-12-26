@@ -26,6 +26,7 @@ session.
 | [`traceability/`](traceability/) | Checks that every story has a frame and every frame a story (#161)    | A report on the screen, nothing written to disk                             |
 | [`screenshots/`](screenshots/)   | Screenshots a built desktop app, to compare before and after (#215)   | JPGs, a PNG, and the console, fonts and hosts as text, in a folder you name |
 | [`stories/`](stories/)           | Opens every Storybook story, to find crashes and compare looks (#131) | A PNG per story and theme, in a folder you name                             |
+| [`trailer/`](trailer/)           | Checks that a trailer plays in the packaged macOS app (#235)          | A report on the screen, and two JPGs in a folder you name                   |
 
 ### wireframes
 
@@ -158,10 +159,27 @@ node claude-tools/screenshots/run.mjs --out <folder> --main <another build's mai
 - It stops if the window can't be 1280 × 800 (macOS keeps a window inside a smaller screen).
 - The screenshots are for the PR, not the repo: attach them to the PR instead of committing them.
 
-| File           | What it holds                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| `run.mjs`      | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
-| `run.test.mjs` | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
+`samples.mjs` takes them with made-up titles instead, when a change needs a light or a dark poster, or a
+"before" and an "after" that match pixel by pixel (#236, #231). It opens the built page in headless Chromium, so it
+needs neither the TMDB token nor Electron, but it doesn't test the main process: `run.mjs` does.
+
+```bash
+npm run build
+node claude-tools/screenshots/samples.mjs --out <folder>
+node claude-tools/screenshots/samples.mjs --out <folder> --renderer <another build's dist/renderer> --theme light
+```
+
+- It writes `home.png` (the whole page) and `movieview-light.png`, `-dark`, `-mid` and `-gray`, by the poster's
+  color, and prints the tint and the text color each header drew. The backdrop goes from black to white.
+- `--theme` is `dark` (the default) or `light`; `--browser <path>` uses another Chromium, as in
+  [stories](#stories).
+
+| File               | What it holds                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `samples.mjs`      | Opens the built page with made-up titles, one per poster color, and screenshots them        |
+| `run.mjs`          | Starts the app, walks Home → posters → MovieView → Tab → a trailer, writes the files        |
+| `run.test.mjs`     | Tests for its options and text helpers: `node --test claude-tools/screenshots/run.test.mjs` |
+| `samples.test.mjs` | Tests for its pictures: `node --test claude-tools/screenshots/samples.test.mjs`             |
 
 ### stories
 
@@ -179,10 +197,33 @@ node claude-tools/stories/run.mjs --out <folder> --only common-button
 - It ends with an error when a story crashes, also in its `play` function.
 - It needs Playwright and its browser from the wireframe export (`npm --prefix scripts/wireframes ci`, then
   `npm --prefix scripts/wireframes run setup`). `--browser <path>` uses another Chromium instead.
-- It isn't the screenshot test: it keeps no picture to compare with, and doesn't run in CI. That's #134, which
-  may replace it.
+- It isn't the screenshot test (`npm run screenshots`, #134). That one runs in CI and compares each story with
+  its baseline from Linux. This one writes the pictures to any folder, on any system, so Claude can look at them
+  and compare two branches on a Mac, where the baselines never match.
 
 | File           | What it holds                                                                |
 | -------------- | ---------------------------------------------------------------------------- |
 | `run.mjs`      | Lists the stories, opens four at a time, writes the pictures and the crashes |
 | `run.test.mjs` | Tests for its text helpers: `node --test claude-tools/stories/run.test.mjs`  |
+
+### trailer
+
+A trailer can play in `npm start` and fail in the packaged app, because one page comes from
+`http://localhost` and the other from a file (#235). This tool starts the packaged macOS app, opens the first
+of Home's titles that has a trailer, presses play, and checks that the video moves.
+
+```bash
+npm run package
+node claude-tools/trailer/check.mjs --app <path to Movie Mates.app> --out <folder>
+```
+
+- It prints the title, the `Referer` of each request for the player's page as it was really sent, the player's
+  error if it shows one, and how many seconds played. It ends with an error when nothing played.
+- It writes `trailer.jpg` (before pressing play) and, when there is no error, `playing.jpg`.
+- It uses a throwaway profile, so it doesn't touch the installed app's data.
+- It needs `apps/desktop/.env` and Playwright from the wireframe export, like [screenshots](#screenshots).
+
+| File             | What it holds                                                                 |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `check.mjs`      | Starts the app, opens a trailer, plays it, reports                            |
+| `check.test.mjs` | Tests for its text helpers: `node --test claude-tools/trailer/check.test.mjs` |

@@ -149,16 +149,18 @@ The TMDB token only exists in the main process; the renderer never sees it
 
 ## Scripts
 
-| Command                   | What it does                                                           |
-| ------------------------- | ---------------------------------------------------------------------- |
-| `npm start`               | Run the app in development with hot reload                             |
-| `npm run lint`            | Lint with ESLint                                                       |
-| `npm run typecheck`       | Type-check with TypeScript                                             |
-| `npm test`                | Run the tests with coverage; fails if coverage is below the thresholds |
-| `npm run build`           | Build the main and renderer bundles                                    |
-| `npm run package`         | Build and package an installer into `apps/desktop/release/build`       |
-| `npm run storybook`       | Show the shared components on their own, at http://localhost:6006      |
-| `npm run build-storybook` | Build Storybook as a static site into `apps/desktop/storybook-static`  |
+| Command                      | What it does                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `npm start`                  | Run the app in development with hot reload                                      |
+| `npm run lint`               | Lint with ESLint                                                                |
+| `npm run typecheck`          | Type-check with TypeScript                                                      |
+| `npm test`                   | Run the tests with coverage; fails if coverage is below the thresholds          |
+| `npm run build`              | Build the main and renderer bundles                                             |
+| `npm run package`            | Build and package an installer into `apps/desktop/release/build`                |
+| `npm run storybook`          | Show the shared components on their own, at http://localhost:6006               |
+| `npm run build-storybook`    | Build Storybook as a static site into `apps/desktop/storybook-static`           |
+| `npm run screenshots`        | Compare every story with its baseline ([how](CONTRIBUTING.md#screenshot-tests)) |
+| `npm run screenshots:update` | Download new baselines from CI                                                  |
 
 Run from the repo root. `lint`, `typecheck` and `test` run in every workspace; to run one workspace only, add
 `-w` and its name, for example `npm test -w @movie-mates/core`.
