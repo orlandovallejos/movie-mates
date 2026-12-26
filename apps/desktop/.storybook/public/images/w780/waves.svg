@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1170" viewBox="0 0 780 1170">
+  <!-- A made-up poster, drawn for the stories: a red sail on the sea. -->
+  <rect width="780" height="1170" fill="#9ed8db" />
+  <path d="M400 260 L400 740 L640 740 Z" fill="#d7263d" />
+  <path d="M370 340 L370 740 L200 740 Z" fill="#f7f4ea" />
+  <path d="M0 800 Q195 720 390 800 T780 800 V1170 H0 Z" fill="#1b7f9e" />
+  <path d="M0 960 Q195 880 390 960 T780 960 V1170 H0 Z" fill="#0f4c6b" />
+</svg>
