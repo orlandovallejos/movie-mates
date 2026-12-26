@@ -23,9 +23,9 @@ type Props = {
 };
 
 /**
- * A title in a grid: its poster, name, rating and year. The poster lifts and glows in its own colors on
- * hover, and the whole poster opens the title's page. A title with no poster gets a plain tile with its
- * name, the same size as a poster.
+ * A title in a grid: its poster, name, rating and year. The whole poster opens the title's page: it lifts and
+ * glows in its own colors on hover, and shows the focus ring when reached with the keyboard. A title with no
+ * poster gets a plain tile with its name, the same size as a poster.
  *
  * @param props - The title's TMDB `id`, poster `url` (a path, empty when it has none), `title`,
  *   `voteAverage`, `releaseDate` (`YYYY-MM-DD`) and the `baseUrl` of its page (`/movie` or `/serie`).
@@ -72,7 +72,9 @@ const PosterItem = (props: Props) => {
   return (
     // 248 px wide, padding included (Preflight makes every box `border-box`).
     <div className="h-auto w-62 overflow-hidden px-2 py-4">
-      <Link to={`${baseUrl}/${id}`} className="flex">
+      {/* The link is wider than the poster, so the poster draws the focus ring for it (`group`). The ring's color
+          is always set: `transition` would fade it in from the text color. */}
+      <Link to={`${baseUrl}/${id}`} className="group flex outline-none">
         <div
           // Runtime colors (above), read by the hover classes as --poster-tint and --poster-tint-dark.
           style={
@@ -81,7 +83,7 @@ const PosterItem = (props: Props) => {
               '--poster-tint-dark': tintDark,
             } as React.CSSProperties
           }
-          className="m-auto h-77 w-52 rounded-md transition duration-normal hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
+          className="m-auto h-77 w-52 rounded-md outline-offset-2 outline-ring transition duration-normal group-focus-visible:outline-2 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:bg-linear-to-r hover:from-(--poster-tint) hover:to-(--poster-tint-dark) hover:shadow-lg hover:shadow-(color:--poster-tint-dark)/50"
         >
           {url ? (
             <img

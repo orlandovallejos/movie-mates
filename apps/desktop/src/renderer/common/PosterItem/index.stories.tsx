@@ -3,6 +3,7 @@
 /*------------------------------------------------*/
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { expect, userEvent } from 'storybook/test';
 import preview from '#storybook/preview';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -32,6 +33,14 @@ const meta = preview.meta({
 
 /** Hover it: the poster lifts, and glows in the two colors read from its image. */
 export const Default = meta.story();
+
+/** Reached with the Tab key: the focus ring every control has, around the poster. */
+export const Focused = meta.story({
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('link')).toHaveFocus();
+  },
+});
 
 /** TMDB has no poster for some titles: a plain tile shows the title instead, the same size as a poster. */
 export const NoPoster = meta.story({ args: { url: '' } });
