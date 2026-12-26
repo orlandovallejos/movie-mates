@@ -17,7 +17,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export type RatingLevel = 'low' | 'medium' | 'high';
 
-// The arc's color for each level: the rating roles, checked at 3:1 on `background` and `card` (A11Y-2).
+// The arc's color for each level: the rating roles, checked at 3:1 on `background`, `card` and the `muted` track (A11Y-2).
 const LEVEL_STROKE: Record<RatingLevel, string> = {
   low: 'stroke-rating-low',
   medium: 'stroke-rating-medium',
