@@ -52,8 +52,18 @@ export const Saving = meta.story({ args: { liked: true, status: 'saving' } });
 /** The save failed: the heart is empty again, with a mark. The screen says so in a message, with Try again. */
 export const Failed = meta.story({ args: { status: 'failed' } });
 
-/** Offline, nothing can be saved: dashed, and a click does nothing. */
+/** Removing a Like failed: it's still liked, so the heart is full again, with the same mark. */
+export const FailedUnlike = meta.story({
+  args: { liked: true, status: 'failed' },
+});
+
+/** Offline, nothing can be saved: dashed. A click only asks the screen to say why (`onDisabledClick`). */
 export const Offline = meta.story({ args: { disabled: true } });
+
+/** Offline, a title you already like: still full, so you can see that you do. */
+export const OfflineLiked = meta.story({
+  args: { liked: true, disabled: true },
+});
 
 /** Reached with the Tab key: the focus ring every control has. Space and Enter toggle it. */
 export const Focused = meta.story({
@@ -67,6 +77,14 @@ export const Focused = meta.story({
 
 /** Click it: a heart that remembers, as the screens will make it. */
 export const TryIt = meta.story({
+  /**
+   * Keeps whether it's liked, as a screen would.
+   *
+   * @param args - The story's args: the `title` and the `variant`.
+   * @returns A heart that fills and empties.
+   * @example
+   * <Remembering title="Dune" />
+   */
   render: function Remembering(args) {
     const [liked, setLiked] = React.useState(false);
     return (
@@ -86,6 +104,12 @@ export const ButtonNotLiked = meta.story({ args: { variant: 'button' } });
 /** As wide as "Like", so the buttons next to it stay where they are. */
 export const ButtonLiked = meta.story({
   args: { variant: 'button', liked: true },
+  play: async ({ canvas }) => {
+    // The hidden "Like" isn't part of the name. Only a real browser knows that, so Jest can't check it.
+    await expect(
+      canvas.getByRole('button', { name: 'Liked The Last Sunset' })
+    ).toBePressed();
+  },
 });
 
 /** The same arc, around the button's heart. */

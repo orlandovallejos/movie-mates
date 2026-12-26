@@ -61,12 +61,22 @@ describe('<HeartToggle />', () => {
     ).toBeInTheDocument();
   });
 
-  it('should ignore clicks while disabled', () => {
+  it('should ask for the reason instead of toggling while disabled', () => {
     const onToggle = jest.fn();
+    const onDisabledClick = jest.fn();
     render(
-      <HeartToggle title="Dune" liked={false} disabled onToggle={onToggle} />
+      <HeartToggle
+        title="Dune"
+        liked={false}
+        disabled
+        onToggle={onToggle}
+        onDisabledClick={onDisabledClick}
+      />
     );
-    fireEvent.click(screen.getByRole('button'));
+    const heart = screen.getByRole('button');
+    expect(heart).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(heart);
     expect(onToggle).not.toHaveBeenCalled();
+    expect(onDisabledClick).toHaveBeenCalledTimes(1);
   });
 });

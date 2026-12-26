@@ -24,18 +24,19 @@ type Props = {
   status?: SaveStatus;
   variant?: 'icon' | 'button';
   disabled?: boolean;
+  onDisabledClick?: () => void;
   className?: string;
 };
 
 /**
  * The heart that likes or unlikes a title. It fills as soon as `liked` is true, also while the save is still
- * running, and a click during a save still counts (LIKE-1). A failed save comes back as `liked={false}` with
- * `status="failed"`: the empty heart gets a small mark, and the screen shows the message (LIKE-3).
+ * running, and a click during a save still counts (LIKE-1). When a save fails, the screen puts `liked` back to
+ * what it was and sets `status="failed"`: the heart gets a small mark, and the screen shows the message (LIKE-3).
  *
  * @param props - The `title` it likes, whether it's `liked`, and `onToggle`, called with the new value; the save's
  *   `status` (`idle` by default); the `variant`: `icon`, a disc for the corner of a poster (the default), or
- *   `button`, the main button of the hero and the title page; `disabled`, while offline; and a `className` that
- *   wins over its own.
+ *   `button`, the main button of the hero and the title page; `disabled`, while offline, when a click calls
+ *   `onDisabledClick` instead of `onToggle`; and a `className` that wins over its own.
  * @returns A toggle button: `aria-pressed` says whether the title is liked.
  * @example
  * <HeartToggle title="Dune" liked={false} onToggle={setLiked} /> // "Like Dune", not pressed
@@ -47,18 +48,23 @@ const HeartToggle = ({
   status,
   variant,
   disabled,
+  onDisabledClick,
   className,
 }: Props) => {
   const isIcon = variant === 'icon';
 
   /**
-   * Asks for the opposite of what's shown.
+   * Asks for the opposite of what's shown or, while disabled, for the reason to be said.
    *
    * @example
    * handleClick(); // onToggle(true) when the title isn't liked
    */
   const handleClick = () => {
-    onToggle(!liked);
+    if (disabled) {
+      onDisabledClick?.();
+    } else {
+      onToggle(!liked);
+    }
   };
 
   return (
@@ -69,18 +75,19 @@ const HeartToggle = ({
       aria-label={isIcon ? `Like ${title}` : undefined}
       aria-pressed={liked}
       aria-busy={status === 'saving'}
-      disabled={disabled}
+      // Not `disabled`, which would swallow the click: offline, a tap repeats the banner's message (LIKE-3).
+      aria-disabled={disabled}
       onClick={handleClick}
       className={cn(
         isIcon
           ? // The disc has the page's color, not a see-through one, so the heart reads on any poster in both
             // themes. `after:` makes the target 44 px around a 36 px disc (A11Y-7).
-            'relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-background text-foreground shadow-md outline-offset-2 after:absolute after:-inset-1 focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default'
+            'relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-background text-foreground shadow-md outline-offset-2 after:absolute after:-inset-1 focus-visible:outline-2 focus-visible:outline-ring'
           : cn(buttonVariants({ variant: 'primary' }), 'px-8'),
         'group/heart',
-        // An outline, not a border, so the size stays the same. Disabled, it never shows a focus ring.
+        // An outline, not a border, so the size stays the same. The focus ring takes its place.
         disabled &&
-          'outline-1 -outline-offset-1 outline-input outline-dashed bg-card text-muted-foreground shadow-none disabled:opacity-100',
+          'outline-1 -outline-offset-1 outline-input outline-dashed cursor-default focus-visible:outline-offset-2 focus-visible:outline-solid bg-card text-muted-foreground shadow-none hover:opacity-100',
         className
       )}
     >
@@ -105,7 +112,7 @@ const HeartToggle = ({
             className={cn(
               'absolute animate-spin motion-reduce:animate-none',
               // Along the edge of the disc; tighter on the button, so it doesn't touch the label.
-              isIcon ? '-inset-2 size-9' : '-inset-1.5 size-8'
+              isIcon ? '-inset-2 size-9' : '-inset-1 size-7'
             )}
           >
             <circle
@@ -154,6 +161,7 @@ HeartToggle.defaultProps = {
   status: 'idle',
   variant: 'icon',
   disabled: false,
+  onDisabledClick: undefined,
   className: undefined,
 } as Partial<Props>;
 
