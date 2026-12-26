@@ -3,6 +3,16 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import compat from 'eslint-plugin-compat';
+import perfectionist from 'eslint-plugin-perfectionist';
+
+// The order of a component's props: the values by name, then the functions (onToggle, onClose) by name.
+const PROPS_ORDER = {
+  type: 'natural',
+  order: 'asc',
+  // `method` is any property whose type is written as a function, such as `() => void`.
+  groups: ['unknown', 'method'],
+  newlinesBetween: 'ignore',
+};
 
 const reactConfig = [
   react.configs.flat.recommended,
@@ -69,6 +79,17 @@ const reactConfig = [
         },
       ],
       'jsx-a11y/lang': 'error',
+    },
+  },
+
+  // Component files only: the types elsewhere, such as TMDB's responses, keep the order that explains them best.
+  // `eslint --fix` sorts them.
+  {
+    files: ['**/*.tsx'],
+    plugins: { perfectionist },
+    rules: {
+      'perfectionist/sort-interfaces': ['error', PROPS_ORDER],
+      'perfectionist/sort-object-types': ['error', PROPS_ORDER],
     },
   },
 ];

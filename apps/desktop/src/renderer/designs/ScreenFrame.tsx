@@ -27,7 +27,7 @@ import { cn } from '../lib/utils';
 
 export type Size = 'desktop' | 'web' | 'phone';
 
-type Item = { label: string; icon: LucideIcon };
+type Item = { icon: LucideIcon; label: string };
 
 const LIKES: Item = { label: 'Likes', icon: Heart };
 const HOME: Item = { label: 'Home', icon: House };
@@ -52,10 +52,10 @@ const TABS: Item[] = [
 ];
 
 type Props = {
-  size: Size;
+  children: React.ReactNode;
   current: string;
   message?: React.ReactNode;
-  children: React.ReactNode;
+  size: Size;
 };
 
 /**
@@ -68,7 +68,7 @@ type Props = {
  * @example
  * <ScreenFrame size="phone" current="Likes"><Likes … /></ScreenFrame>
  */
-const ScreenFrame = ({ size, current, message, children }: Props) => {
+const ScreenFrame = ({ children, current, message, size }: Props) => {
   const isPhone = size === 'phone';
 
   /**

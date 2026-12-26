@@ -43,8 +43,8 @@ export const ratingLevel = (value: number): RatingLevel => {
 };
 
 type Props = {
-  value: number;
   className?: string;
+  value: number;
 };
 
 /**
@@ -56,7 +56,7 @@ type Props = {
  * @example
  * <RatingRing value={7.8} /> // a green ring, 78 % full, around "7.8"
  */
-const RatingRing = ({ value, className }: Props) => {
+const RatingRing = ({ className, value }: Props) => {
   const clamped = Math.min(Math.max(value, 0), 10);
   const level = ratingLevel(clamped);
 

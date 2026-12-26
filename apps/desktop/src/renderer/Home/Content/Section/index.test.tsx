@@ -11,7 +11,7 @@ import Section from './index';
 // The poster is tested on its own, here only what Section passes to it matters.
 jest.mock('../../../common/PosterItem', () => ({
   __esModule: true,
-  default: ({ title, baseUrl }: { title: string; baseUrl: string }) => (
+  default: ({ title, baseUrl }: { baseUrl: string; title: string }) => (
     <div data-testid="poster" data-base-url={baseUrl}>
       {title}
     </div>

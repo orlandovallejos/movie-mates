@@ -18,14 +18,14 @@ import { buttonVariants } from '../Button';
 export type SaveStatus = 'idle' | 'saving' | 'failed';
 
 type Props = {
-  title: string;
-  liked: boolean;
-  onToggle: (liked: boolean) => void;
-  status?: SaveStatus;
-  variant?: 'icon' | 'button';
-  disabled?: boolean;
-  onDisabledClick?: () => void;
   className?: string;
+  disabled?: boolean;
+  liked: boolean;
+  status?: SaveStatus;
+  title: string;
+  variant?: 'icon' | 'button';
+  onDisabledClick?: () => void;
+  onToggle: (liked: boolean) => void;
 };
 
 /**
@@ -42,14 +42,14 @@ type Props = {
  * <HeartToggle title="Dune" liked={false} onToggle={setLiked} /> // "Like Dune", not pressed
  */
 const HeartToggle = ({
-  title,
-  liked,
-  onToggle,
-  status,
-  variant,
-  disabled,
-  onDisabledClick,
   className,
+  disabled,
+  liked,
+  status,
+  title,
+  variant,
+  onDisabledClick,
+  onToggle,
 }: Props) => {
   const isIcon = variant === 'icon';
 
@@ -158,11 +158,11 @@ const HeartToggle = ({
 };
 
 HeartToggle.defaultProps = {
+  className: undefined,
+  disabled: false,
   status: 'idle',
   variant: 'icon',
-  disabled: false,
   onDisabledClick: undefined,
-  className: undefined,
 } as Partial<Props>;
 
 /*------------------------------------------------*/
