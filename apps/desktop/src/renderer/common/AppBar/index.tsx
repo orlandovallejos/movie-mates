@@ -88,7 +88,8 @@ const AppBar = () => {
         showBackground && 'backdrop-blur-xs backdrop-contrast-80'
       )}
     >
-      {/* Hovering the group, or reaching a button with the keyboard, shows every button's symbol. */}
+      {/* Hovering the group, or reaching a button with the keyboard, shows every button's symbol.
+          The buttons are small, so `mr-3` puts their centers 24 px apart, the least WCAG 2.2 allows. */}
       <div className="group inline p-3">
         {WINDOW_BUTTONS.map(({ label, onClick, color, image }) => (
           <button
@@ -96,7 +97,7 @@ const AppBar = () => {
             type="button"
             aria-label={label}
             onClick={onClick}
-            className="mr-2 inline-flex cursor-default rounded-full outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
+            className="mr-3 inline-flex cursor-default rounded-full outline-offset-2 last:mr-0 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <span className={cn('inline-flex size-3 rounded-full', color)}>
               <img
