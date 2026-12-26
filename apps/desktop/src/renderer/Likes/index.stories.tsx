@@ -13,7 +13,7 @@ import sampleTitles from '../designs/sampleTitles';
 import ScreenFrame, { Size } from '../designs/ScreenFrame';
 import Likes from './index';
 
-type Props = { size: Size; count: number };
+type Props = { count: number; size: Size };
 
 /**
  * The Likes screen in the app's frame, with Likes that live as long as the story: a heart removes its title, and

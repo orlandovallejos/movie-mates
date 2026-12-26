@@ -4,9 +4,9 @@
 import React from 'react';
 
 type Props = {
-  picture: React.ReactNode;
-  children: string;
   action?: React.ReactNode;
+  children: string;
+  picture: React.ReactNode;
 };
 
 /**
@@ -21,7 +21,7 @@ type Props = {
  *   Tap the heart on anything you&apos;d like to watch.
  * </EmptyState>
  */
-const EmptyState = ({ picture, children, action }: Props) => (
+const EmptyState = ({ action, children, picture }: Props) => (
   <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 py-section text-center">
     <div aria-hidden="true">{picture}</div>
     <p className="text-lg text-foreground">{children}</p>

@@ -59,7 +59,8 @@ CSS-in-JS library, back. Follow the [design principles](../../docs/design/princi
 - Storybook builds with Vite; the app builds with webpack. Don't use webpack-only features in a component.
 - `npm run build-storybook` (also in CI) fails when a story doesn't compile. `npm run screenshots` (also in CI) opens
   them all: it fails on a crash, and in CI when one looks different from its baseline. How to update baselines:
-  [CONTRIBUTING](../../CONTRIBUTING.md#screenshot-tests). To look at the pictures yourself, use
+  [CONTRIBUTING](../../CONTRIBUTING.md#screenshot-tests). `npm run accessibility` (also in CI) runs axe on each. To
+  look at the pictures yourself, use
   [`claude-tools/stories`](../../claude-tools/README.md#stories).
 - Nothing in a story may need the network, Electron or the app's data: AppBar's stories fake `window.electron`,
   and posters come from `.storybook/public`.

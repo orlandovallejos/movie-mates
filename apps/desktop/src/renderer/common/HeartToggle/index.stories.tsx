@@ -10,10 +10,10 @@ import preview from '#storybook/preview';
 import HeartToggle, { SaveStatus } from './index';
 
 type State = {
-  name: string;
-  liked: boolean;
-  status?: SaveStatus;
   disabled?: boolean;
+  liked: boolean;
+  name: string;
+  status?: SaveStatus;
 };
 
 const STATES: State[] = [

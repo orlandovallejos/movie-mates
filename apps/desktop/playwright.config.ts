@@ -1,8 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
 /*
- * The screenshot tests: every Storybook story, in both themes, compared with a picture in screenshots/baselines
- * (#134). They open the built Storybook, so build it first. How to run and update them: CONTRIBUTING.md.
+ * Two checks of every Storybook story, in both themes: it looks like its picture in screenshots/baselines
+ * (stories.shots.ts, #134), and axe finds no accessibility problem in it (accessibility.shots.ts, #135). They
+ * open the built Storybook, so build it first. How to run them, and update the pictures: CONTRIBUTING.md.
  */
 export default defineConfig({
   testDir: './screenshots',
@@ -17,7 +18,7 @@ export default defineConfig({
   ignoreSnapshots: process.platform !== 'linux',
   // A missing baseline fails, instead of being written and passing next time.
   updateSnapshots: 'none',
-  // Tests in the same file run at the same time too. All of them are in one file.
+  // Tests in the same file run at the same time too: each file has one per story.
   fullyParallel: true,
   // No second chance: a test that passes only sometimes is a bug to fix, not to hide.
   retries: 0,

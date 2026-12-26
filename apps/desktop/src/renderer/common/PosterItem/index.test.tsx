@@ -21,7 +21,7 @@ jest.mock('node-vibrant/browser', () => {
   };
 });
 
-type Overrides = { id?: string; url?: string; baseUrl?: string };
+type Overrides = { baseUrl?: string; id?: string; url?: string };
 
 const renderPoster = ({
   id = 'movie-01',

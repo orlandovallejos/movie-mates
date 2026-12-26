@@ -18,9 +18,10 @@ npm test
 npm run build
 npm run build-storybook
 npm run screenshots
+npm run accessibility
 ```
 
-`npm run screenshots` needs a browser, once: `npx playwright install --only-shell chromium` (on Linux,
+The last two need a browser, once: `npx playwright install --only-shell chromium` (on Linux,
 add `--with-deps`).
 
 To run a check in one workspace only, add `-w` and the workspace name, for example
@@ -151,7 +152,9 @@ with nvm). Commit from a terminal, or make Node available to the client.
 
 - **Formatting and linting** are handled by Prettier and ESLint (Airbnb and TypeScript rules). Run
   `npm run lint`. Don't disable a rule to make a check pass without a comment explaining why.
-- **TypeScript** is used throughout. Avoid `any`; type component props.
+- **TypeScript** is used throughout. Avoid `any`; type component props. In `.tsx` files, props go in order of
+  name, with the functions (`onToggle`) after the rest: `npx eslint --fix <file>` sorts the type, and the
+  function's parameters follow it by hand.
 - **Styling** uses only the design tokens' Tailwind classes ([ADR 5](docs/adr/0005-styling-and-design-tokens.md)).
   `npm run lint` rejects a class the theme doesn't define, such as `bg-red-500` (the theme clears Tailwind's
   own colors), and arbitrary values such as `top-[13px]` or `bg-[#123456]`. If no class fits, add a token in
@@ -210,6 +213,15 @@ signed in. Look at the changed PNGs, commit them, and push. The reviewer sees ol
 never matches. On a Mac or Windows, `npm run screenshots` still opens every story and fails on a crash, but
 doesn't compare. On Linux it does compare, and may find differences that CI's Ubuntu 22.04 doesn't: CI's answer is
 the one that counts.
+
+### Accessibility check
+
+CI's `accessibility` job opens every story, in light and dark, and runs [axe](https://github.com/dequelabs/axe-core)
+on it, with its rules for WCAG 2.2 AA. A failure names the element, what's wrong and a page that explains the rule.
+It works the same on every system: `npm run accessibility`.
+
+axe finds only part of the problems. It can't measure text over a gradient or an image, and it doesn't check that
+the focus is visible. So still press Tab through a new component, and look at it in both themes.
 
 ## Architecture decisions
 
