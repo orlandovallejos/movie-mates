@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1170" viewBox="0 0 780 1170">
+  <!-- A made-up poster, drawn for the stories: mountains in the snow, almost all light. -->
+  <rect width="780" height="1170" fill="#eef3f7" />
+  <path d="M0 800 L240 380 L430 690 L560 500 L780 820 V1170 H0 Z" fill="#c3d3df" />
+  <path d="M160 520 L240 380 L330 527 L250 580 Z" fill="#ffffff" />
+  <path d="M0 980 L300 840 L780 1000 V1170 H0 Z" fill="#ffffff" />
+</svg>

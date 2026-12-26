@@ -192,6 +192,7 @@ stories, and compares two runs to see what a change did to a component.
 npm run build-storybook
 node claude-tools/stories/run.mjs --out <folder>
 node claude-tools/stories/run.mjs --out <folder> --only common-button
+node claude-tools/stories/run.mjs --out <folder> --only likes--phone --size 390x844
 ```
 
 - It ends with an error when a story crashes, also in its `play` function.

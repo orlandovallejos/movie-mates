@@ -9,6 +9,7 @@
 //   node claude-tools/stories/run.mjs --out <folder> --only common-button
 //                                                       only the stories whose id starts with this
 //
+//   --size 390x844                                      the window's size (1280x720 without it), for screens
 //   --browser <path>                                    use this Chromium, when Playwright's own isn't there
 //
 // Playwright comes from the wireframe export script's folder: npm --prefix scripts/wireframes ci
@@ -56,6 +57,21 @@ export function pagesOf(index, only = '') {
         url: `${ORIGIN}/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`,
       }))
     );
+}
+
+/**
+ * Reads a window size written as width x height.
+ *
+ * @param {string} [text] - Such as "390x844".
+ * @returns {{ width: number, height: number } | undefined} The size, or `undefined` without a text.
+ * @example
+ * sizeOf('390x844'); // → { width: 390, height: 844 }
+ */
+export function sizeOf(text) {
+  if (!text) return undefined;
+  const [, width, height] = text.match(/^(\d+)x(\d+)$/) ?? [];
+  if (!width) throw new Error(`Not a size: "${text}". Write 390x844.`);
+  return { width: Number(width), height: Number(height) };
 }
 
 /**
@@ -121,13 +137,14 @@ async function capture(context, { name, url }, out) {
 /**
  * Takes a picture of every story, a few at a time.
  *
- * @param {{ out: string, only?: string, browser?: string }} options - The folder to write to (created when
- *   it isn't there), the start of the story ids to keep, and another Chromium's path.
+ * @param {{ out: string, only?: string, size?: string, browser?: string }} options - The folder to write to
+ *   (created when it isn't there), the start of the story ids to keep, the window's size, and another Chromium's
+ *   path.
  * @returns {Promise<{ count: number, problems: string[] }>} How many pictures, and what went wrong.
  * @example
  * await captureAll({ out: '/tmp/shots', only: 'common-button' }); // → { count: 8, problems: [] }
  */
-export async function captureAll({ out, only, browser }) {
+export async function captureAll({ out, only, size, browser }) {
   const indexFile = path.join(BUILT, 'index.json');
   if (!fs.existsSync(indexFile)) {
     throw new Error('No built Storybook. Run npm run build-storybook first.');
@@ -142,7 +159,11 @@ export async function captureAll({ out, only, browser }) {
   const problems = [];
   try {
     // Reduced motion, so no picture catches a transition halfway.
-    const context = await chrome.newContext({ reducedMotion: 'reduce' });
+    const context = await chrome.newContext({
+      reducedMotion: 'reduce',
+      // Playwright's own size when it's undefined.
+      viewport: sizeOf(size),
+    });
     await context.route(`${ORIGIN}/**`, (route) => {
       const file = path.join(BUILT, new URL(route.request().url()).pathname);
       return route.fulfill(
@@ -174,6 +195,7 @@ if (import.meta.main) {
   const { count, problems } = await captureAll({
     out: path.resolve(out),
     only: flagValue(args, '--only'),
+    size: flagValue(args, '--size'),
     browser: flagValue(args, '--browser'),
   });
   console.log(`${count} pictures in ${out}, ${problems.length} problems`);

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1170" viewBox="0 0 780 1170">
+  <!-- A made-up poster, drawn for the stories: leaves around a yellow door. -->
+  <rect width="780" height="1170" fill="#1f6f54" />
+  <rect x="250" y="430" width="280" height="560" rx="140" fill="#f2c14e" />
+  <circle cx="110" cy="240" r="220" fill="#2f9470" />
+  <circle cx="700" cy="180" r="260" fill="#175341" />
+  <circle cx="60" cy="1040" r="230" fill="#175341" />
+  <circle cx="740" cy="1060" r="200" fill="#2f9470" />
+</svg>

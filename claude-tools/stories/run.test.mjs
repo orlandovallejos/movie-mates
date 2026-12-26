@@ -5,7 +5,7 @@
 /* eslint-disable import/extensions -- no bundler here, so Node needs the .mjs */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { firstLine, pagesOf } from './run.mjs';
+import { firstLine, pagesOf, sizeOf } from './run.mjs';
 
 const index = {
   entries: {
@@ -35,4 +35,10 @@ test('pagesOf keeps only the stories asked for', () => {
 
 test('firstLine drops the colors and the rest of the message', () => {
   assert.equal(firstLine('\u001b[31mboom\u001b[39m\n\n<html>'), 'boom');
+});
+
+test('sizeOf reads width x height, and refuses anything else', () => {
+  assert.deepEqual(sizeOf('390x844'), { width: 390, height: 844 });
+  assert.equal(sizeOf(undefined), undefined);
+  assert.throws(() => sizeOf('phone'), /Not a size/);
 });

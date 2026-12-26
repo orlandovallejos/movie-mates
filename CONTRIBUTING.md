@@ -152,7 +152,9 @@ with nvm). Commit from a terminal, or make Node available to the client.
 
 - **Formatting and linting** are handled by Prettier and ESLint (Airbnb and TypeScript rules). Run
   `npm run lint`. Don't disable a rule to make a check pass without a comment explaining why.
-- **TypeScript** is used throughout. Avoid `any`; type component props.
+- **TypeScript** is used throughout. Avoid `any`; type component props. In `.tsx` files, props go in order of
+  name, with the functions (`onToggle`) after the rest: `npx eslint --fix <file>` sorts the type, and the
+  function's parameters follow it by hand.
 - **Styling** uses only the design tokens' Tailwind classes ([ADR 5](docs/adr/0005-styling-and-design-tokens.md)).
   `npm run lint` rejects a class the theme doesn't define, such as `bg-red-500` (the theme clears Tailwind's
   own colors), and arbitrary values such as `top-[13px]` or `bg-[#123456]`. If no class fits, add a token in

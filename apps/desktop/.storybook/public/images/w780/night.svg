@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1170" viewBox="0 0 780 1170">
+  <!-- A made-up poster, drawn for the stories: a moon over a city at night, almost all dark. -->
+  <rect width="780" height="1170" fill="#101a33" />
+  <circle cx="560" cy="260" r="110" fill="#e8ecf5" />
+  <path d="M0 700 H120 V560 H260 V760 H360 V480 H500 V680 H620 V600 H780 V1170 H0 Z" fill="#1d2c52" />
+  <path d="M0 900 H180 V800 H320 V940 H460 V780 H600 V880 H780 V1170 H0 Z" fill="#0a1020" />
+</svg>

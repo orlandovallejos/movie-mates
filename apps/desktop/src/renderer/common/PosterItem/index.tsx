@@ -14,12 +14,12 @@ import { imageHelper } from '@movie-mates/core';
 const FALLBACK_TINT = 'var(--color-poster-fallback)';
 
 type Props = {
-  id: string;
-  url: string;
-  title: string;
-  voteAverage: number;
-  releaseDate: string;
   baseUrl: string;
+  id: string;
+  releaseDate: string;
+  title: string;
+  url: string;
+  voteAverage: number;
 };
 
 /**
