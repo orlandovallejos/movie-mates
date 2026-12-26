@@ -123,7 +123,7 @@ jobs:
         run: |
           mkdir -p screenshots/baselines
           rm -f screenshots/baselines/*.png
-          npx playwright test --update-snapshots=all
+          npx playwright test stories.shots --update-snapshots=all
       - name: Upload the new baselines
         if: failure() && steps.retake.outcome == 'success'
         uses: actions/upload-artifact@v7
@@ -132,6 +132,20 @@ jobs:
           path: apps/desktop/screenshots/baselines/*.png
           if-no-files-found: error
           retention-days: 7
+
+  # Fails when axe finds an accessibility problem in a story, in either theme (#135). The log names the element
+  # and the rule.
+  accessibility:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run accessibility
 
   # Decides whether the installer has to be built. Pushes to main always build it; a pull request
   # skips it when every changed file is documentation.

@@ -161,6 +161,7 @@ The TMDB token only exists in the main process; the renderer never sees it
 | `npm run build-storybook`    | Build Storybook as a static site into `apps/desktop/storybook-static`           |
 | `npm run screenshots`        | Compare every story with its baseline ([how](CONTRIBUTING.md#screenshot-tests)) |
 | `npm run screenshots:update` | Download new baselines from CI                                                  |
+| `npm run accessibility`      | Check every story with axe ([how](CONTRIBUTING.md#accessibility-check))         |
 
 Run from the repo root. `lint`, `typecheck` and `test` run in every workspace; to run one workspace only, add
 `-w` and its name, for example `npm test -w @movie-mates/core`.
