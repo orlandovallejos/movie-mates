@@ -88,7 +88,7 @@ Every role must be in a pair, or in `uncheckedRoles` with a reason. A test fails
 
 Three things are deliberately left out:
 
-- **`border`** is a decorative divider, and WCAG doesn't ask decorative lines for contrast. Field and control
+- **`border`** and **`sidebar-border`** are decorative dividers, and WCAG doesn't ask decorative lines for contrast. Field and control
   borders use **`input`**, which is checked.
 - **The window buttons** (`window-close`, `window-minimize`, `window-maximize`) copy macOS's own, which
   people know by color and position, and each has a label for screen readers. On white they are under 3:1
