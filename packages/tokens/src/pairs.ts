@@ -35,11 +35,18 @@ const on = (
 ): ContrastPair[] => backs.map((back) => ({ front, back, min }));
 
 /** The surfaces that most text, icons and controls are drawn on. */
-const surfaces: ColorRole[] = ['background', 'card', 'popover', 'muted'];
+const surfaces: ColorRole[] = [
+  'background',
+  'card',
+  'popover',
+  'muted',
+  'secondary',
+  'accent',
+];
 
 export const contrastPairs: ContrastPair[] = [
   // Text, 4.5:1
-  ...on('foreground', ['background', 'muted'], 4.5),
+  ...on('foreground', surfaces, 4.5),
   ...on('card-foreground', ['card'], 4.5),
   ...on('popover-foreground', ['popover'], 4.5),
   ...on('muted-foreground', surfaces, 4.5),
@@ -62,12 +69,27 @@ export const contrastPairs: ContrastPair[] = [
 
   // Icons, control borders and the focus ring, 3:1
   ...on('ring', surfaces, 3),
-  ...on('sidebar-ring', ['sidebar'], 3),
+  ...on('sidebar-ring', ['sidebar', 'sidebar-accent'], 3),
   ...on('input', ['background', 'card', 'popover'], 3),
-  ...on('sidebar-primary', ['sidebar'], 3), // the selected item's icon
+  ...on('sidebar-primary', ['sidebar', 'sidebar-accent'], 3), // the selected item's icon
   ...on('liked', surfaces, 3),
   ...on('success', ['background', 'card', 'popover'], 3),
-  ...on('rating-low', ['background', 'card'], 3),
-  ...on('rating-medium', ['background', 'card'], 3),
-  ...on('rating-high', ['background', 'card'], 3),
+  // The rating ring's arc: `muted` is the ring's own track, which the arc is drawn over
+  ...on('rating-low', ['background', 'card', 'muted'], 3),
+  ...on('rating-medium', ['background', 'card', 'muted'], 3),
+  ...on('rating-high', ['background', 'card', 'muted'], 3),
 ];
+
+/**
+ * The roles that are in no pair, each with the reason. The tests fail for a role that is neither here nor in a
+ * pair, so a new color can't go unchecked by accident.
+ */
+export const uncheckedRoles: Partial<Record<ColorRole, string>> = {
+  border: 'a decorative divider; field and control borders use `input`',
+  'sidebar-border': 'a decorative divider',
+  'poster-fallback':
+    'a poster tint: the app picks the text on it at runtime (A11Y-3)',
+  'window-close': "copies macOS's own button, known by color and position",
+  'window-minimize': "copies macOS's own button, known by color and position",
+  'window-maximize': "copies macOS's own button, known by color and position",
+};

@@ -1,7 +1,7 @@
+import { contrastHelper } from '@movie-mates/core';
 import { palette } from './base.ts';
-import { contrastPairs } from './pairs.ts';
+import { contrastPairs, uncheckedRoles } from './pairs.ts';
 import { colorRoles, defaultTheme, spaceRoles, themes } from './roles.ts';
-import { contrastRatio } from './contrast.ts';
 
 const themeNames = Object.keys(themes) as (keyof typeof themes)[];
 
@@ -62,11 +62,22 @@ describe('contrast (A11Y-2, THEME-2)', () => {
     expect(unknown).toEqual([]);
   });
 
+  it('has every role in a pair, or listed with the reason it is not', () => {
+    const paired = new Set(
+      contrastPairs.flatMap(({ front, back }) => [front, back])
+    );
+    // Exactly one of the two: a role that gets a pair has to leave the list.
+    const wrong = colorRoles.filter(
+      (role) => paired.has(role) === role in uncheckedRoles
+    );
+    expect(wrong).toEqual([]);
+  });
+
   describe.each(themeNames)('%s', (name) => {
     const theme = themes[name];
     const cases = contrastPairs.map((pair) => ({
       ...pair,
-      ratio: contrastRatio(
+      ratio: contrastHelper.contrastRatio(
         palette[theme[pair.front]],
         palette[theme[pair.back]],
         pair.backdrop
