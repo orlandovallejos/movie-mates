@@ -135,6 +135,11 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [web](screens/matches-web.png), [phone](screens/matches-phone.png), [no matches yet](screens/matches-none.png), and
   [watched together](screens/matches-watched.png). Left for M7: the filters, **PickOne**, a poster's menu and the
   loading look. The phone puts the filters in one button and a sheet (M9).
+- **Matches** and the message of a new match (#133): Matches on [desktop](screens/matches-all-desktop.png),
+  [web](screens/matches-all-web.png) and the [phone](screens/matches-all-phone.png); the message on
+  [desktop](screens/new-match-desktop.png), [web](screens/new-match-web.png) and the
+  [phone](screens/new-match-phone.png). Left for M7: the celebration when your own Like makes the match (MATCH-1), and
+  the notification list.
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 

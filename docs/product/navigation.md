@@ -193,8 +193,8 @@ Likes, Profile and Matches. Matches holds Connections because that's where you l
 ### Notifications
 
 The list (NOTIF-5) is behind the bell on every client: a panel on desktop and web, a full screen on the
-phone. Opening an entry goes where its notification goes ([section 6](#6-deep-links)). System notifications
-(desktop), messages in the page (web) and push (phone) are described in NOTIF-4.
+phone. Opening an entry goes where its notification goes ([section 6](#6-deep-links)). Messages in the
+app, system notifications (desktop) and push (phone) are described in NOTIF-4.
 
 ### On every screen
 
