@@ -184,8 +184,8 @@ never. **Milestone** is where the feature is first built.
 | `NOTIF`  | Notification list in the app                                             | ✓     | ✓     | ✓     | first version | M7        |
 | `NOTIF`  | Email notifications                                                      | later | later | later | later         | —         |
 
-Notifications arrive as system notifications on desktop (M7), in the app on the web (M8) and as push on the
-phone (M9).
+With the app in front, a notification is a short message in it, on every client. Otherwise it's a system
+notification on desktop (M7), a push on the phone (M9), and on the web it waits in the list (M8).
 
 ### Profile and settings
 

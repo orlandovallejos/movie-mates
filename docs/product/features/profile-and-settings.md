@@ -137,7 +137,7 @@ Wireframes: [desktop and web](../../design/wireframes/png/profile-and-settings--
 
 - [ ] **What:** New matches (on), Accepted invites (on). Stored on the account.
 - [ ] **How**, for this device: **Desktop notifications** (desktop, on), **Push notifications** (phone, on
-      once permission is given), **In-app messages** (web, on). Stored on the device.
+      once permission is given), **In-app messages** (all three, on). Stored on the device.
 - [ ] When the system has notifications turned off for the app, the switch says so and links to the system
       settings, instead of pretending to be on
 - [ ] **Muted connections:** the list of muted connections, each with **Unmute** (CONN-2)
@@ -271,7 +271,7 @@ provider data has its own rule in the
 | New matches, accepted invites        | Notifications | On, on                             | D W M   | Account                    | M7        |
 | Desktop notifications                | Notifications | On                                 | D       | Device                     | M7        |
 | Push notifications                   | Notifications | On once permission is given        | M       | Device                     | M9        |
-| In-app messages                      | Notifications | On                                 | W       | Device                     | M8        |
+| In-app messages                      | Notifications | On                                 | D W M   | Device                     | M7        |
 | Muted connections                    | Notifications | None                               | D W M   | Account                    | M7        |
 | Language for titles and descriptions | Content       | System language, otherwise English | D W M   | Account (device before M7) | M5        |
 | Region (Country on your profile)     | Content       | United States                      | D W M   | Account (device before M7) | M5        |

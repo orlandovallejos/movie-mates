@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
@@ -38,6 +38,29 @@ describe('<Matches />', () => {
     expect(screen.getByRole('link')).toHaveTextContent(/1 match$/);
     rerender(matchesWith(0, 0));
     expect(screen.getByRole('link')).toHaveTextContent(/No matches yet$/);
+  });
+
+  it('should say which lists are muted, and open Connections on the phone', () => {
+    const onConnections = jest.fn();
+    render(
+      <Matches
+        you="Alex"
+        lists={[
+          {
+            id: 'sam',
+            isMuted: true,
+            matches: 2,
+            name: 'Sam',
+            newOnes: 0,
+            posters: [],
+          },
+        ]}
+        onConnections={onConnections}
+      />
+    );
+    expect(screen.getByRole('link')).toHaveTextContent('Muted');
+    fireEvent.click(screen.getByRole('button', { name: 'Connections' }));
+    expect(onConnections).toHaveBeenCalledTimes(1);
   });
 
   it('should announce a new match without taking the focus', () => {
