@@ -65,3 +65,20 @@ export const WithAction = meta.story({
     ),
   },
 });
+
+/** On a shared list: more facts than the year, and a tag on the new matches. */
+export const Matches = meta.story({
+  args: {
+    items: sampleTitles(4),
+    children: (item) => (
+      <PosterWithHeart
+        key={item.id}
+        item={item}
+        facts="2024 · Movie · 1 h 46"
+        isNew={item.id === '1'}
+        liked
+        onToggle={fn()}
+      />
+    ),
+  },
+});

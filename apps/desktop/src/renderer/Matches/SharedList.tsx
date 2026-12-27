@@ -23,24 +23,27 @@ import { cn } from '../lib/utils';
 const FILTERS = ['All types', 'All genres', 'Any runtime'];
 
 type Match = { facts: string; isNew?: boolean; item: MovieItem };
+// A watched title stays when someone unlikes it (decision 7), so only these can have an empty heart.
+type Watched = Match & { liked: boolean };
 
 type Props = {
   matches: Match[];
   name: string;
-  watched: Match[];
+  watched: Watched[];
   you: string;
   onBack: () => void;
   onBrowse: () => void;
   onPick: () => void;
-  onUnlike: (item: MovieItem) => void;
+  onToggleLike: (item: MovieItem) => void;
 };
 
 /**
  * The titles that you and one other person both like, newest match first, and under them the ones you watched
- * together. Every heart is filled: a match is always one of your Likes, so unliking takes it out of the list.
+ * together. A match is always one of your Likes, so its heart is filled and unliking takes it out of the
+ * list. A watched title stays, liked or not.
  *
  * @param props - The other person's `name` and yours (`you`); the `matches` and the `watched` ones, each with the
- *   `facts` under its title; `onPick`, for Pick one for us; `onUnlike`; and `onBack` and `onBrowse`.
+ *   `facts` under its title; `onPick`, for Pick one for us; `onToggleLike`; and `onBack` and `onBrowse`.
  * @returns The screen, without the sidebar or the tab bar around it. It never says when, or how much, the other person
  *   likes things (P1, P2).
  * @example
@@ -54,7 +57,7 @@ const SharedList = ({
   onBack,
   onBrowse,
   onPick,
-  onUnlike,
+  onToggleLike,
 }: Props) => {
   const [isWatchedOpen, setIsWatchedOpen] = React.useState(false);
   const watchedId = React.useId();
@@ -76,7 +79,7 @@ const SharedList = ({
    * @example
    * gridOf(watched);
    */
-  const gridOf = (shown: Match[]) => (
+  const gridOf = (shown: (Match | Watched)[]) => (
     <PosterGrid items={shown.map(({ item }) => item)}>
       {(item) => {
         const match = shown.find((other) => other.item.id === item.id);
@@ -86,8 +89,8 @@ const SharedList = ({
             item={item}
             facts={match?.facts}
             isNew={match?.isNew}
-            liked
-            onToggle={() => onUnlike(item)}
+            liked={!match || !('liked' in match) || match.liked}
+            onToggle={() => onToggleLike(item)}
           />
         );
       }}
@@ -128,8 +131,9 @@ const SharedList = ({
             }
             action={<Button onClick={onBrowse}>Browse titles</Button>}
           >
-            No matches yet. Keep liking titles: when you both like the same one,
-            it shows up here.
+            {watched.length > 0
+              ? `You've watched all your matches. Keep liking titles: when you both like the same one, it shows up here.`
+              : 'No matches yet. Keep liking titles: when you both like the same one, it shows up here.'}
           </EmptyState>
         ) : (
           gridOf(matches)

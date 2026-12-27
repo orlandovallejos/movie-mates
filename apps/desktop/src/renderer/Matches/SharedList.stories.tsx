@@ -36,6 +36,8 @@ const SharedListInApp = ({ count, size }: Props) => {
   }>();
   const facts = size === 'phone' ? PHONE_FACTS : FACTS;
   const watched = sampleTitles(count + 3).slice(count);
+  // One you watched and don't like any more: it stays, with an empty heart.
+  const [unlikedIds, setUnlikedIds] = React.useState([`${count + 2}`]);
 
   return (
     <ScreenFrame
@@ -69,12 +71,21 @@ const SharedListInApp = ({ count, size }: Props) => {
             : watched.map((item, index) => ({
                 item,
                 facts: `Watched ${DAYS[index]}`,
+                liked: !unlikedIds.includes(item.id),
               }))
         }
         onBack={() => {}}
         onBrowse={() => {}}
         onPick={() => {}}
-        onUnlike={({ id, title }) => {
+        onToggleLike={({ id, title }) => {
+          if (watched.some((item) => item.id === id)) {
+            setUnlikedIds(
+              unlikedIds.includes(id)
+                ? unlikedIds.filter((other) => other !== id)
+                : [...unlikedIds, id]
+            );
+            return;
+          }
           setUnliked({ before: items, title });
           setItems(items.filter((item) => item.id !== id));
         }}
@@ -106,7 +117,7 @@ export const Web = meta.story({
 /** The same, on the phone. */
 export const Phone = meta.story(phone);
 
-/** The titles you watched, under the matches, closed until you open them. */
+/** The titles you watched, under the matches, closed until you open them. One lost your Like, and stays. */
 export const Watched = meta.story({
   args: { count: 1 },
   play: async ({ canvas }) => {
