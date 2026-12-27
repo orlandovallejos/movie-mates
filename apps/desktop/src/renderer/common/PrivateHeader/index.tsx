@@ -2,10 +2,10 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { ChevronLeft } from 'lucide-react';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
+import BackButton from '../BackButton';
 import PrivateBadge from '../PrivateBadge';
 
 type Props = {
@@ -35,14 +35,7 @@ const PrivateHeader = React.forwardRef<HTMLHeadingElement, Props>(
     <header className="mb-6 flex flex-wrap items-center gap-4 @2xl:items-end">
       {back && (
         <div className="order-1 flex-1 @2xl:w-full @2xl:flex-none">
-          <button
-            type="button"
-            onClick={onBack}
-            className="-ml-1 inline-flex cursor-pointer items-center gap-1 rounded-sm py-2 pr-2 text-base text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <ChevronLeft aria-hidden="true" className="size-5" />
-            {back}
-          </button>
+          <BackButton onClick={onBack}>{back}</BackButton>
         </div>
       )}
       <div className="order-3 w-full min-w-0 @2xl:order-2 @2xl:w-auto @2xl:flex-1">
