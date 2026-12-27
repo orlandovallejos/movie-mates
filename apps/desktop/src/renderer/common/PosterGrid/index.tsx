@@ -6,6 +6,7 @@ import { MovieItem } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
+import useLostFocus from '../../lib/useLostFocus';
 import Button from '../Button';
 
 // Decision 18: 20 titles, then 30 more with each Show more.
@@ -31,12 +32,13 @@ type Props = {
  * @returns The list, and Show more while there are titles left.
  * @example
  * <PosterGrid items={likes}>
- *   {(item) => <PosterWithHeart key={item.id} item={item} liked onToggle={remove} />}
+ *   {(item) => <PosterWithHeart key={item.id} item={item} liked onToggle={() => remove(item)} />}
  * </PosterGrid>
  */
 const PosterGrid = ({ items, children }: Props) => {
   const [shown, setShown] = React.useState(FIRST_PAGE);
   const grid = React.useRef<HTMLUListElement>(null);
+  const isFocusLost = useLostFocus();
   // The control that was used last, and where it was.
   const last = React.useRef<{ control: Element; index: number }>();
   const showMoreFrom = React.useRef<number>();
@@ -73,11 +75,11 @@ const PosterGrid = ({ items, children }: Props) => {
   };
 
   React.useEffect(() => {
-    if (!last.current || last.current.control.isConnected) return;
+    if (!last.current || !isFocusLost()) return;
     const { control, index } = last.current;
     last.current = undefined;
     focusOn(index, control.matches(HEART) ? HEART : 'a');
-  }, [items]);
+  }, [items, isFocusLost]);
 
   React.useEffect(() => {
     if (showMoreFrom.current === undefined) return;
