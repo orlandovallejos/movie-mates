@@ -133,6 +133,8 @@ function DialogContent({
   children,
   sheet = false,
   showCloseButton = true,
+  onCloseAutoFocus,
+  onOpenAutoFocus,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   sheet?: boolean;
@@ -150,11 +152,16 @@ function DialogContent({
             'max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-5/6 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:rounded-b-none max-sm:border-b-0',
           className
         )}
-        onOpenAutoFocus={() => {
+        onOpenAutoFocus={(event) => {
           openedFrom.current = document.activeElement;
+          onOpenAutoFocus?.(event);
         }}
-        onCloseAutoFocus={() => {
-          if (openedFrom.current instanceof HTMLElement)
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event);
+          if (
+            !event.defaultPrevented &&
+            openedFrom.current instanceof HTMLElement
+          )
             openedFrom.current.focus();
         }}
         {...props}
