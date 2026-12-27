@@ -261,6 +261,22 @@ export const Removed = meta.story({
   },
 });
 
+/** Undo puts the title back in its place. */
+export const Undone = meta.story({
+  play: async ({ canvas }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'More about Night Shift' })
+    );
+    await userEvent.click(
+      await within(document.body).findByRole('menuitem', { name: /^Remove/ })
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
+    await expect(canvas.getAllByRole('listitem')[1]).toHaveTextContent(
+      'Night Shift'
+    );
+  },
+});
+
 /** A new list, or one that lost its last title. */
 export const Empty = meta.story({ args: { name: 'Marvel', count: 0 } });
 
