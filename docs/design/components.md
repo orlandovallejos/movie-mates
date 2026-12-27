@@ -101,7 +101,11 @@ sometimes on top of a copied one. A component is copied when an issue first need
 
 - **HeartToggle** (#132): every state, in [dark](screens/heart-dark.png) and [light](screens/heart-light.png). On
   mobile, the filled heart needs [a small change to the icon](spikes/mobile-theme.md#filled-icons).
-- **PrivateBadge** and **EmptyState** (#132), for the Likes screen.
+- **The Likes screen** (#132), with **PrivateBadge** and **EmptyState**: [desktop](screens/likes-desktop.png),
+  [web](screens/likes-web.png), [phone](screens/likes-phone.png), with no Likes yet on
+  [desktop](screens/likes-empty-desktop.png) and the [phone](screens/likes-empty-phone.png), and
+  [after removing one](screens/likes-removed.png). Left for later: "Your lists" at the top of the phone's screen
+  (#133), and the empty state's animation, the filters and a poster shared with PosterItem (M6).
 
 **Why the sheet, the dialog, the toast and the filters differ on mobile:** each platform has its own pattern for
 them. A
