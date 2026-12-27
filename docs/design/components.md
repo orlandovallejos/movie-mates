@@ -126,6 +126,10 @@ sometimes on top of a copied one. A component is copied when an issue first need
   and when it fails, on [desktop](screens/add-to-list-failed.png) and the
   [phone](screens/add-to-list-failed-phone.png), where the message is in the sheet. Next: the title page's design uses
   them.
+- **Connections** (#133), with **ConnectionCard** and **Avatar**: [desktop](screens/connections-desktop.png),
+  [web](screens/connections-web.png), [phone](screens/connections-phone.png), and
+  [nobody yet](screens/connections-none.png). Left for M7: offline, and the dot on Connections while an invite waits.
+  Left for M9: **Scan a code**, on the phone.
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
