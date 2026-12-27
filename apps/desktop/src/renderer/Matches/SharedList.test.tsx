@@ -34,7 +34,7 @@ const sharedListOf = (
     onBack={jest.fn()}
     onBrowse={jest.fn()}
     onPick={jest.fn()}
-    onUnlike={jest.fn()}
+    onToggleLike={jest.fn()}
     // eslint-disable-next-line react/jsx-props-no-spreading -- what each test changes
     {...props}
   />
@@ -58,12 +58,25 @@ describe('<SharedList />', () => {
 
   it('should keep the watched titles closed until you open them', () => {
     const [item] = sampleTitles(1);
-    render(sharedListOf(0, { watched: [{ item, facts: 'Watched Nov 14' }] }));
+    const onToggleLike = jest.fn();
+    render(
+      sharedListOf(0, {
+        watched: [{ item, facts: 'Watched Nov 14', liked: false }],
+        onToggleLike,
+      })
+    );
     const button = screen.getByRole('button', { name: 'Watched together (1)' });
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByText('Watched Nov 14')).not.toBeVisible();
     fireEvent.click(button);
     expect(screen.getByText('Watched Nov 14')).toBeVisible();
+    // It stays without your Like, and you can like it again.
+    const heart = screen.getByRole('button', { name: /^Like / });
+    expect(heart).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(heart);
+    expect(onToggleLike).toHaveBeenCalledWith(item);
+    // Not "No matches yet": that isn't true for these two.
+    expect(screen.getByText(/^You've watched all your matches/)).toBeVisible();
   });
 
   it('should offer nothing to pick or filter without matches', () => {
@@ -78,12 +91,12 @@ describe('<SharedList />', () => {
   });
 
   it('should give the focus to the title when the last match leaves', () => {
-    const onUnlike = jest.fn();
-    const { rerender } = render(sharedListOf(1, { onUnlike }));
+    const onToggleLike = jest.fn();
+    const { rerender } = render(sharedListOf(1, { onToggleLike }));
     const heart = screen.getByRole('button', { name: /^Like / });
     heart.focus();
     fireEvent.click(heart);
-    expect(onUnlike).toHaveBeenCalledTimes(1);
+    expect(onToggleLike).toHaveBeenCalledTimes(1);
     rerender(sharedListOf(0));
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
