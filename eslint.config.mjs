@@ -65,6 +65,8 @@ export default [
       // uses its dark vibrant color, for the hover glow
       '--poster-tint',
       '--poster-tint-dark',
+      // Radix, on Menu's panel: the height left between its button and the edge of the window
+      '--radix-dropdown-menu-content-available-height',
     ],
     // The tokens' own theme.css is where the values are written, so it isn't listed.
     cssFiles: ['apps/desktop/src/**/*.css', 'apps/desktop/.storybook/*.css'],
