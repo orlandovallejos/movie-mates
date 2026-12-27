@@ -36,7 +36,6 @@ type Props = {
  */
 const ListNameDialog = ({ name, taken, onClose, onSave }: Props) => {
   const [value, setValue] = React.useState(name ?? '');
-  const field = React.useRef<HTMLInputElement>(null);
   const isNew = name === undefined;
   const trimmed = value.trim();
   const isTaken = taken.some(
@@ -45,16 +44,8 @@ const ListNameDialog = ({ name, taken, onClose, onSave }: Props) => {
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        sheet
-        aria-describedby={undefined}
-        // The name comes selected, so typing replaces it.
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          field.current?.focus();
-          field.current?.select();
-        }}
-      >
+      {/* Radix gives the focus to the field and selects the name, so typing replaces it. */}
+      <DialogContent sheet aria-describedby={undefined}>
         <DialogTitle>{isNew ? 'New list' : 'Rename list'}</DialogTitle>
         <form
           className="flex flex-col gap-4"
@@ -64,7 +55,6 @@ const ListNameDialog = ({ name, taken, onClose, onSave }: Props) => {
           }}
         >
           <TextField
-            ref={field}
             label="Name"
             value={value}
             onChange={setValue}
