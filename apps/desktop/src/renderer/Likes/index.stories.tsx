@@ -48,7 +48,7 @@ const LikesInApp = ({ size, count }: Props) => {
     >
       <Likes
         items={items}
-        listCount={size === 'phone' ? 5 : undefined}
+        listCount={size === 'phone' ? 6 : undefined}
         onBrowse={fn()}
         onUnlike={({ id }) => {
           setBefore(items);

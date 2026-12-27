@@ -52,7 +52,7 @@ const MenuContent = ({
       sideOffset={4}
       collisionPadding={8}
       className={cn(
-        'z-50 max-w-xs min-w-56 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg',
+        'z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-xs min-w-56 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg',
         className
       )}
       {...props}
