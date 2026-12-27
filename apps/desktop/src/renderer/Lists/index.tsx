@@ -12,15 +12,14 @@ import Button from '../common/Button';
 import EmptyState from '../common/EmptyState';
 import ListCard from '../common/ListCard';
 import PrivateHeader from '../common/PrivateHeader';
+// Limits
+import { MOST_LISTS } from '../lib/listLimits';
 
 /*
  * The design of Your lists (#133). No route opens it yet: M6 gives it the saved lists.
  */
 
 export type OwnList = { id: string; name: string; titles: MovieItem[] };
-
-// The most lists one person can have.
-const MOST_LISTS = 100;
 
 type Props = {
   back?: string;
