@@ -3,8 +3,9 @@
  * shadcn/ui's Button (new-york style, shadcn 4.24), copied with `npx shadcn add button --dry-run --view` and
  * changed to keep our look (#131). What we changed from shadcn's copy:
  *
- * - Variants: ours (`primary`, `secondary`, `outlined`) instead of shadcn's six, and no `size` prop. Each
- *   variant has one size today. Add a size, or shadcn's `destructive` or `ghost`, when a screen needs it.
+ * - Variants: ours (`primary`, `secondary`, `quiet`, `outlined`) and shadcn's `destructive`, instead of shadcn's
+ *   six. Each variant has its own size; `size="compact"` narrows a wide one to sit next to another button. Add
+ *   shadcn's `ghost` or its other sizes when a screen needs them.
  * - `forwardRef`: shadcn's copy takes `ref` as a normal prop, which only works from React 19 (#99). Without it, a
  *   dialog couldn't give the focus back to the button that opened it.
  * - `type="button"` by default, so a Button inside a form doesn't submit it by surprise.
@@ -45,9 +46,20 @@ const buttonVariants = cva(
         // A quieter action over an image: the image shows through, blurred.
         secondary:
           'px-12 py-3 text-base text-overlay-foreground backdrop-blur-xs backdrop-contrast-80 hover:opacity-90',
+        // The other choice next to a main action (Cancel), or a quiet action on its own (Show more).
+        quiet:
+          'border border-input px-6 py-3 text-base text-foreground hover:opacity-90',
+        // An action that deletes something. Always with an icon too, so it isn't marked by its color alone (A11Y-9).
+        destructive:
+          'bg-destructive px-6 py-3 text-base text-destructive-foreground hover:opacity-90',
         // A small action inside content. It takes the color of the text around it.
         outlined:
           "border border-current px-3 py-1 text-xs [&_svg:not([class*='size-'])]:size-6 [&>span]:mt-1",
+      },
+      // After `variant`, so its padding wins over the variant's.
+      size: {
+        // As narrow as `quiet` and `destructive`: for a main action next to one of them, as in a dialog.
+        compact: 'px-6',
       },
     },
     defaultVariants: {
@@ -64,11 +76,12 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
   };
 
 /**
- * The app's button, in one of three looks. With `asChild`, it gives its look to its child instead of drawing a
- * `<button>`: for a link that looks like a button (`disabled` does nothing to a link). It passes its `ref` on, so a Radix trigger
- * (`<DialogTrigger asChild>`) can give focus back to it when its dialog closes.
+ * The app's button, in one of five looks. With `asChild`, it gives its look to its child instead of drawing a
+ * `<button>`: for a link that looks like a button (`disabled` does nothing to a link). It passes its `ref` on, so
+ * a Radix trigger (`<DialogTrigger asChild>`) can give focus back to it when its dialog closes.
  *
- * @param props - The variant (`primary` by default, `secondary` or `outlined`), `asChild`, plus anything a
+ * @param props - The variant (`primary` by default, `secondary`, `quiet`, `destructive` or `outlined`),
+ *   `size="compact"` for less space at the sides of a `primary` or `secondary` one, `asChild`, plus anything a
  *   `<button>` takes: `onClick`, `disabled`, `className`, the label (and an icon) as children.
  * @param ref - Set to the `<button>`, or to the child with `asChild`.
  * @returns A `<button type="button">`, or the child with the button's look.
@@ -77,7 +90,7 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
  * <Button asChild><Link to="/likes">See your Likes</Link></Button> // an <a> that looks like a button
  */
 const Button = React.forwardRef<HTMLButtonElement, Props>(
-  ({ variant, className, asChild = false, type, ...rest }, ref) => {
+  ({ variant, size, className, asChild = false, type, ...rest }, ref) => {
     const Comp = asChild ? Slot.Root : 'button';
 
     return (
@@ -86,7 +99,7 @@ const Button = React.forwardRef<HTMLButtonElement, Props>(
         data-slot="button"
         // A child may not be a button (a link has no such `type`), so it only gets one that was asked for.
         type={asChild ? type : (type ?? 'button')}
-        className={cn(buttonVariants({ variant }), className)}
+        className={cn(buttonVariants({ variant, size }), className)}
         {...rest}
       />
     );

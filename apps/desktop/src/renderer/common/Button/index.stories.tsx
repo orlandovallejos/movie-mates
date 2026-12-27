@@ -3,7 +3,7 @@
 /*------------------------------------------------*/
 import React from 'react';
 import { expect, fn, userEvent } from 'storybook/test';
-import { Play } from 'lucide-react';
+import { Play, Trash2 } from 'lucide-react';
 import preview from '#storybook/preview';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -18,8 +18,9 @@ const meta = preview.meta({
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outlined'],
+      options: ['primary', 'secondary', 'quiet', 'destructive', 'outlined'],
     },
+    size: { control: 'select', options: [undefined, 'compact'] },
   },
 });
 
@@ -36,6 +37,31 @@ export const Secondary = meta.story({
       </div>
     ),
   ],
+});
+
+/** The other choice next to a main action, or a quiet action on its own. */
+export const Quiet = meta.story({
+  args: { variant: 'quiet', children: 'Cancel' },
+});
+
+/** An action that deletes something: red, and with an icon, so the color isn't the only sign. */
+export const Destructive = meta.story({
+  // The label is an icon and text here, which the Controls panel can't edit.
+  argTypes: { children: { control: false } },
+  args: {
+    variant: 'destructive',
+    children: (
+      <>
+        <Trash2 aria-hidden="true" />
+        Delete
+      </>
+    ),
+  },
+});
+
+/** A main action with less space at its sides, to sit next to a quiet one in a dialog. */
+export const Compact = meta.story({
+  args: { size: 'compact', children: 'Create' },
 });
 
 /** A small action inside content, often with an icon. It takes the color of the text around it. */

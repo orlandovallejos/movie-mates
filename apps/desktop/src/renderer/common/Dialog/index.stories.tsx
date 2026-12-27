@@ -3,6 +3,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
+import { Trash2 } from 'lucide-react';
 import preview from '#storybook/preview';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -34,7 +35,7 @@ export const Closed = meta.story({
       </DialogTrigger>
       <DialogContent {...args}>
         <DialogTitle>Rename list</DialogTitle>
-        <DialogDescription>Everyone in it sees the new name.</DialogDescription>
+        <DialogDescription>Only you see its name.</DialogDescription>
       </DialogContent>
     </Dialog>
   ),
@@ -46,14 +47,14 @@ export const OneAction = meta.story({
     <Dialog defaultOpen>
       <DialogContent {...args}>
         <DialogHeader>
-          <DialogTitle>List shared</DialogTitle>
+          <DialogTitle>Invite someone</DialogTitle>
           <DialogDescription>
-            Everyone in your connection can see it now.
+            The link works once, until Nov 17.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button>Done</Button>
+            <Button size="compact">Copy link</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -61,22 +62,28 @@ export const OneAction = meta.story({
   ),
 });
 
-/** A question: it names the thing, Cancel comes first and has the focus, and the verb is on the button. */
+/** A question before deleting: it names the thing, Cancel comes first and has the focus, and the verb is on the button. */
 export const TwoActions = meta.story({
   args: { showCloseButton: false },
   render: (args) => (
     <Dialog defaultOpen>
       <DialogContent {...args}>
         <DialogHeader>
-          <DialogTitle>Delete Watch later?</DialogTitle>
-          <DialogDescription>Its 12 titles go too.</DialogDescription>
+          <DialogTitle>Delete &quot;Horror to watch alone&quot;?</DialogTitle>
+          <DialogDescription>
+            The list and its 12 titles will be deleted. Your Likes and your
+            other lists stay as they are.
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outlined">Cancel</Button>
+            <Button variant="quiet">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button>Delete</Button>
+            <Button variant="destructive">
+              <Trash2 aria-hidden="true" />
+              Delete
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

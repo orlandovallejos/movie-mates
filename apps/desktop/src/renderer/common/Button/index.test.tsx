@@ -20,14 +20,17 @@ const setupUser = () =>
   userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
 describe('<Button />', () => {
-  it.each(['primary', 'secondary', 'outlined'] as const)(
-    'should render a %s button with its label',
-    (variant) => {
-      render(<Button variant={variant}>Click me!</Button>);
+  it.each([
+    'primary',
+    'secondary',
+    'quiet',
+    'destructive',
+    'outlined',
+  ] as const)('should render a %s button with its label', (variant) => {
+    render(<Button variant={variant}>Click me!</Button>);
 
-      expect(screen.getByRole('button', { name: 'Click me!' })).toBeVisible();
-    }
-  );
+    expect(screen.getByRole('button', { name: 'Click me!' })).toBeVisible();
+  });
 
   it('should call onClick when it is clicked', async () => {
     const onClick = jest.fn();
@@ -73,6 +76,14 @@ describe('<Button />', () => {
 
     const button = screen.getByRole('button', { name: 'Click me!' });
     expect(button).toHaveClass('px-4', 'bg-primary');
+    expect(button).not.toHaveClass('px-12');
+  });
+
+  it('should be narrower when it is compact', () => {
+    render(<Button size="compact">Click me!</Button>);
+
+    const button = screen.getByRole('button', { name: 'Click me!' });
+    expect(button).toHaveClass('px-6', 'bg-primary');
     expect(button).not.toHaveClass('px-12');
   });
 
