@@ -116,8 +116,9 @@ function DialogOverlay({
 /**
  * The dialog's panel, centered over the scrim, with a close button in its corner.
  *
- * @param props - Radix's Content props; `showCloseButton` (true by default) shows the ✕ button, and a
- *   `className` wins over its own (`max-w-4xl` for a wider dialog).
+ * @param props - Radix's Content props; `showCloseButton` (true by default) shows the ✕ button; `sheet` puts it at
+ *   the bottom of a narrow window, as the phone's bottom sheet; and a `className` wins over its own (`max-w-4xl`
+ *   for a wider dialog).
  * @returns The scrim and the panel, at the end of the page.
  * @example
  * <DialogContent>
@@ -127,9 +128,11 @@ function DialogOverlay({
 function DialogContent({
   className,
   children,
+  sheet = false,
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  sheet?: boolean;
   showCloseButton?: boolean;
 }) {
   return (
@@ -139,6 +142,8 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           'fixed inset-x-4 top-1/2 z-50 mx-auto grid max-w-lg -translate-y-1/2 gap-4 rounded-lg border border-border bg-popover p-6 text-popover-foreground shadow-lg outline-none',
+          sheet &&
+            'max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-5/6 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:rounded-b-none max-sm:border-b-0',
           className
         )}
         {...props}
@@ -160,6 +165,7 @@ function DialogContent({
 
 // The repo's lint rule asks for defaultProps (react/require-default-props), as MovieView's Header has.
 DialogContent.defaultProps = {
+  sheet: false,
   showCloseButton: true,
 };
 

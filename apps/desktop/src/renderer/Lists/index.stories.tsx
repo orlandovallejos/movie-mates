@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { fn } from 'storybook/test';
+import { userEvent, within } from 'storybook/test';
 import preview from '#storybook/preview';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -10,6 +10,7 @@ import preview from '#storybook/preview';
 import Message from '../designs/Message';
 import sampleTitles from '../designs/sampleTitles';
 import ScreenFrame, { Size } from '../designs/ScreenFrame';
+import ListNameDialog from './ListNameDialog';
 import Lists, { OwnList } from './index';
 
 const titles = sampleTitles(48);
@@ -43,7 +44,7 @@ const FIRST_DAY = [list('Watch later', 0, 0), list('Binge-watch', 0, 0)];
 type Props = { deleted?: string; lists: OwnList[]; size: Size };
 
 /**
- * Your lists in the app's frame.
+ * Your lists in the app's frame. A new list lives as long as the story.
  *
  * @param props - The frame's `size`, the `lists` to start with, and the name of an empty list that was just
  *   `deleted`, which Undo brings back.
@@ -53,6 +54,7 @@ type Props = { deleted?: string; lists: OwnList[]; size: Size };
  */
 const ListsInApp = ({ deleted, lists: initial, size }: Props) => {
   const [lists, setLists] = React.useState(initial);
+  const [isNaming, setIsNaming] = React.useState(false);
   const [undo, setUndo] = React.useState(deleted);
   const isPhone = size === 'phone';
 
@@ -77,8 +79,18 @@ const ListsInApp = ({ deleted, lists: initial, size }: Props) => {
       <Lists
         lists={lists}
         back={isPhone ? 'Likes' : undefined}
-        onNewList={fn()}
+        onNewList={() => setIsNaming(true)}
       />
+      {isNaming && (
+        <ListNameDialog
+          taken={lists.map(({ name }) => name)}
+          onClose={() => setIsNaming(false)}
+          onSave={(name) => {
+            setLists([list(name, 0, 0), ...lists]);
+            setIsNaming(false);
+          }}
+        />
+      )}
     </ScreenFrame>
   );
 };
@@ -128,4 +140,41 @@ export const Full = meta.story({
       list(`List ${i + 1}`, i % 9, 4)
     ),
   },
+});
+
+/**
+ * Opens New list and types a name.
+ *
+ * @param canvasElement - The story's own element.
+ * @param name - What to type.
+ * @returns When it's typed.
+ * @example
+ * await nameNewList(canvasElement, 'Marvel');
+ */
+const nameNewList = async (canvasElement: HTMLElement, name: string) => {
+  await userEvent.click(
+    within(canvasElement).getByRole('button', { name: 'New list' })
+  );
+  // The dialog is drawn at the end of the page, outside the story's element.
+  await userEvent.type(
+    await within(document.body).findByLabelText('Name'),
+    name
+  );
+};
+
+/** New list asks only for a name. */
+export const NewList = meta.story({
+  play: ({ canvasElement }) => nameNewList(canvasElement, 'Rainy evenings'),
+});
+
+/** The same, on the phone: a sheet. The real one sits on top of the keyboard. */
+export const NewListPhone = meta.story({
+  args: { size: 'phone' },
+  globals: { viewport: { value: 'phone' } },
+  play: ({ canvasElement }) => nameNewList(canvasElement, 'Rainy evenings'),
+});
+
+/** Two lists can't have the same name, and capital letters don't make a difference. */
+export const NameTaken = meta.story({
+  play: ({ canvasElement }) => nameNewList(canvasElement, 'marvel'),
 });

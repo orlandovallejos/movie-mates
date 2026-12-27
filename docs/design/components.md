@@ -111,6 +111,8 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [on the phone](screens/dialog-delete-phone.png). The phone's app shows the system's own alert instead (M9).
 - **Your lists** (#133), with **ListCard**: [desktop](screens/lists-desktop.png),
   [web](screens/lists-web.png), [phone](screens/lists-phone.png), and [no lists](screens/lists-none.png).
+- **Naming a list** (#133), with **TextField**: [a dialog](screens/lists-new-desktop.png), and on a narrow window
+  [a sheet](screens/lists-new-phone.png) (`sheet` on DialogContent).
 
 **Why the sheet, the dialog, the toast and the filters differ on mobile:** each platform has its own pattern for
 them. A
