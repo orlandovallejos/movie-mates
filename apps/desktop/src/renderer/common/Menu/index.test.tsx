@@ -3,11 +3,12 @@
 /*------------------------------------------------*/
 import React from 'react';
 import { Pencil } from 'lucide-react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
+import { Dialog, DialogContent, DialogTitle } from '../Dialog';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from './index';
 
 /**
@@ -40,7 +41,7 @@ describe('<Menu />', () => {
     const { onSelect, user } = await openMenu();
     expect(screen.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
     await user.keyboard('{Enter}');
-    expect(onSelect).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onSelect).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
@@ -49,5 +50,45 @@ describe('<Menu />', () => {
     await user.keyboard('{Escape}');
     expect(onSelect).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'More' })).toHaveFocus();
+  });
+
+  it('should give the focus back to its button after a dialog it opened', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    /**
+     * A menu whose action opens a dialog.
+     *
+     * @returns Both.
+     * @example
+     * render(<MenuAndDialog />);
+     */
+    const MenuAndDialog = () => {
+      const [isOpen, setIsOpen] = React.useState(false);
+      return (
+        <>
+          <Menu>
+            <MenuTrigger>More</MenuTrigger>
+            <MenuContent>
+              <MenuItem icon={Pencil} onSelect={() => setIsOpen(true)}>
+                Rename
+              </MenuItem>
+            </MenuContent>
+          </Menu>
+          <Dialog open={isOpen} onOpenChange={setIsOpen}>
+            <DialogContent aria-describedby={undefined}>
+              <DialogTitle>Rename list</DialogTitle>
+            </DialogContent>
+          </Dialog>
+        </>
+      );
+    };
+    render(<MenuAndDialog />);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('dialog')).toBeVisible();
+    await user.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'More' })).toHaveFocus()
+    );
   });
 });

@@ -11,6 +11,8 @@
  * - No open and close animations, as in Dialog.
  * - Not modal: the page behind stays usable and visible to screen readers. As a modal, Radix hides the page with
  *   `aria-hidden` but leaves its buttons focusable, which fails our accessibility check.
+ * - An action runs once the menu has closed and its button has the focus again. A dialog remembers what had the
+ *   focus when it opened, to give it back: that must be the button, not a row that is gone.
  */
 /*------------------------------------------------*/
 /* LIBRARIES
@@ -23,6 +25,11 @@ import { LucideIcon } from 'lucide-react';
 /*------------------------------------------------*/
 import { cn } from '../../lib/utils';
 
+// The action that was chosen, until the menu has closed. Each menu has its own.
+const ChosenAction = React.createContext<
+  React.MutableRefObject<(() => void) | undefined>
+>({ current: undefined });
+
 /**
  * The menu's root: holds whether it's open, and shares it with its parts.
  *
@@ -31,9 +38,14 @@ import { cn } from '../../lib/utils';
  * @example
  * <Menu><MenuTrigger asChild>…</MenuTrigger><MenuContent>…</MenuContent></Menu>
  */
-const Menu = (props: React.ComponentProps<typeof DropdownMenu.Root>) => (
-  <DropdownMenu.Root modal={false} {...props} />
-);
+const Menu = (props: React.ComponentProps<typeof DropdownMenu.Root>) => {
+  const chosen = React.useRef<() => void>();
+  return (
+    <ChosenAction.Provider value={chosen}>
+      <DropdownMenu.Root modal={false} {...props} />
+    </ChosenAction.Provider>
+  );
+};
 
 /**
  * The menu's panel, which opens next to its button.
@@ -46,19 +58,27 @@ const Menu = (props: React.ComponentProps<typeof DropdownMenu.Root>) => (
 const MenuContent = ({
   className,
   ...props
-}: React.ComponentProps<typeof DropdownMenu.Content>) => (
-  <DropdownMenu.Portal>
-    <DropdownMenu.Content
-      sideOffset={4}
-      collisionPadding={8}
-      className={cn(
-        'z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-xs min-w-56 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg',
-        className
-      )}
-      {...props}
-    />
-  </DropdownMenu.Portal>
-);
+}: React.ComponentProps<typeof DropdownMenu.Content>) => {
+  const chosen = React.useContext(ChosenAction);
+  return (
+    <DropdownMenu.Portal>
+      <DropdownMenu.Content
+        sideOffset={4}
+        collisionPadding={8}
+        className={cn(
+          'z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-xs min-w-56 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg',
+          className
+        )}
+        onCloseAutoFocus={() => {
+          // React shows what the action changed after Radix has moved the focus, which is right after this.
+          chosen.current?.();
+          chosen.current = undefined;
+        }}
+        {...props}
+      />
+    </DropdownMenu.Portal>
+  );
+};
 
 type ItemProps = {
   children: React.ReactNode;
@@ -70,7 +90,8 @@ type ItemProps = {
 /**
  * One action of the menu: an icon and its name.
  *
- * @param props - The `icon`, the name as `children`, `onSelect`, and whether it's `destructive`, which colors it.
+ * @param props - The `icon`, the name as `children`, `onSelect`, called once the menu has closed, and
+ *   whether it's `destructive`, which colors it.
  * @returns A row.
  * @example
  * <MenuItem icon={Trash2} destructive onSelect={askToDelete}>Delete list</MenuItem>
@@ -80,18 +101,23 @@ const MenuItem = ({
   destructive,
   icon: Icon,
   onSelect,
-}: ItemProps) => (
-  <DropdownMenu.Item
-    onSelect={onSelect}
-    className={cn(
-      'flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-base -outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring data-highlighted:bg-accent data-highlighted:text-accent-foreground',
-      destructive && 'text-destructive data-highlighted:text-destructive'
-    )}
-  >
-    <Icon aria-hidden="true" className="size-4 shrink-0" />
-    <span className="min-w-0 wrap-break-word">{children}</span>
-  </DropdownMenu.Item>
-);
+}: ItemProps) => {
+  const chosen = React.useContext(ChosenAction);
+  return (
+    <DropdownMenu.Item
+      onSelect={() => {
+        chosen.current = onSelect;
+      }}
+      className={cn(
+        'flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-2 text-base -outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring data-highlighted:bg-accent data-highlighted:text-accent-foreground',
+        destructive && 'text-destructive data-highlighted:text-destructive'
+      )}
+    >
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      <span className="min-w-0 wrap-break-word">{children}</span>
+    </DropdownMenu.Item>
+  );
+};
 MenuItem.defaultProps = { destructive: false, onSelect: undefined };
 
 /**
