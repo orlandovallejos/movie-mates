@@ -120,6 +120,11 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [after removing a title](screens/list-removed.png). [Renaming](screens/list-rename.png) and
   [deleting](screens/list-delete.png) it, and an empty one with suggestions, on
   [desktop](screens/list-empty.png) and the [phone](screens/list-empty-phone.png).
+- **Add to list** (#133), with **AddToListButton** and **AddToListSheet**: [desktop](screens/add-to-list-desktop.png),
+  [web](screens/add-to-list-web.png), [phone](screens/add-to-list-phone.png), [a new list](screens/add-to-list-new.png)
+  and when it fails, on [desktop](screens/add-to-list-failed.png) and the
+  [phone](screens/add-to-list-failed-phone.png), where the message is in the sheet. Next: the title page's design uses
+  them.
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
