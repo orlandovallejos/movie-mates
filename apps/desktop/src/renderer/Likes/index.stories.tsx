@@ -48,6 +48,7 @@ const LikesInApp = ({ size, count }: Props) => {
     >
       <Likes
         items={items}
+        listCount={size === 'phone' ? 5 : undefined}
         onBrowse={fn()}
         onUnlike={({ id }) => {
           setBefore(items);
@@ -74,7 +75,7 @@ export const Web = meta.story({
   globals: { viewport: { value: 'web' } },
 });
 
-/** Three posters a row, and tabs instead of the sidebar. */
+/** Three posters a row, and tabs instead of the sidebar. Your lists has no tab, so it opens from here. */
 export const Phone = meta.story({
   args: { size: 'phone' },
   globals: { viewport: { value: 'phone' } },

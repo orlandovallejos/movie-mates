@@ -106,10 +106,11 @@ sometimes on top of a copied one. A component is copied when an issue first need
 - **The Likes screen** (#132), with **PrivateBadge** and **EmptyState**: [desktop](screens/likes-desktop.png),
   [web](screens/likes-web.png), [phone](screens/likes-phone.png), with no Likes yet on
   [desktop](screens/likes-empty-desktop.png) and the [phone](screens/likes-empty-phone.png), and
-  [after removing one](screens/likes-removed.png). Left for later: "Your lists" at the top of the phone's screen
-  (#133), and the empty state's animation, the filters and a poster shared with PosterItem (M6).
+  [after removing one](screens/likes-removed.png). Left for later: the empty state's animation, the filters and a poster shared with PosterItem (M6).
 - **Dialog buttons** (#133): [asking before a deletion](screens/dialog-delete.png), and
   [on the phone](screens/dialog-delete-phone.png). The phone's app shows the system's own alert instead (M9).
+- **Your lists** (#133), with **ListCard**: [desktop](screens/lists-desktop.png),
+  [web](screens/lists-web.png), [phone](screens/lists-phone.png), and [no lists](screens/lists-none.png).
 
 **Why the sheet, the dialog, the toast and the filters differ on mobile:** each platform has its own pattern for
 them. A

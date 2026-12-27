@@ -62,7 +62,7 @@ const PrivateHeader = React.forwardRef<HTMLHeadingElement, Props>(
         </div>
       </div>
       {filters && (
-        <div className="order-4 flex flex-wrap gap-2 @2xl:order-3">
+        <div className="order-4 flex w-full flex-wrap gap-2 @2xl:order-3 @2xl:w-auto">
           {filters}
         </div>
       )}
