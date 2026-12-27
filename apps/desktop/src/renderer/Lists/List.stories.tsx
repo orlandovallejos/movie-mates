@@ -21,11 +21,13 @@ import Message from '../designs/Message';
 import PhoneMenu from '../designs/PhoneMenu';
 import sampleTitles from '../designs/sampleTitles';
 import ScreenFrame, { Size } from '../designs/ScreenFrame';
+import DeleteListDialog from './DeleteListDialog';
 import List from './List';
+import ListNameDialog from './ListNameDialog';
 
 const LONG = 'Horror to watch alone';
 
-type Open = 'menu' | 'poster menu';
+type Open = 'delete' | 'menu' | 'poster menu' | 'rename';
 type Props = { count: number; name: string; open?: Open; size: Size };
 
 /**
@@ -37,7 +39,13 @@ type Props = { count: number; name: string; open?: Open; size: Size };
  * @example
  * <ListInApp size="desktop" name="Marvel" count={45} />
  */
-const ListInApp = ({ count, name, open: initial, size }: Props) => {
+const ListInApp = ({
+  count,
+  name: initialName,
+  open: initial,
+  size,
+}: Props) => {
+  const [name, setName] = React.useState(initialName);
   const [items, setItems] = React.useState(() => sampleTitles(count));
   const [before, setBefore] = React.useState<{
     items: MovieItem[];
@@ -90,6 +98,11 @@ const ListInApp = ({ count, name, open: initial, size }: Props) => {
         name={name}
         items={items}
         likedIds={likedIds}
+        suggestions={sampleTitles(30)}
+        suggestionsFrom={
+          name === 'Watch later' ? 'Trending movies' : `For "${name}"`
+        }
+        onAdd={(item) => setItems([item])}
         onBack={fn()}
         onBrowse={fn()}
         onToggleLike={({ id }) =>
@@ -117,11 +130,15 @@ const ListInApp = ({ count, name, open: initial, size }: Props) => {
                 />
               </MenuTrigger>
               <MenuContent align="end">
-                <MenuItem icon={Pencil} onSelect={fn()}>
+                <MenuItem icon={Pencil} onSelect={() => setOpen('rename')}>
                   Rename
                 </MenuItem>
                 <MenuSeparator />
-                <MenuItem icon={Trash2} destructive onSelect={fn()}>
+                <MenuItem
+                  icon={Trash2}
+                  destructive
+                  onSelect={() => setOpen('delete')}
+                >
                   Delete list
                 </MenuItem>
               </MenuContent>
@@ -152,6 +169,25 @@ const ListInApp = ({ count, name, open: initial, size }: Props) => {
               )
         }
       />
+      {open === 'rename' && (
+        <ListNameDialog
+          name={name}
+          taken={['Watch later', 'Binge-watch']}
+          onClose={close}
+          onSave={(newName) => {
+            setName(newName);
+            close();
+          }}
+        />
+      )}
+      {open === 'delete' && (
+        <DeleteListDialog
+          name={name}
+          count={items.length}
+          onClose={close}
+          onDelete={close}
+        />
+      )}
       {open === 'menu' && (
         <PhoneMenu
           title={name}
@@ -160,13 +196,13 @@ const ListInApp = ({ count, name, open: initial, size }: Props) => {
             {
               icon: Pencil,
               label: 'Rename',
-              onSelect: close,
+              onSelect: () => setOpen('rename'),
             },
             {
               icon: Trash2,
               label: 'Delete list',
               destructive: true,
-              onSelect: close,
+              onSelect: () => setOpen('delete'),
             },
           ]}
         />
@@ -261,6 +297,24 @@ export const Removed = meta.story({
   },
 });
 
+/** It opens with the name selected, so typing replaces it. */
+export const Rename = meta.story({ args: { open: 'rename' } });
+
+/** The same, on the phone. */
+export const RenamePhone = meta.story({
+  ...phone,
+  args: { size: 'phone', open: 'rename' },
+});
+
+/** A list with titles asks first. It says what goes and what stays. */
+export const Delete = meta.story({ args: { open: 'delete' } });
+
+/** The same, on the phone. Its app shows the system's own alert, with these words. */
+export const DeletePhone = meta.story({
+  ...phone,
+  args: { size: 'phone', open: 'delete' },
+});
+
 /** Undo puts the title back in its place. */
 export const Undone = meta.story({
   play: async ({ canvas }) => {
@@ -277,10 +331,10 @@ export const Undone = meta.story({
   },
 });
 
-/** A new list, or one that lost its last title. */
+/** A new list: titles to start from, found by its name. */
 export const Empty = meta.story({ args: { name: 'Marvel', count: 0 } });
 
-/** Watch later on the first day, on the phone. */
+/** Watch later on the first day. Its name says nothing to search for, so it suggests what's trending. */
 export const EmptyPhone = meta.story({
   ...phone,
   args: { size: 'phone', name: 'Watch later', count: 0 },

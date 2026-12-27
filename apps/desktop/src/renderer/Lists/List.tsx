@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { Clapperboard } from 'lucide-react';
+import { Clapperboard, Plus } from 'lucide-react';
 import { MovieItem } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -27,6 +27,9 @@ type Props = {
   likedIds: string[];
   menu: React.ReactNode;
   name: string;
+  suggestions: MovieItem[];
+  suggestionsFrom: string;
+  onAdd: (item: MovieItem) => void;
   onBack: () => void;
   onBrowse: () => void;
   onToggleLike: (item: MovieItem) => void;
@@ -35,11 +38,12 @@ type Props = {
 
 /**
  * One of your own lists: its name, that only you can see it, and its titles. The heart on each is the title's own
- * Like, which has nothing to do with the list.
+ * Like, which has nothing to do with the list. An empty list shows suggestions to start from.
  *
  * @param props - The list's `name` and its titles (`items`); `likedIds`, the ids of the titles you like, with
  *   `onToggleLike`; the list's `menu` (Rename, Delete) and `renderPosterMenu`, for the ⋯ on a poster, which the
- *   phone doesn't have (a long press opens it there); and `onBack` and `onBrowse`.
+ *   phone doesn't have (a long press opens it there); `suggestions` for an empty list, `suggestionsFrom`, the line
+ *   that says why these, and `onAdd`; and `onBack` and `onBrowse`.
  * @returns The screen, without the sidebar or the tab bar around it.
  * @example
  * <List name="Sunday films" items={titles} likedIds={['3']} menu={<ListMenu />} … />
@@ -49,6 +53,9 @@ const List = ({
   likedIds,
   menu,
   name,
+  suggestions,
+  suggestionsFrom,
+  onAdd,
   onBack,
   onBrowse,
   onToggleLike,
@@ -58,7 +65,7 @@ const List = ({
   const heading = React.useRef<HTMLHeadingElement>(null);
   const isFocusLost = useLostFocus();
 
-  // The last title that leaves takes with it the button that was used.
+  // The first title that comes in, or the last one that leaves, takes with it the button that was used.
   React.useEffect(() => {
     if (isFocusLost()) heading.current?.focus();
   }, [isEmpty, isFocusLost]);
@@ -86,31 +93,66 @@ const List = ({
           action={menu}
         />
         {isEmpty ? (
-          <EmptyState
-            picture={
-              // A poster on its way into the list. M6 makes it drop.
-              <div className="relative w-56 pt-8">
-                <div className="grid grid-cols-4 gap-2 rounded-lg border border-dashed border-input p-3">
-                  {[0, 1, 2, 3].map((place) => (
-                    <span
-                      key={place}
-                      className="aspect-2/3 rounded-sm bg-secondary"
-                    />
-                  ))}
+          <>
+            <EmptyState
+              picture={
+                // A poster on its way into the list. M6 makes it drop.
+                <div className="relative w-56 pt-8">
+                  <div className="grid grid-cols-4 gap-2 rounded-lg border border-dashed border-input p-3">
+                    {[0, 1, 2, 3].map((place) => (
+                      <span
+                        key={place}
+                        className="aspect-2/3 rounded-sm bg-secondary"
+                      />
+                    ))}
+                  </div>
+                  <span className="absolute top-0 left-3 flex h-20 w-14 -rotate-12 items-center justify-center rounded-sm bg-muted-foreground text-background shadow-lg">
+                    <Clapperboard className="size-6" />
+                  </span>
                 </div>
-                <span className="absolute top-0 left-3 flex h-20 w-14 -rotate-12 items-center justify-center rounded-sm bg-muted-foreground text-background shadow-lg">
-                  <Clapperboard className="size-6" />
-                </span>
-              </div>
-            }
-            action={
-              <Button variant="quiet" onClick={onBrowse}>
-                Browse titles
-              </Button>
-            }
-          >
-            Nothing here yet.
-          </EmptyState>
+              }
+              action={
+                <Button variant="quiet" onClick={onBrowse}>
+                  Browse titles
+                </Button>
+              }
+            >
+              Nothing here yet.
+            </EmptyState>
+            {suggestions.length > 0 && (
+              <section aria-labelledby="suggestions">
+                <h2
+                  id="suggestions"
+                  className="text-xl font-semibold text-foreground"
+                >
+                  Suggestions
+                </h2>
+                <p className="mb-6 text-sm text-muted-foreground">
+                  {suggestionsFrom}
+                </p>
+                <PosterGrid items={suggestions}>
+                  {(item) => (
+                    <PosterWithHeart
+                      key={item.id}
+                      item={item}
+                      liked={likedIds.includes(item.id)}
+                      onToggle={() => onToggleLike(item)}
+                      action={
+                        <Button
+                          variant="quiet"
+                          className="w-full px-3 py-2 text-sm"
+                          onClick={() => onAdd(item)}
+                        >
+                          <Plus aria-hidden="true" />
+                          Add<span className="sr-only"> {item.title}</span>
+                        </Button>
+                      }
+                    />
+                  )}
+                </PosterGrid>
+              </section>
+            )}
+          </>
         ) : (
           <PosterGrid items={items}>
             {(item) => (
