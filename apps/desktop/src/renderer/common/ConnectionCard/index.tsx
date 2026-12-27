@@ -21,12 +21,13 @@ type Props = {
 };
 
 /**
- * One person in Connections: someone you're connected to, an invite for you, or one you sent. It shows only what the
- * two of you may know of each other: a name, a photo and your matches (P4).
+ * One person in Connections: someone you're connected to, an invite for you, or one you sent. It's only for
+ * what the two of you may know of each other, a name, a photo and your matches (P4): never put more in `detail`.
  *
  * @param props - The `title` and the `detail` under it; the person's `name` and `photo`, none for an invite nobody has
  *   accepted; `href`, the address of the shared list, if any; whether you muted them (`isMuted`); the buttons, as
- *   `children`; and `wraps`, which puts the buttons on their own line on the phone.
+ *   `children`; and `wraps`, which puts the buttons on their own line where the `@container`
+ *   around the list is narrow, as on the phone.
  * @returns A list item, for inside a `<ul>`.
  * @example
  * <ConnectionCard name="Sam" title="Sam" detail="Connected since March · 12 matches">{menu}</ConnectionCard>
