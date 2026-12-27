@@ -19,6 +19,8 @@
  * - DialogFooter has no `showCloseButton`: a dialog's own words are clearer than "Close". Put
  *   `<DialogClose asChild><Button variant="quiet">Cancel</Button></DialogClose>` in it.
  * - A `sheet` prop on DialogContent (#133): on a narrow window, the panel is a sheet at the bottom.
+ * - The focus goes back to what had it when the dialog opened (#133). Radix gives it back only to a DialogTrigger, and
+ *   most of our dialogs are opened by a screen, with `open`.
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
  * `npx shadcn add dialog --view` in apps/desktop.
@@ -136,6 +138,7 @@ function DialogContent({
   sheet?: boolean;
   showCloseButton?: boolean;
 }) {
+  const openedFrom = React.useRef<Element | null>(null);
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
@@ -147,6 +150,13 @@ function DialogContent({
             'max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-5/6 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:rounded-b-none max-sm:border-b-0',
           className
         )}
+        onOpenAutoFocus={() => {
+          openedFrom.current = document.activeElement;
+        }}
+        onCloseAutoFocus={() => {
+          if (openedFrom.current instanceof HTMLElement)
+            openedFrom.current.focus();
+        }}
         {...props}
       >
         {children}
