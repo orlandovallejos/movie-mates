@@ -8,7 +8,13 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 /*------------------------------------------------*/
 import Connections from './index';
 
-const SAM = { id: 'sam', name: 'Sam', since: 'March', matches: 12 };
+const SAM = {
+  id: 'sam',
+  href: '#sam',
+  name: 'Sam',
+  since: 'March',
+  matches: 12,
+};
 const PRIYA = { id: 'priya', name: 'Priya', until: 'Nov 17' };
 const SENT = { id: '1', link: '…/7Kp2xQ9m', made: 'Nov 10', until: 'Nov 17' };
 
@@ -103,6 +109,9 @@ describe('<Connections />', () => {
     expect(
       screen.getByRole('button', { name: 'Invite someone' })
     ).toBeDisabled();
+    expect(
+      screen.getByRole('button', { name: 'Invite someone' })
+    ).toHaveAccessibleDescription(/^You've reached 20/);
     expect(screen.getByText(/You've reached 20 connections/)).toBeVisible();
   });
 });

@@ -9,16 +9,19 @@ import { Check } from 'lucide-react';
 import Button from '../common/Button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '../common/Dialog';
+import { MOST_INVITES } from '../lib/connectionLimits';
 
 type Props = {
   isCopied?: boolean;
   link: string;
   until: string;
+  waiting: number;
   onClose: () => void;
   onCopy?: () => void;
 };
@@ -26,13 +29,20 @@ type Props = {
 /**
  * The link that invites someone (INVITE-1). It says what the other person will see before you send it.
  *
- * @param props - The `link` and the day it works `until`; `onCopy`, and whether it was just copied (`isCopied`); and
+ * @param props - The `link` and the day it works `until`; how many invites are `waiting`, with this one; `onCopy`, and whether it was just copied (`isCopied`); and
  *   `onClose`.
  * @returns The open dialog, a sheet at the bottom on the phone.
  * @example
- * <InviteDialog link="movie-mates.app/invite/Hx5nR8tq" until="Nov 21" onCopy={copy} onClose={close} />
+ * <InviteDialog link="movie-mates.app/invite/Hx5nR8tq" until="Nov 21" waiting={3} onCopy={copy} onClose={close} />
  */
-const InviteDialog = ({ isCopied, link, until, onClose, onCopy }: Props) => (
+const InviteDialog = ({
+  isCopied,
+  link,
+  until,
+  waiting,
+  onClose,
+  onCopy,
+}: Props) => (
   <Dialog open onOpenChange={(open) => !open && onClose()}>
     <DialogContent sheet>
       <DialogHeader className="text-left">
@@ -54,6 +64,14 @@ const InviteDialog = ({ isCopied, link, until, onClose, onCopy }: Props) => (
       <p className="text-sm text-muted-foreground">
         Works once, until {until}. Only your name and photo show.
       </p>
+      <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+        <span className="text-sm text-muted-foreground">
+          {waiting} of {MOST_INVITES} invites waiting
+        </span>
+        <DialogClose asChild>
+          <Button variant="quiet">Done</Button>
+        </DialogClose>
+      </div>
     </DialogContent>
   </Dialog>
 );
