@@ -38,6 +38,14 @@ const SENT = [
   { id: '2', link: '…/Qm3v8Lr2', made: 'Nov 12', until: 'Nov 19' },
 ];
 
+// The invite that Invite someone makes. It waits with the others as soon as its link exists.
+const NEW_INVITE = {
+  id: '3',
+  link: '…/Hx5nR8tq',
+  made: 'Nov 14',
+  until: 'Nov 21',
+};
+
 type Open = { person: Connection; what: 'end' | 'menu' } | 'invite';
 type Props = {
   count?: number;
@@ -73,7 +81,10 @@ const ConnectionsInApp = ({ count, invites, open: initial, size }: Props) => {
   const [received, setReceived] = React.useState(
     invites ? [{ id: 'priya', name: 'Priya', until: 'Nov 17' }] : []
   );
-  const [sent, setSent] = React.useState(invites ? SENT : []);
+  const [sent, setSent] = React.useState(() => [
+    ...(initial === 'invite' ? [NEW_INVITE] : []),
+    ...(invites ? SENT : []),
+  ]);
   const [result, setResult] = React.useState<Result>();
   const [open, setOpen] = React.useState<Open | undefined>(
     initial === 'end' || initial === 'menu'
@@ -152,7 +163,14 @@ const ConnectionsInApp = ({ count, invites, open: initial, size }: Props) => {
           setReceived([]);
           setResult({ text: `Declined. ${name} won't be told.` });
         }}
-        onInvite={() => setOpen('invite')}
+        onInvite={() => {
+          setIsCopied(false);
+          setSent([
+            NEW_INVITE,
+            ...sent.filter(({ id }) => id !== NEW_INVITE.id),
+          ]);
+          setOpen('invite');
+        }}
         onRevoke={({ id }) => {
           setSent(sent.filter((invite) => invite.id !== id));
           setResult({
@@ -203,6 +221,7 @@ const ConnectionsInApp = ({ count, invites, open: initial, size }: Props) => {
           link="movie-mates.app/invite/Hx5nR8tq"
           until="Nov 21"
           isCopied={isCopied}
+          waiting={sent.length}
           onClose={close}
           onCopy={() => setIsCopied(true)}
         />
