@@ -12,9 +12,16 @@ import Message from './Message';
 import ScreenFrame, { type Size } from './ScreenFrame';
 
 const PEOPLE: Connection[] = [
-  { id: 'sam', name: 'Sam', since: 'March', matches: 12 },
-  { id: 'jo', name: 'Jo', since: 'November', matches: 5 },
-  { id: 'robin', name: 'Robin', since: 'June', matches: 3, isMuted: true },
+  { id: 'sam', href: '#sam', name: 'Sam', since: 'March', matches: 12 },
+  { id: 'jo', href: '#jo', name: 'Jo', since: 'November', matches: 5 },
+  {
+    id: 'robin',
+    href: '#robin',
+    name: 'Robin',
+    since: 'June',
+    matches: 3,
+    isMuted: true,
+  },
 ];
 const SENT = [
   { id: '1', link: '…/7Kp2xQ9m', made: 'Nov 10', until: 'Nov 17' },
@@ -44,6 +51,7 @@ const ConnectionsInApp = ({ count, invites, size }: Props) => {
       (_, i): Connection =>
         PEOPLE[i] ?? {
           id: `${i}`,
+          href: `#${i}`,
           name: ['Dev', 'Lee', 'Mia', 'Noor'][i % 4],
           since: 'October',
           matches: 2,
@@ -76,7 +84,10 @@ const ConnectionsInApp = ({ count, invites, size }: Props) => {
         sent={sent}
         onAccept={({ id, name }) => {
           setReceived([]);
-          setPeople([{ id, name, since: 'today', matches: 5 }, ...people]);
+          setPeople([
+            { id, href: `#${id}`, name, since: 'today', matches: 5 },
+            ...people,
+          ]);
         }}
         onCopy={() => setResult({ text: 'Link copied.' })}
         onDecline={({ name }) => {

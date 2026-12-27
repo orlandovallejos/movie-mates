@@ -17,13 +17,20 @@ import useLostFocus from '../lib/useLostFocus';
  */
 
 export type Connection = {
+  href: string;
   id: string;
   isMuted?: boolean;
   matches: number;
   name: string;
+  photo?: string;
   since: string;
 };
-export type ReceivedInvite = { id: string; name: string; until: string };
+export type ReceivedInvite = {
+  id: string;
+  name: string;
+  photo?: string;
+  until: string;
+};
 export type SentInvite = {
   id: string;
   link: string;
@@ -76,7 +83,8 @@ type Props = {
  * The people you match with: invites waiting for your answer, your connections, and the invites you sent. An invite
  * you sent never says that it was opened or declined (P3).
  *
- * @param props - The invites for you (`received`), with `onAccept` and `onDecline`; your `connections`, with
+ * @param props - The invites for you (`received`), with `onAccept` and `onDecline`; your `connections`, each with
+ *   the address of its shared list (`href`), and
  *   `renderMenu` for the ⋯ of each; the invites you `sent`, with `onCopy` and `onRevoke`; `onInvite`, for Invite
  *   someone; and on the phone, `back`, the name of the screen before this one, with `onBack`.
  * @returns The screen, without the sidebar or the tab bar around it.
@@ -97,6 +105,7 @@ const Connections = ({
   renderMenu,
 }: Props) => {
   const isFull = connections.length >= MOST_CONNECTIONS;
+  const limitId = React.useId();
   const heading = React.useRef<HTMLHeadingElement>(null);
   const isFocusLost = useLostFocus();
 
@@ -106,7 +115,12 @@ const Connections = ({
   }, [connections, received, sent, isFocusLost]);
 
   const invite = (
-    <Button size="compact" disabled={isFull} onClick={onInvite}>
+    <Button
+      size="compact"
+      disabled={isFull}
+      aria-describedby={isFull ? limitId : undefined}
+      onClick={onInvite}
+    >
       <Plus aria-hidden="true" />
       Invite someone
     </Button>
@@ -128,7 +142,7 @@ const Connections = ({
             {connections.length > 0 && invite}
           </div>
           {isFull && (
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p id={limitId} className="mt-3 text-sm text-muted-foreground">
               You&apos;ve reached {MOST_CONNECTIONS} connections. End one to
               invite someone new.
             </p>
@@ -140,6 +154,7 @@ const Connections = ({
               <ConnectionCard
                 key={from.id}
                 name={from.name}
+                photo={from.photo}
                 title={`${from.name} wants to find things to watch with you`}
                 detail={`Works until ${from.until}`}
                 wraps
@@ -177,7 +192,8 @@ const Connections = ({
                 key={person.id}
                 name={person.name}
                 title={person.name}
-                href={`#${person.id}`}
+                photo={person.photo}
+                href={person.href}
                 isMuted={person.isMuted}
                 detail={`Connected since ${person.since} · ${person.matches} ${person.matches === 1 ? 'match' : 'matches'}`}
               >

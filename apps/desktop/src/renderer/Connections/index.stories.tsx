@@ -38,3 +38,12 @@ export const NobodyPhone = meta.story({
 
 /** At 20 connections you can't invite, and it says what to do. */
 export const Full = meta.story({ args: { count: 20, invites: false } });
+
+/** The same, on the phone. */
+export const FullPhone = meta.story({
+  ...phone,
+  args: { size: 'phone', count: 20, invites: false },
+});
+
+/** Someone invited you before you invited anyone: their invite comes first. */
+export const FirstInvite = meta.story({ args: { count: 0 } });
