@@ -413,11 +413,14 @@ As someone using the app on several devices, I want notifications where I am, so
 
 Wireframes: [desktop](../../design/wireframes/png/matching--system-notification--d.png), [web](../../design/wireframes/png/matching--in-app-message--w.png), [phone](../../design/wireframes/png/matching--push--lock-screen--m.png), [permission](../../design/wireframes/png/matching--notification-permission--m.png).
 
-- [ ] **Desktop:** system notifications while the app is running, including minimized. Clicking one brings
-      the app to the front on the right screen.
-- [ ] **Web:** in the app while a tab is open (a short message and the notification list); no browser push in
-      the first version
-- [ ] **Phone:** push notifications, even when the app is closed
+- [ ] **On all three, with the app in front:** a short message in the app, with **Open**
+      ([desktop](../../design/screens/new-match-desktop.png), [web](../../design/screens/new-match-web.png),
+      [phone](../../design/screens/new-match-phone.png)), and the notification list. No system notification at the
+      same time.
+- [ ] **Desktop, with the app behind or minimized:** a system notification, while the app is running. Clicking it
+      brings the app to the front on the right screen.
+- [ ] **Web, in another tab:** the message waits in the notification list; no browser push in the first version
+- [ ] **Phone, with the app closed or behind:** a push notification
 - [ ] The phone asks for permission after your first invite is sent or accepted, with a line on why, never on
       first launch. Saying no only turns off push; the notification list still works.
 - [ ] Follows the notification settings (SET) and mutes (CONN-2)
