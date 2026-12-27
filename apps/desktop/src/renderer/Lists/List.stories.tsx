@@ -49,7 +49,7 @@ const ListInApp = ({
   const [items, setItems] = React.useState(() => sampleTitles(count));
   const [before, setBefore] = React.useState<{
     items: MovieItem[];
-    title: string;
+    text: string;
   }>();
   const [likedIds, setLikedIds] = React.useState(['1', '4', '5', '10']);
   const [open, setOpen] = React.useState<Open | undefined>(initial);
@@ -71,8 +71,23 @@ const ListInApp = ({
    * remove(items[0]);
    */
   const remove = (item: MovieItem) => {
-    setBefore({ items, title: item.title });
+    setBefore({ items, text: `Removed ${item.title} from ${name}.` });
     setItems(items.filter(({ id }) => id !== item.id));
+    close();
+  };
+
+  /**
+   * Asks before deleting the list, unless it's empty: then there's nothing to lose, and Undo is enough (LIST-7).
+   *
+   * @example
+   * askDelete();
+   */
+  const askDelete = () => {
+    if (items.length > 0) {
+      setOpen('delete');
+      return;
+    }
+    setBefore({ items, text: `Deleted ${name}.` });
     close();
   };
 
@@ -89,7 +104,7 @@ const ListInApp = ({
               setBefore(undefined);
             }}
           >
-            {`Removed ${before.title} from ${name}.`}
+            {before.text}
           </Message>
         )
       }
@@ -134,11 +149,7 @@ const ListInApp = ({
                   Rename
                 </MenuItem>
                 <MenuSeparator />
-                <MenuItem
-                  icon={Trash2}
-                  destructive
-                  onSelect={() => setOpen('delete')}
-                >
+                <MenuItem icon={Trash2} destructive onSelect={askDelete}>
                   Delete list
                 </MenuItem>
               </MenuContent>
@@ -202,7 +213,7 @@ const ListInApp = ({
               icon: Trash2,
               label: 'Delete list',
               destructive: true,
-              onSelect: () => setOpen('delete'),
+              onSelect: askDelete,
             },
           ]}
         />
