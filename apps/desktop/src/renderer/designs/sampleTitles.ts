@@ -20,6 +20,10 @@ const NAMES = [
   'Pink Noise',
 ];
 
+// What the first title is about.
+export const SAMPLE_OVERVIEW =
+  'When the sun stops setting over a small harbor town, a lighthouse keeper and a cartographer who can no longer draw set out to find where the night went, and who has been keeping it for themselves.';
+
 /**
  * Makes made-up titles for a grid.
  *
@@ -34,7 +38,7 @@ const sampleTitles = (count: number): MovieItem[] =>
     title: NAMES[i % NAMES.length],
     // Shifted by one each row of names, so a name doesn't always get the same poster.
     posterPath: `/${POSTERS[(i + Math.floor(i / 12)) % POSTERS.length]}.svg`,
-    backdropPath: '',
+    backdropPath: '/backdrop.svg',
     voteAverage: 7.8,
     releaseDate: `${2024 - (i % 9)}-05-15`,
   }));

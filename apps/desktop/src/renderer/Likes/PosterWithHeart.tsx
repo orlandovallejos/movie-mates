@@ -6,11 +6,13 @@ import { MovieItem, imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
+import { cn } from '../lib/utils';
 import HeartToggle from '../common/HeartToggle';
 
 type Props = {
   item: MovieItem;
   liked: boolean;
+  quiet?: boolean;
   onToggle: (liked: boolean) => void;
 };
 
@@ -19,13 +21,14 @@ type Props = {
  * below. The heart is next to the link, not inside it, so a click on it never opens the page.
  *
  * @param props - The title (`item`), whether it's `liked`, and `onToggle`, called with the new value when its heart
- *   is clicked.
+ *   is clicked. With `quiet`, an empty heart waits for the pointer or the keyboard, so a grid stays calm (HOME-4); a
+ *   full one always shows, and so does every heart on a touch screen.
  * @returns A list item, for inside a `<ul>`.
  * @example
  * <PosterWithHeart item={dune} liked onToggle={() => remove(dune.id)} />
  */
-const PosterWithHeart = ({ item, liked, onToggle }: Props) => (
-  <li className="relative min-w-0">
+const PosterWithHeart = ({ item, liked, quiet, onToggle }: Props) => (
+  <li className="group/poster relative min-w-0">
     {/* M6 makes this a router link to the title's page. A design has no page to open. */}
     <a
       href={`#${item.id}`}
@@ -60,10 +63,19 @@ const PosterWithHeart = ({ item, liked, onToggle }: Props) => (
       title={item.title}
       liked={liked}
       onToggle={onToggle}
-      className="absolute top-2 right-2"
+      className={cn(
+        'absolute top-2 right-2',
+        quiet &&
+          !liked &&
+          'opacity-0 group-focus-within/poster:opacity-100 group-hover/poster:opacity-100 pointer-coarse:opacity-100'
+      )}
     />
   </li>
 );
+
+PosterWithHeart.defaultProps = {
+  quiet: false,
+};
 
 /*------------------------------------------------*/
 /* EXPORTS

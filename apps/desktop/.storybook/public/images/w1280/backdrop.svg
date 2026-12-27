@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- A made-up backdrop, drawn for the stories: the sunset of w780/poster.svg, wide. Bright in the middle, where text over it is hardest to read. -->
+  <rect width="1280" height="720" fill="#f0642d" />
+  <rect width="1280" height="220" fill="#7a2a5e" />
+  <rect y="220" width="1280" height="110" fill="#c2443f" />
+  <circle cx="860" cy="330" r="130" fill="#ffd166" />
+  <path d="M0 470 L260 330 L470 450 L700 340 L980 480 L1280 380 V720 H0 Z" fill="#4a1942" />
+  <path d="M0 590 L380 480 L760 610 L1280 520 V720 H0 Z" fill="#2b0f2e" />
+</svg>

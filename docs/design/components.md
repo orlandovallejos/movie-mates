@@ -106,6 +106,12 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [desktop](screens/likes-empty-desktop.png) and the [phone](screens/likes-empty-phone.png), and
   [after removing one](screens/likes-removed.png). Left for later: "Your lists" at the top of the phone's screen
   (#133), and the empty state's animation, the filters and a poster shared with PosterItem (M6).
+- **Hero** (#132), with the heart in it and in Home's grid: [desktop](screens/hero-desktop.png),
+  [web](screens/hero-web.png), [phone](screens/hero-phone.png). M5 builds it, with the changing titles.
+- **The title page** (#132), its first screenful: [desktop](screens/title-page-desktop.png),
+  [web](screens/title-page-web.png), [phone](screens/title-page-phone.png), and
+  [a Like that failed](screens/title-page-failed.png). Left for later: the list button's menu (#133), and the cast,
+  where to watch and related titles (M5).
 
 **Why the sheet, the dialog, the toast and the filters differ on mobile:** each platform has its own pattern for
 them. A
