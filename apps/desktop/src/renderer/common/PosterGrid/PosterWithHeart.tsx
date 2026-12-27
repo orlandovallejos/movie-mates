@@ -6,7 +6,7 @@ import { MovieItem, imageHelper } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
-import HeartToggle from '../common/HeartToggle';
+import HeartToggle from '../HeartToggle';
 
 type Props = {
   item: MovieItem;
