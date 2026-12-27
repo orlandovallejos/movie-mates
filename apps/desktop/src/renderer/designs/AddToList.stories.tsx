@@ -54,6 +54,7 @@ const AddToListInApp = ({ fails, sheet: initial, size }: Props) => {
    * toggle('Marvel', true);
    */
   const toggle = (id: string, checked: boolean) => {
+    // The app ticks the box first and unticks it when the save fails. Here only the end is drawn.
     if (fails) {
       setResult({
         error: true,
@@ -82,6 +83,14 @@ const AddToListInApp = ({ fails, sheet: initial, size }: Props) => {
    * create('Cozy autumn');
    */
   const create = (name: string) => {
+    if (fails) {
+      setResult({
+        error: true,
+        text: "Couldn't create the list.",
+        retry: () => create(name),
+      });
+      return;
+    }
     setLists([{ id: name, name }, ...lists]);
     toggle(name, true);
   };
@@ -96,22 +105,18 @@ const AddToListInApp = ({ fails, sheet: initial, size }: Props) => {
     />
   );
 
-  return (
-    <ScreenFrame
-      size={size}
-      current="Home"
-      message={
-        result && (
-          <Message
-            action={result.error ? 'Try again' : 'Undo'}
-            error={result.error}
-            onAction={result.retry}
-          >
-            {result.text}
-          </Message>
-        )
-      }
+  const message = result && (
+    <Message
+      action={result.error ? 'Try again' : 'Undo'}
+      error={result.error}
+      onAction={result.retry}
     >
+      {result.text}
+    </Message>
+  );
+
+  return (
+    <ScreenFrame size={size} current="Home" message={!sheet && message}>
       <div className="flex flex-col items-start gap-6 p-4 pt-16 text-foreground">
         <h1 className="text-3xl font-semibold">The Last Sunset</h1>
         <AddToListButton
@@ -124,12 +129,20 @@ const AddToListInApp = ({ fails, sheet: initial, size }: Props) => {
         </AddToListButton>
       </div>
       {sheet === 'lists' && (
-        <PhoneSheet title="Add to list" onClose={() => setSheet(undefined)}>
+        <PhoneSheet
+          title="Add to list"
+          message={message}
+          onClose={() => setSheet(undefined)}
+        >
           {picker}
         </PhoneSheet>
       )}
       {sheet === 'name' && (
-        <PhoneSheet title="New list" onClose={() => setSheet(undefined)}>
+        <PhoneSheet
+          title="New list"
+          message={message}
+          onClose={() => setSheet(undefined)}
+        >
           <div className="px-3">
             <ListNameForm
               submit="Create and add"
@@ -183,9 +196,9 @@ const phone = {
 export const Added = meta.story({
   play: async ({ canvas }) => {
     const panel = await openPanel(canvas);
-    await userEvent.click(
-      panel.getByRole('checkbox', { name: 'Sunday films' })
-    );
+    const list = panel.getByRole('checkbox', { name: 'Sunday films' });
+    await userEvent.click(list);
+    await expect(list).toBeChecked();
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Added to Sunday films.'
     );
@@ -218,6 +231,9 @@ export const Failed = meta.story({
     const list = panel.getByRole('checkbox', { name: 'Horror to watch alone' });
     await userEvent.click(list);
     await expect(list).not.toBeChecked();
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      "Couldn't add to the list."
+    );
   },
 });
 
@@ -225,6 +241,34 @@ export const Failed = meta.story({
 export const Phone = meta.story({
   ...phone,
   args: { size: 'phone', sheet: 'lists' },
+});
+
+/** The message is in the sheet, so Undo is never behind it. */
+export const AddedPhone = meta.story({
+  ...phone,
+  args: { size: 'phone', sheet: 'lists' },
+  play: async () => {
+    const sheet = within(document.body);
+    await userEvent.click(
+      await sheet.findByRole('checkbox', { name: 'Sunday films' })
+    );
+    await expect(sheet.getByRole('button', { name: 'Undo' })).toBeVisible();
+  },
+});
+
+/** The save failed: Try again is right under the lists. */
+export const FailedPhone = meta.story({
+  ...phone,
+  args: { size: 'phone', sheet: 'lists', fails: true },
+  play: async () => {
+    const sheet = within(document.body);
+    await userEvent.click(
+      await sheet.findByRole('checkbox', { name: 'Sunday films' })
+    );
+    await expect(sheet.getByRole('status')).toHaveTextContent(
+      "Couldn't add to the list."
+    );
+  },
 });
 
 /** New list takes the sheet's place: never a sheet on a sheet. */
