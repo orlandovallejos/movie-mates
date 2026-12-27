@@ -60,7 +60,9 @@ const AddToListButton = ({
             className={`${PART} flex flex-1 rounded-l-sm items-center justify-center gap-2 px-4`}
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
-            {isIn ? 'In' : 'Add to'} {listName}
+            <span className="min-w-0 wrap-break-word">
+              {isIn ? 'In' : 'Add to'} {listName}
+            </span>
           </button>
           {onChoose ? (
             arrow
@@ -80,7 +82,7 @@ const AddToListButton = ({
             if (event.target instanceof HTMLInputElement && event.target.form)
               event.preventDefault();
           }}
-          className="z-50 w-80 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none"
+          className="z-50 max-h-(--radix-popover-content-available-height) w-80 overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none"
         >
           {children}
         </Popover.Content>

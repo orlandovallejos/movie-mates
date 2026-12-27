@@ -8,6 +8,7 @@ import preview from '#storybook/preview';
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
 import sampleTitles from '../../designs/sampleTitles';
+import Button from '../Button';
 import PosterGrid, { PosterWithHeart } from './index';
 
 const meta = preview.meta({
@@ -41,6 +42,26 @@ export const NoPoster = meta.story({
   args: {
     items: sampleTitles(4).map((item, i) =>
       i === 1 ? { ...item, posterPath: '' } : item
+    ),
+  },
+});
+
+/** With an action under each title, as in the suggestions of an empty list. */
+export const WithAction = meta.story({
+  args: {
+    items: sampleTitles(4),
+    children: (item) => (
+      <PosterWithHeart
+        key={item.id}
+        item={item}
+        liked={false}
+        onToggle={fn()}
+        action={
+          <Button variant="quiet" className="w-full">
+            Add
+          </Button>
+        }
+      />
     ),
   },
 });

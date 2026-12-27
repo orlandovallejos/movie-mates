@@ -53,6 +53,7 @@ const ListNameForm = React.forwardRef<HTMLInputElement, Props>(
           maxLength={LONGEST_LIST_NAME}
           error={isTaken ? 'You already have a list with this name.' : ''}
         />
+        {/* The same row as DialogFooter, which only works in a dialog. */}
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           {cancel}
           <Button type="submit" size="compact" disabled={!trimmed || isTaken}>
