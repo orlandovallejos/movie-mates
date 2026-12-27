@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -137,5 +137,36 @@ describe('<Dialog />', () => {
     expect(
       screen.queryByRole('button', { name: 'Close' })
     ).not.toBeInTheDocument();
+  });
+
+  it('should give the focus back to the button of a screen that opened it', async () => {
+    /**
+     * A screen that opens a dialog with its own state, without a DialogTrigger.
+     *
+     * @returns The button and the dialog.
+     * @example
+     * render(<Screen />);
+     */
+    const Screen = () => {
+      const [isOpen, setIsOpen] = React.useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setIsOpen(true)}>
+            New list
+          </button>
+          <Dialog open={isOpen} onOpenChange={setIsOpen}>
+            <DialogContent aria-describedby={undefined}>
+              <DialogTitle>New list</DialogTitle>
+            </DialogContent>
+          </Dialog>
+        </>
+      );
+    };
+    const user = setupUser();
+    render(<Screen />);
+    await user.click(screen.getByRole('button', { name: 'New list' }));
+    await user.keyboard('{Escape}');
+    act(() => jest.runAllTimers());
+    expect(screen.getByRole('button', { name: 'New list' })).toHaveFocus();
   });
 });
