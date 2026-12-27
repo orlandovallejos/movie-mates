@@ -80,6 +80,7 @@ describe('<Likes />', () => {
     const { rerender } = render(
       <Likes items={all} onUnlike={jest.fn()} onBrowse={jest.fn()} />
     );
+    screen.getByRole('button', { name: 'Like Title 2' }).focus();
     fireEvent.click(screen.getByRole('button', { name: 'Like Title 2' }));
     rerender(
       <Likes
@@ -95,9 +96,20 @@ describe('<Likes />', () => {
     const { rerender } = render(
       <Likes items={likes(1)} onUnlike={jest.fn()} onBrowse={jest.fn()} />
     );
+    screen.getByRole('button', { name: 'Like Title 1' }).focus();
     fireEvent.click(screen.getByRole('button', { name: 'Like Title 1' }));
     rerender(<Likes items={[]} onUnlike={jest.fn()} onBrowse={jest.fn()} />);
     expect(screen.getByRole('heading', { name: 'Likes' })).toHaveFocus();
+  });
+
+  it('should not take the focus when the first Likes arrive', () => {
+    const { rerender } = render(
+      <Likes items={[]} onUnlike={jest.fn()} onBrowse={jest.fn()} />
+    );
+    rerender(
+      <Likes items={likes(2)} onUnlike={jest.fn()} onBrowse={jest.fn()} />
+    );
+    expect(document.body).toHaveFocus();
   });
 
   it('should move the focus to the first new poster after Show more', () => {

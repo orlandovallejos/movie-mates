@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { ChevronDown, Clapperboard, Heart, Pointer } from 'lucide-react';
+import { Clapperboard, Heart, Pointer } from 'lucide-react';
 import { MovieItem } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -10,19 +10,17 @@ import { MovieItem } from '@movie-mates/core';
 // Components
 import Button from '../common/Button';
 import EmptyState from '../common/EmptyState';
-import PrivateBadge from '../common/PrivateBadge';
-import PosterWithHeart from './PosterWithHeart';
+import FilterButton from '../common/FilterButton';
+import PosterGrid, { PosterWithHeart } from '../common/PosterGrid';
+import PrivateHeader from '../common/PrivateHeader';
+// Hooks
+import useLostFocus from '../lib/useLostFocus';
 
 /*
  * The design of the Likes screen (#132). No route opens it yet: M6 gives it the saved Likes. Its layout follows
  * the width it gets, not the window's (`@container`), because the sidebar takes part of the window.
  */
 
-// Decision 18: 20 titles, then 30 more with each Show more.
-const FIRST_PAGE = 20;
-const NEXT_PAGE = 30;
-
-// The two filters, as they look closed. FilterDropdown (M5) makes them work.
 const FILTERS = ['Movies and TV shows', 'Sort: Date liked'];
 
 type Props = {
@@ -42,65 +40,34 @@ type Props = {
  * <Likes items={likes} onUnlike={remove} onBrowse={goHome} />
  */
 const Likes = ({ items, onBrowse, onUnlike }: Props) => {
-  const [shown, setShown] = React.useState(FIRST_PAGE);
-  const grid = React.useRef<HTMLUListElement>(null);
-  const heading = React.useRef<HTMLHeadingElement>(null);
-  // What gets the focus once the grid has drawn again: the heart or the poster (its link) at this place.
-  const focusNext = React.useRef<{
-    index: number;
-    on: '[aria-pressed]' | 'a';
-  }>();
   const isEmpty = items.length === 0;
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const isFocusLost = useLostFocus();
 
-  // A click here can remove the very button that was clicked, and the keyboard's place with it. After an unlike, the
-  // heart that took its place gets the focus, or the last one, or the heading when there are no Likes left. After
-  // Show more, the first of the new posters does.
+  // Unliking the last title removes its heart. While there are titles left, PosterGrid gives the focus to the next.
   React.useEffect(() => {
-    if (!focusNext.current) return;
-    const { on, index } = focusNext.current;
-    const targets = grid.current?.querySelectorAll<HTMLElement>(on) ?? [];
-    const target = targets[Math.min(index, targets.length - 1)];
-    (target ?? heading.current)?.focus();
-    focusNext.current = undefined;
-  }, [items, shown]);
+    if (isFocusLost()) heading.current?.focus();
+  }, [isEmpty, isFocusLost]);
 
   return (
     <div className="@container">
       <div className="px-4 py-8 @2xl:px-page">
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1
-              ref={heading}
-              // It can get the focus from the code above, but isn't a stop for Tab.
-              tabIndex={-1}
-              className="mb-3 text-2xl font-semibold text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              Likes
-            </h1>
-            <div className="flex flex-wrap items-center gap-3">
-              <PrivateBadge>Only you can see your Likes</PrivateBadge>
-              {!isEmpty && (
-                <span className="text-sm text-muted-foreground">
-                  {items.length} {items.length === 1 ? 'Like' : 'Likes'}
-                </span>
-              )}
-            </div>
-          </div>
-          {!isEmpty && (
-            <div className="flex flex-wrap gap-2">
-              {FILTERS.map((label) => (
-                <button
-                  key={label}
-                  type="button"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-input px-3 py-2 text-sm text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {label}
-                  <ChevronDown aria-hidden="true" className="size-4" />
-                </button>
-              ))}
-            </div>
-          )}
-        </header>
+        <PrivateHeader
+          ref={heading}
+          title="Likes"
+          badge="Only you can see your Likes"
+          count={
+            isEmpty
+              ? undefined
+              : `${items.length} ${items.length === 1 ? 'Like' : 'Likes'}`
+          }
+          filters={
+            !isEmpty &&
+            FILTERS.map((label) => (
+              <FilterButton key={label}>{label}</FilterButton>
+            ))
+          }
+        />
         {isEmpty ? (
           <EmptyState
             picture={
@@ -124,37 +91,16 @@ const Likes = ({ items, onBrowse, onUnlike }: Props) => {
             Tap the heart on anything you&apos;d like to watch.
           </EmptyState>
         ) : (
-          <>
-            <ul
-              ref={grid}
-              className="grid grid-cols-3 gap-x-3 gap-y-6 @2xl:grid-cols-4 @2xl:gap-x-gutter @4xl:grid-cols-6"
-            >
-              {items.slice(0, shown).map((item, index) => (
-                <PosterWithHeart
-                  key={item.id}
-                  item={item}
-                  liked
-                  onToggle={() => {
-                    focusNext.current = { on: '[aria-pressed]', index };
-                    onUnlike(item);
-                  }}
-                />
-              ))}
-            </ul>
-            {items.length > shown && (
-              <div className="mt-8 flex justify-center">
-                <Button
-                  variant="quiet"
-                  onClick={() => {
-                    focusNext.current = { on: 'a', index: shown };
-                    setShown(shown + NEXT_PAGE);
-                  }}
-                >
-                  Show more
-                </Button>
-              </div>
+          <PosterGrid items={items}>
+            {(item) => (
+              <PosterWithHeart
+                key={item.id}
+                item={item}
+                liked
+                onToggle={() => onUnlike(item)}
+              />
             )}
-          </>
+          </PosterGrid>
         )}
       </div>
     </div>
