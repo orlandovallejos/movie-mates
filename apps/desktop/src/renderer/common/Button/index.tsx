@@ -77,11 +77,12 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> &
 
 /**
  * The app's button, in one of five looks. With `asChild`, it gives its look to its child instead of drawing a
- * `<button>`: for a link that looks like a button (`disabled` does nothing to a link). It passes its `ref` on, so a Radix trigger
- * (`<DialogTrigger asChild>`) can give focus back to it when its dialog closes.
+ * `<button>`: for a link that looks like a button (`disabled` does nothing to a link). It passes its `ref` on, so
+ * a Radix trigger (`<DialogTrigger asChild>`) can give focus back to it when its dialog closes.
  *
  * @param props - The variant (`primary` by default, `secondary`, `quiet`, `destructive` or `outlined`),
- *   `size="compact"` for less space at the sides, `asChild`, plus anything a `<button>` takes: `onClick`, `disabled`, `className`, the label (and an icon) as children.
+ *   `size="compact"` for less space at the sides of a `primary` or `secondary` one, `asChild`, plus anything a
+ *   `<button>` takes: `onClick`, `disabled`, `className`, the label (and an icon) as children.
  * @param ref - Set to the `<button>`, or to the child with `asChild`.
  * @returns A `<button type="button">`, or the child with the button's look.
  * @example

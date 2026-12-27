@@ -47,14 +47,14 @@ export const OneAction = meta.story({
     <Dialog defaultOpen>
       <DialogContent {...args}>
         <DialogHeader>
-          <DialogTitle>You&apos;ve reached 20 connections</DialogTitle>
+          <DialogTitle>Invite someone</DialogTitle>
           <DialogDescription>
-            End one before you invite someone else.
+            The link works once, until Nov 17.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button size="compact">OK</Button>
+            <Button size="compact">Copy link</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>
