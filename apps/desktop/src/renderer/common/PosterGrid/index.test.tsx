@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
 /*------------------------------------------------*/
@@ -33,20 +33,35 @@ const gridOf = (items: typeof TITLES) => (
 describe('<PosterGrid />', () => {
   it('should give the focus to the title that takes the place of a removed one', () => {
     const { rerender } = render(gridOf(TITLES));
-    fireEvent.click(
-      screen.getByRole('button', { name: `Remove ${TITLES[1].title}` })
-    );
+    screen.getByRole('button', { name: `Remove ${TITLES[1].title}` }).focus();
     rerender(gridOf([TITLES[0], TITLES[2]]));
     expect(screen.getByRole('link', { name: TITLES[2].title })).toHaveFocus();
   });
 
   it('should give the focus to the last title when the removed one was the last', () => {
     const { rerender } = render(gridOf(TITLES));
-    fireEvent.click(
-      screen.getByRole('button', { name: `Remove ${TITLES[2].title}` })
-    );
+    screen.getByRole('button', { name: `Remove ${TITLES[2].title}` }).focus();
     rerender(gridOf([TITLES[0], TITLES[1]]));
     expect(screen.getByRole('link', { name: TITLES[1].title })).toHaveFocus();
+  });
+
+  it('should leave the focus alone when it has moved out of the grid', () => {
+    const { rerender } = render(
+      <>
+        <button type="button">Undo</button>
+        {gridOf(TITLES)}
+      </>
+    );
+    screen.getByRole('link', { name: TITLES[1].title }).focus();
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    undo.focus();
+    rerender(
+      <>
+        <button type="button">Undo</button>
+        {gridOf([TITLES[0], TITLES[2]])}
+      </>
+    );
+    expect(undo).toHaveFocus();
   });
 
   it('should leave the focus alone when another title is removed', () => {

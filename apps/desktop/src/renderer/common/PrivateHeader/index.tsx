@@ -66,6 +66,7 @@ const PrivateHeader = React.forwardRef<HTMLHeadingElement, Props>(
           {filters}
         </div>
       )}
+      {/* Last for Tab, as on a wide screen. Only its place changes on a narrow one. */}
       {action && <div className="order-2 @2xl:order-4">{action}</div>}
     </header>
   )

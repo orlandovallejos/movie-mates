@@ -14,7 +14,7 @@ import FilterButton from '../common/FilterButton';
 import PosterGrid, { PosterWithHeart } from '../common/PosterGrid';
 import PrivateHeader from '../common/PrivateHeader';
 // Hooks
-import useFocusOnChange from '../lib/useFocusOnChange';
+import useLostFocus from '../lib/useLostFocus';
 
 /*
  * The design of the Likes screen (#132). No route opens it yet: M6 gives it the saved Likes. Its layout follows
@@ -41,8 +41,13 @@ type Props = {
  */
 const Likes = ({ items, onBrowse, onUnlike }: Props) => {
   const isEmpty = items.length === 0;
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const isFocusLost = useLostFocus();
+
   // Unliking the last title removes its heart. While there are titles left, PosterGrid gives the focus to the next.
-  const heading = useFocusOnChange<HTMLHeadingElement>(isEmpty);
+  React.useEffect(() => {
+    if (isFocusLost()) heading.current?.focus();
+  }, [isEmpty, isFocusLost]);
 
   return (
     <div className="@container">
