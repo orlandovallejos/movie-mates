@@ -126,6 +126,11 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [web](screens/connections-web.png), [phone](screens/connections-phone.png), and
   [nobody yet](screens/connections-none.png). Left for M7: offline, and the dot on Connections while an invite waits.
   Left for M9: **Scan a code**, on the phone.
+- **Consent** (#133): answering an invite on [desktop](screens/invite-answer-desktop.png),
+  [web](screens/invite-answer-web.png) and the [phone](screens/invite-answer-phone.png),
+  [inviting someone](screens/invite-someone.png), a [connection's menu](screens/connection-menu.png), and ending a
+  connection on [desktop](screens/connection-end.png) and the [phone](screens/connection-end-phone.png). Left for M7:
+  the dialog with five invites waiting, and an invite that can't be used.
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
