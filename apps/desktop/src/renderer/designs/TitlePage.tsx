@@ -46,7 +46,8 @@ const TitlePage = ({ item, liked, overview, status, onToggle }: Props) => (
       { '--poster-tint': 'var(--color-rating-medium)' } as React.CSSProperties
     }
     // At 15% any poster color leaves the muted text over 4.5:1 and the focus ring over 3:1, in both themes, so nothing
-    // has to be checked at runtime. Back is on this tint, not on the backdrop, so it's readable with any image.
+    // has to be checked at runtime. The buttons' borders are `muted-foreground` for that reason: `input` can fall under
+    // 3:1 here. Back is on this tint, not on the backdrop, so it's readable with any image.
     className="@container min-h-full bg-linear-to-b from-(--poster-tint)/15 to-transparent"
   >
     <button
@@ -88,7 +89,7 @@ const TitlePage = ({ item, liked, overview, status, onToggle }: Props) => (
             className="w-full @2xl:w-auto"
           />
           {/* Two buttons that look like one (LIST-2): the list you used last, and every list. */}
-          <div className="flex flex-1 rounded-sm border border-input text-base @2xl:flex-none">
+          <div className="flex flex-1 rounded-sm border border-muted-foreground text-base @2xl:flex-none">
             <button
               type="button"
               className="flex-1 cursor-pointer rounded-sm px-4 py-3 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
@@ -98,17 +99,18 @@ const TitlePage = ({ item, liked, overview, status, onToggle }: Props) => (
             <button
               type="button"
               aria-label="Choose a list"
-              className="cursor-pointer rounded-sm border-l border-input px-3 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+              className="cursor-pointer rounded-sm border-l border-muted-foreground px-3 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
             >
               <ChevronDown aria-hidden="true" className="size-4" />
             </button>
           </div>
           <button
             type="button"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-input px-4 py-3 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+            aria-label="Play trailer"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-muted-foreground px-4 py-3 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Play aria-hidden="true" className="size-4" />
-            {/* Only the icon on the phone, still named for screen readers. */}
+            {/* Only the icon on the phone. */}
             <span className="sr-only @2xl:not-sr-only">Trailer</span>
           </button>
         </div>

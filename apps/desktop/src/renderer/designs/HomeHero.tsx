@@ -68,6 +68,7 @@ const HomeHero = ({ item, liked, overview, onToggle }: Props) => (
         />
         <button
           type="button"
+          aria-label="Play trailer"
           className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-current px-4 py-3 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-overlay-foreground"
         >
           <Play aria-hidden="true" className="size-4" />
