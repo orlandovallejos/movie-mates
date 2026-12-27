@@ -136,6 +136,10 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [desktop](screens/connection-menu.png) and the [phone](screens/connection-menu-phone.png); and ending a connection on
   [desktop](screens/connection-end.png) and the [phone](screens/connection-end-phone.png). Left for M7: the dialog with
   five invites waiting, and an invite that can't be used. Left for M8 and M9: **Share…**, and the phone's QR code.
+- **The shared match list** (#133), with **SharedListHeader**: [desktop](screens/matches-desktop.png),
+  [web](screens/matches-web.png), [phone](screens/matches-phone.png), [no matches yet](screens/matches-none.png), and
+  [watched together](screens/matches-watched.png). Left for M7: the filters, **PickOne**, a poster's menu and the
+  loading look. The phone puts the filters in one button and a sheet (M9).
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
