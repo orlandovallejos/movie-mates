@@ -122,6 +122,10 @@ sometimes on top of a copied one. A component is copied when an issue first need
 - **Add to list** (#133), with **AddToListButton** and **AddToListSheet**: [desktop](screens/add-to-list-desktop.png),
   [web](screens/add-to-list-web.png), [phone](screens/add-to-list-phone.png), [a new list](screens/add-to-list-new.png)
   and [when it fails](screens/add-to-list-failed.png). Next: the title page's design uses them.
+- **Connections** (#133), with **ConnectionCard** and **Avatar**: [desktop](screens/connections-desktop.png),
+  [web](screens/connections-web.png), [phone](screens/connections-phone.png), and
+  [nobody yet](screens/connections-none.png). Left for M7: offline, and the dot on Connections while an invite waits.
+  Left for M9: **Scan a code**, on the phone.
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
