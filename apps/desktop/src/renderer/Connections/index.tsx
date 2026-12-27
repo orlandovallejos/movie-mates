@@ -10,6 +10,7 @@ import BackButton from '../common/BackButton';
 import Button from '../common/Button';
 import ConnectionCard from '../common/ConnectionCard';
 import EmptyState from '../common/EmptyState';
+import { MOST_CONNECTIONS, MOST_INVITES } from '../lib/connectionLimits';
 import useLostFocus from '../lib/useLostFocus';
 
 /*
@@ -37,10 +38,6 @@ export type SentInvite = {
   made: string;
   until: string;
 };
-
-// The most connections, and the most invites waiting at a time (CONN-1, INVITE-1).
-const MOST_CONNECTIONS = 20;
-const MOST_INVITES = 5;
 
 type SectionProps = { children: React.ReactNode; count?: string; name: string };
 
