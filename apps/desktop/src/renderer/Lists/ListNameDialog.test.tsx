@@ -40,7 +40,8 @@ describe('<ListNameDialog />', () => {
   it('should open a rename with the name selected', () => {
     const { field } = open('Marvel');
     expect(field).toHaveFocus();
-    expect((field as HTMLInputElement).selectionEnd).toBe('Marvel'.length);
+    const { selectionStart, selectionEnd } = field as HTMLInputElement;
+    expect([selectionStart, selectionEnd]).toEqual([0, 'Marvel'.length]);
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
   });
 
