@@ -11,6 +11,7 @@ import HeartToggle from '../HeartToggle';
 type Props = {
   item: MovieItem;
   liked: boolean;
+  menu?: React.ReactNode;
   onToggle: (liked: boolean) => void;
 };
 
@@ -19,13 +20,13 @@ type Props = {
  * below. The heart is next to the link, not inside it, so a click on it never opens the page.
  *
  * @param props - The title (`item`), whether it's `liked`, and `onToggle`, called with the new value when its heart
- *   is clicked.
+ *   is clicked; its `menu`, a button for the other corner, if any.
  * @returns A list item, for inside a `<ul>`.
  * @example
  * <PosterWithHeart item={dune} liked onToggle={() => remove(dune.id)} />
  */
-const PosterWithHeart = ({ item, liked, onToggle }: Props) => (
-  <li className="relative min-w-0">
+const PosterWithHeart = ({ item, liked, menu, onToggle }: Props) => (
+  <li className="group/poster relative min-w-0">
     {/* M6 makes this a router link to the title's page. A design has no page to open. */}
     <a
       href={`#${item.id}`}
@@ -62,8 +63,13 @@ const PosterWithHeart = ({ item, liked, onToggle }: Props) => (
       onToggle={onToggle}
       className="absolute top-2 right-2"
     />
+    {menu && <div className="absolute top-2 left-2">{menu}</div>}
   </li>
 );
+
+PosterWithHeart.defaultProps = {
+  menu: undefined,
+};
 
 /*------------------------------------------------*/
 /* EXPORTS
