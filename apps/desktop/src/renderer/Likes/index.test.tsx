@@ -141,4 +141,22 @@ describe('<Likes />', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Browse titles' }));
     expect(onBrowse).toHaveBeenCalledTimes(1);
   });
+
+  it('should show the way to your lists, only on the phone', () => {
+    const { rerender } = render(
+      <Likes items={[]} onUnlike={jest.fn()} onBrowse={jest.fn()} />
+    );
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    rerender(
+      <Likes
+        items={[]}
+        listCount={5}
+        onUnlike={jest.fn()}
+        onBrowse={jest.fn()}
+      />
+    );
+    expect(
+      screen.getByRole('link', { name: 'Your lists 5 lists' })
+    ).toBeVisible();
+  });
 });

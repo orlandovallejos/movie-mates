@@ -2,7 +2,7 @@
 /* LIBRARIES
 /*------------------------------------------------*/
 import React from 'react';
-import { Clapperboard, Heart, Pointer } from 'lucide-react';
+import { ChevronRight, Clapperboard, Heart, List, Pointer } from 'lucide-react';
 import { MovieItem } from '@movie-mates/core';
 /*------------------------------------------------*/
 /* INTERNAL DEPENDENCIES
@@ -25,6 +25,7 @@ const FILTERS = ['Movies and TV shows', 'Sort: Date liked'];
 
 type Props = {
   items: MovieItem[];
+  listCount?: number;
   onBrowse: () => void;
   onUnlike: (item: MovieItem) => void;
 };
@@ -34,13 +35,15 @@ type Props = {
  * no Likes yet, it shows how to get the first one.
  *
  * @param props - The liked titles (`items`), newest first; `onUnlike`, called with the title whose heart was
- *   clicked; and `onBrowse`, for the empty screen's button.
+ *   clicked; `onBrowse`, for the empty screen's button; and on the phone,
+ *   where Your lists has no tab of its own, `listCount`, how many lists you have, which shows the way to them.
  * @returns The screen, without the sidebar or the tab bar around it.
  * @example
  * <Likes items={likes} onUnlike={remove} onBrowse={goHome} />
  */
-const Likes = ({ items, onBrowse, onUnlike }: Props) => {
+const Likes = ({ items, listCount, onBrowse, onUnlike }: Props) => {
   const isEmpty = items.length === 0;
+  const hasFilters = !isEmpty || listCount !== undefined;
   const heading = React.useRef<HTMLHeadingElement>(null);
   const isFocusLost = useLostFocus();
 
@@ -62,10 +65,28 @@ const Likes = ({ items, onBrowse, onUnlike }: Props) => {
               : `${items.length} ${items.length === 1 ? 'Like' : 'Likes'}`
           }
           filters={
-            !isEmpty &&
-            FILTERS.map((label) => (
-              <FilterButton key={label}>{label}</FilterButton>
-            ))
+            hasFilters && (
+              <>
+                {listCount !== undefined && (
+                  <a
+                    // M9 makes this open the screen. A design has none to open.
+                    href="#lists"
+                    className="mb-1 flex w-full items-center gap-3 rounded-md border border-border bg-card p-4 text-base text-card-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <List aria-hidden="true" className="size-5" />
+                    <span className="flex-1">Your lists</span>
+                    <span className="text-sm text-muted-foreground">
+                      {listCount} {listCount === 1 ? 'list' : 'lists'}
+                    </span>
+                    <ChevronRight aria-hidden="true" className="size-5" />
+                  </a>
+                )}
+                {!isEmpty &&
+                  FILTERS.map((label) => (
+                    <FilterButton key={label}>{label}</FilterButton>
+                  ))}
+              </>
+            )
           }
         />
         {isEmpty ? (
@@ -106,6 +127,8 @@ const Likes = ({ items, onBrowse, onUnlike }: Props) => {
     </div>
   );
 };
+
+Likes.defaultProps = { listCount: undefined };
 
 /*------------------------------------------------*/
 /* EXPORTS
