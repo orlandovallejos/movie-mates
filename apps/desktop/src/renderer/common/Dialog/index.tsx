@@ -15,8 +15,9 @@
  *   `rounded-sm` instead of `rounded-xs`, which our radius scale doesn't have. It also has `cursor-pointer`,
  *   and its icon is `aria-hidden`. shadcn's `data-[state=open]` colors on it are dropped: the button
  *   only shows while the dialog is open, so they always applied.
+ * - `gap-3` between DialogFooter's buttons instead of `gap-2`, so the focus ring on one doesn't touch the next.
  * - DialogFooter has no `showCloseButton`: a dialog's own words are clearer than "Close". Put
- *   `<DialogClose asChild><Button variant="outlined">Cancel</Button></DialogClose>` in it.
+ *   `<DialogClose asChild><Button variant="quiet">Cancel</Button></DialogClose>` in it.
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
  * `npx shadcn add dialog --view` in apps/desktop.
@@ -80,7 +81,7 @@ function DialogPortal({
  * @param props - Radix's Close props.
  * @returns A button that closes the dialog.
  * @example
- * <DialogClose asChild><Button variant="outlined">Cancel</Button></DialogClose>
+ * <DialogClose asChild><Button variant="quiet">Cancel</Button></DialogClose>
  */
 function DialogClose({
   ...props
@@ -186,14 +187,14 @@ function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
  * @param props - Anything a `<div>` takes; a `className` wins over its own.
  * @returns A row for the dialog's buttons.
  * @example
- * <DialogFooter><Button>Save</Button></DialogFooter>
+ * <DialogFooter><Button size="compact">Save</Button></DialogFooter>
  */
 function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="dialog-footer"
       className={cn(
-        'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
+        'flex flex-col-reverse gap-3 sm:flex-row sm:justify-end',
         className
       )}
       {...props}

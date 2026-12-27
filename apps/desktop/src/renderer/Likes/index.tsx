@@ -143,16 +143,15 @@ const Likes = ({ items, onBrowse, onUnlike }: Props) => {
             </ul>
             {items.length > shown && (
               <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
+                <Button
+                  variant="quiet"
                   onClick={() => {
                     focusNext.current = { on: 'a', index: shown };
                     setShown(shown + NEXT_PAGE);
                   }}
-                  className="cursor-pointer rounded-sm border border-input px-6 py-3 text-base text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   Show more
-                </button>
+                </Button>
               </div>
             )}
           </>
