@@ -18,6 +18,7 @@
  * - `gap-3` between DialogFooter's buttons instead of `gap-2`, so the focus ring on one doesn't touch the next.
  * - DialogFooter has no `showCloseButton`: a dialog's own words are clearer than "Close". Put
  *   `<DialogClose asChild><Button variant="quiet">Cancel</Button></DialogClose>` in it.
+ * - A `sheet` prop on DialogContent (#133): on a narrow window, the panel is a sheet at the bottom.
  *
  * The file is ours now (ADR 5). To compare with a newer shadcn version, run
  * `npx shadcn add dialog --view` in apps/desktop.

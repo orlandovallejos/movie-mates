@@ -43,6 +43,7 @@ type Props = {
  */
 const Likes = ({ items, listCount, onBrowse, onUnlike }: Props) => {
   const isEmpty = items.length === 0;
+  const hasFilters = !isEmpty || listCount !== undefined;
   const heading = React.useRef<HTMLHeadingElement>(null);
   const isFocusLost = useLostFocus();
 
@@ -64,26 +65,28 @@ const Likes = ({ items, listCount, onBrowse, onUnlike }: Props) => {
               : `${items.length} ${items.length === 1 ? 'Like' : 'Likes'}`
           }
           filters={
-            <>
-              {listCount !== undefined && (
-                <a
-                  // M9 makes this open the screen. A design has none to open.
-                  href="#lists"
-                  className="mb-1 flex w-full items-center gap-3 rounded-md border border-border bg-card p-4 text-base text-card-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <List aria-hidden="true" className="size-5" />
-                  <span className="flex-1">Your lists</span>
-                  <span className="text-sm text-muted-foreground">
-                    {listCount} {listCount === 1 ? 'list' : 'lists'}
-                  </span>
-                  <ChevronRight aria-hidden="true" className="size-5" />
-                </a>
-              )}
-              {!isEmpty &&
-                FILTERS.map((label) => (
-                  <FilterButton key={label}>{label}</FilterButton>
-                ))}
-            </>
+            hasFilters && (
+              <>
+                {listCount !== undefined && (
+                  <a
+                    // M9 makes this open the screen. A design has none to open.
+                    href="#lists"
+                    className="mb-1 flex w-full items-center gap-3 rounded-md border border-border bg-card p-4 text-base text-card-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <List aria-hidden="true" className="size-5" />
+                    <span className="flex-1">Your lists</span>
+                    <span className="text-sm text-muted-foreground">
+                      {listCount} {listCount === 1 ? 'list' : 'lists'}
+                    </span>
+                    <ChevronRight aria-hidden="true" className="size-5" />
+                  </a>
+                )}
+                {!isEmpty &&
+                  FILTERS.map((label) => (
+                    <FilterButton key={label}>{label}</FilterButton>
+                  ))}
+              </>
+            )
           }
         />
         {isEmpty ? (
