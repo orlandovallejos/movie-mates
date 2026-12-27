@@ -116,7 +116,9 @@ sometimes on top of a copied one. A component is copied when an issue first need
   [a sheet](screens/lists-new-phone.png) (`sheet` on DialogContent).
 - **One list** (#133): [desktop](screens/list-desktop.png), [web](screens/list-web.png), [phone](screens/list-phone.png),
   a [poster's menu](screens/list-poster-menu.png) and [on the phone](screens/list-poster-menu-phone.png), and
-  [after removing a title](screens/list-removed.png).
+  [after removing a title](screens/list-removed.png). [Renaming](screens/list-rename.png) and
+  [deleting](screens/list-delete.png) it, and an empty one with suggestions, on
+  [desktop](screens/list-empty.png) and the [phone](screens/list-empty-phone.png).
 - **Menu** and **IconButton** (#133): [open, from the keyboard](screens/menu.png). A phone has no ⋯ on posters:
   a long press opens their menu (LIST-2). Left for M7: a disabled item, which ConnectionMenu needs offline.
 
