@@ -92,6 +92,17 @@ export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 });
 
+/** The keyboard on the hero's Like: the ring is white in both themes, to be seen on the dark layer. */
+export const HeroFocused = meta.story({
+  play: async ({ canvas }) => {
+    // The title is also in the grid below, and its heart there has the same name. The hero's comes first.
+    canvas.getAllByRole('button', { name: 'Like The Last Sunset' })[0].focus();
+    // Forward and back, because the ring only shows after a key.
+    await userEvent.tab();
+    await userEvent.tab({ shift: true });
+  },
+});
+
 /** The keyboard on the first poster: its empty heart shows, as on hover. */
 export const PosterFocused = meta.story({
   play: async ({ canvas }) => {

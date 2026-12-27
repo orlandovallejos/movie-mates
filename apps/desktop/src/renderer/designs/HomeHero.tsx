@@ -13,6 +13,9 @@ import HeartToggle from '../common/HeartToggle';
 /*
  * Only for stories: the design of Home's hero (#132). M5 gives the app's Hero this look and the rotation, and M6
  * the heart. The layout follows the width it gets (`@container`), as the Likes screen does.
+ *
+ * The focus ring is white here, not `ring`: over the dark layer, the light theme's blue can fall to 1:1, and white
+ * stays over 5:1 on any image (A11Y-4).
  */
 
 type Props = {
@@ -61,18 +64,18 @@ const HomeHero = ({ item, liked, overview, onToggle }: Props) => (
           liked={liked}
           onToggle={onToggle}
           variant="button"
-          className="px-5 @2xl:px-8"
+          className="px-5 focus-visible:outline-overlay-foreground @2xl:px-8"
         />
         <button
           type="button"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-current px-4 py-3 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-current px-4 py-3 text-base outline-offset-2 focus-visible:outline-2 focus-visible:outline-overlay-foreground"
         >
           <Play aria-hidden="true" className="size-4" />
           Trailer
         </button>
         <button
           type="button"
-          className="cursor-pointer rounded-sm px-2 py-3 text-base outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+          className="cursor-pointer rounded-sm px-2 py-3 text-base outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-overlay-foreground"
         >
           More info
         </button>
@@ -92,7 +95,7 @@ const HomeHero = ({ item, liked, overview, onToggle }: Props) => (
           <button
             type="button"
             aria-label="Pause"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-current outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-current outline-offset-2 focus-visible:outline-2 focus-visible:outline-overlay-foreground"
           >
             <Pause aria-hidden="true" className="size-4 fill-current" />
           </button>

@@ -45,8 +45,8 @@ const TitlePage = ({ item, liked, overview, status, onToggle }: Props) => (
     style={
       { '--poster-tint': 'var(--color-rating-medium)' } as React.CSSProperties
     }
-    // At 15% even a white or a black poster leaves the muted text over 4.5:1 in both themes, so nothing has to be
-    // checked at runtime.
+    // At 15% any poster color leaves the muted text over 4.5:1 and the focus ring over 3:1, in both themes, so nothing
+    // has to be checked at runtime. Back is on this tint, not on the backdrop, so it's readable with any image.
     className="@container min-h-full bg-linear-to-b from-(--poster-tint)/15 to-transparent"
   >
     <button
