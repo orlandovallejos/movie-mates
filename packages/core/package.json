@@ -14,7 +14,7 @@
     "@movie-mates/config": "*",
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15"
+    "ts-jest": "^29.4.16"
   },
   "license": "MIT",
   "jest": {
